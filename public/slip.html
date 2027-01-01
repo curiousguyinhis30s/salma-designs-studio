@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Packing Slip &amp; Gift Card — Salma Designs</title>
-  <meta name="description" content="Printable A4 courier packing slip, detachable Nikah/housewarming gift card, and 5-minute wall-mount guide for Salma Designs.">
+  <title>Order &amp; Gift Slip — Salma Designs</title>
+  <meta name="description" content="Printable order and gift slip, detachable Nikah or housewarming card, and 5-minute wall-mount guide from Salma Designs, Chennai.">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#14110F">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316120F'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%23B88A44' stroke-opacity='0.6' stroke-width='1.2'/%3E%3Cpath d='M7 26V14.5C7 9.8 10.9 6.2 16 4.8C21.1 6.2 25 9.8 25 14.5V26' fill='none' stroke='%23FAF6EE' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M11.5 26V15.8C11.5 13 13.4 11 16 10.1C18.6 11 20.5 13 20.5 15.8V26' fill='none' stroke='%23DFBA72' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='16' y1='10.1' x2='16' y2='26' stroke='%23DFBA72' stroke-width='1.2' stroke-opacity='0.75'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -300,19 +302,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 5px 18px;
+      padding: 6px 18px;
       background: var(--warm-tint);
       border-bottom: 1px solid var(--rule);
-      font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-family: var(--font-sans);
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
+      letter-spacing: 0.01em;
+      color: var(--ink-soft);
     }
 
     .micro-reg strong {
       color: var(--ink);
+      font-weight: 700;
     }
 
     /* Packing Slip Header Band */
@@ -560,109 +562,81 @@
       color: var(--ink);
     }
 
-    /* 4-Point Pre-Seal Packing Gate Checklist */
-    .packing-gate {
-      padding: 10px 18px;
+    /* Hand-Checked Trust List */
+    .hand-check-section {
+      padding: 11px 18px;
       border-bottom: 1px solid var(--rule);
       background: #FFFFFF;
     }
 
-    .gate-head {
+    .hand-check-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
-    .gate-title {
+    .hand-check-title {
       margin: 0;
-      font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 12.5px;
       font-weight: 800;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .gate-counter {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--warm-tint);
-      border: 1px solid var(--rule-light);
-      color: var(--ink-soft);
-    }
-
-    .gate-counter.is-done {
-      background: var(--pine-soft);
-      border-color: var(--pine-line);
+      letter-spacing: -0.01em;
       color: var(--pine);
     }
 
-    .gate-grid {
+    .hand-check-pill {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--pine-soft);
+      border: 1px solid var(--pine-line);
+      color: var(--pine);
+      white-space: nowrap;
+    }
+
+    .hand-check-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px 10px;
     }
 
-    .gate-item {
-      position: relative;
+    .hand-check-item {
       display: flex;
       align-items: center;
       gap: 9px;
       min-height: 36px;
-      padding: 6px 9px;
+      padding: 6px 10px;
       border-radius: 6px;
-      border: 1px solid var(--rule-light);
-      background: var(--ivory);
-      cursor: pointer;
-      user-select: none;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .gate-item:hover {
-      border-color: var(--brass);
-    }
-
-    .gate-item.is-checked {
+      border: 1px solid var(--pine-line);
       background: var(--pine-soft);
-      border-color: var(--pine);
     }
 
-    .gate-input {
-      position: absolute;
-      opacity: 0;
-      width: 1px;
-      height: 1px;
-    }
-
-    .gate-box {
-      width: 17px;
-      height: 17px;
-      flex: 0 0 17px;
-      border-radius: 3px;
-      border: 1.6px solid var(--ink);
-      background: #FFFFFF;
+    .hand-check-icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      border-radius: 50%;
+      background: var(--pine);
+      color: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: transparent;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
     }
 
-    .gate-item.is-checked .gate-box {
-      background: var(--pine);
-      border-color: var(--pine);
-      color: #FFFFFF;
-    }
-
-    .gate-label {
+    .hand-check-text {
       font-size: 12px;
       font-weight: 600;
       color: var(--ink);
-      line-height: 1.25;
+      line-height: 1.28;
     }
 
     /* High-Contrast Safe-Delivery Promise Box */
@@ -1324,7 +1298,7 @@
       }
 
       .shipping-grid,
-      .gate-grid,
+      .hand-check-grid,
       .bottom-half {
         grid-template-columns: 1fr;
       }
@@ -1338,7 +1312,7 @@
         border-top: 1px solid var(--rule);
       }
 
-      .packing-gate,
+      .hand-check-section,
       .promise-strip,
       .payment-strip,
       .bottom-half {
@@ -1346,8 +1320,8 @@
         padding-right: 14px;
       }
 
-      .gate-item {
-        min-height: 44px;
+      .hand-check-item {
+        min-height: 40px;
       }
 
       .balance-due-box {
@@ -1474,28 +1448,37 @@
         padding: 2px 6px;
       }
 
-      .packing-gate {
+      .hand-check-section {
         padding: 7px 14px;
       }
 
-      .gate-grid {
+      .hand-check-head {
+        margin-bottom: 5px;
+      }
+
+      .hand-check-title {
+        font-size: 11.5px;
+      }
+
+      .hand-check-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 5px 8px;
       }
 
-      .gate-item {
+      .hand-check-item {
         min-height: 26px;
-        padding: 4px 7px;
+        padding: 4px 8px;
       }
 
-      .gate-box {
-        width: 14px;
-        height: 14px;
-        flex: 0 0 14px;
+      .hand-check-icon {
+        width: 15px;
+        height: 15px;
+        flex: 0 0 15px;
+        font-size: 9.5px;
       }
 
-      .gate-label {
-        font-size: 10.8px;
+      .hand-check-text {
+        font-size: 10.6px;
       }
 
       .promise-strip {
@@ -1680,7 +1663,7 @@
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
             <rect x="6" y="14" width="12" height="8"/>
           </svg>
-          <span>Print A4 Packing &amp; Gift Slip</span>
+          <span>Print A4 Order &amp; Gift Slip</span>
         </button>
       </div>
     </div>
@@ -1692,18 +1675,18 @@
 
     <div id="loadingCard" class="loading-card" role="status" aria-live="polite">
       <div class="spinner" aria-hidden="true"></div>
-      <div>Loading packing slip &amp; gift insert&hellip;</div>
+      <div>Loading order &amp; gift slip&hellip;</div>
     </div>
 
     <main id="slipSheet" class="slip-sheet" hidden>
       <!-- ================================================================
-           TOP HALF — COURIER DISPATCH & SAFE-DELIVERY PACKING SLIP
+           TOP HALF — ORDER & GIFT SLIP
            ================================================================ -->
-      <section class="top-half" aria-label="Courier dispatch and packing slip">
+      <section class="top-half" aria-label="Order and gift slip">
         <div class="micro-reg">
-          <span><strong>DOC</strong> // A4 HALF-FOLD CUSTOMER INSERT</span>
-          <span class="hide-sm">SALMA DESIGNS &middot; CHENNAI CRAFT STUDIO</span>
-          <span id="slipDateTag">DISPATCH READY</span>
+          <span><strong>Salma Designs</strong> &middot; Order &amp; Gift Slip</span>
+          <span class="hide-sm">Handcrafted in Chennai</span>
+          <span id="slipDateTag">Packed with Care</span>
         </div>
 
         <header class="slip-header">
@@ -1717,7 +1700,7 @@
             </div>
             <div>
               <div class="brand-title" id="slipBrandName">Salma Designs</div>
-              <div class="brand-sub">Packing Slip &amp; Safe-Delivery Dispatch</div>
+              <div class="brand-sub">Order &amp; Gift Slip &middot; Chennai</div>
             </div>
           </div>
 
@@ -1730,12 +1713,12 @@
           </div>
         </header>
 
-        <!-- 2-Column Shipping & Parcel Specs -->
+        <!-- 2-Column Delivery & Order Details -->
         <div class="shipping-grid">
           <div class="ship-col">
             <p class="block-kicker">
               <span>Deliver To</span>
-              <span id="orderStageTag">LED &amp; Glue</span>
+              <span id="orderStageTag">Handcrafted Order</span>
             </p>
             <h1 class="deliver-name" id="deliverName">—</h1>
             <p class="deliver-city" id="deliverCity">—</p>
@@ -1751,8 +1734,8 @@
 
           <div class="ship-col">
             <p class="block-kicker">
-              <span>Parcel Specs</span>
-              <span id="parcelQtyTag" class="tnum">QTY &times;1</span>
+              <span>Your Order</span>
+              <span id="parcelQtyTag" class="tnum">Qty &times;1</span>
             </p>
             <dl class="specs-dl">
               <div class="spec-item spec-item-wide">
@@ -1772,7 +1755,7 @@
                 <dd class="spec-dd" id="parcelLighting">—</dd>
               </div>
               <div class="spec-item spec-item-wide">
-                <dt class="spec-dt">Estimated Packed Box &amp; Volumetric Weight</dt>
+                <dt class="spec-dt">Parcel Size</dt>
                 <dd class="spec-dd">
                   <span class="box-pill tnum" id="parcelBoxSpecs">—</span>
                 </dd>
@@ -1781,53 +1764,30 @@
           </div>
         </div>
 
-        <!-- 4-Point Pre-Seal Packing Gate Checklist -->
-        <div class="packing-gate">
-          <div class="gate-head">
-            <h2 class="gate-title">4-Point Pre-Seal Packing Gate</h2>
-            <span class="gate-counter tnum" id="gateCounter">0 / 4 sealed</span>
+        <!-- Warm Customer Trust Checklist -->
+        <div class="hand-check-section">
+          <div class="hand-check-head">
+            <h2 class="hand-check-title">Checked by Hand Before Packing &#10003;</h2>
+            <span class="hand-check-pill">Hand-Checked in Chennai</span>
           </div>
-          <div class="gate-grid" id="packingGateGrid">
-            <label class="gate-item" data-gate="0">
-              <input type="checkbox" class="gate-input" id="gate0">
-              <span class="gate-box" aria-hidden="true">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <span class="gate-label">Mirror acrylic film intact</span>
-            </label>
-
-            <label class="gate-item" data-gate="1">
-              <input type="checkbox" class="gate-input" id="gate1">
-              <span class="gate-box" aria-hidden="true">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <span class="gate-label">EPE foam corner guards seated</span>
-            </label>
-
-            <label class="gate-item" data-gate="2">
-              <input type="checkbox" class="gate-input" id="gate2">
-              <span class="gate-box" aria-hidden="true">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <span class="gate-label">Double-wall carton sealed</span>
-            </label>
-
-            <label class="gate-item" data-gate="3">
-              <input type="checkbox" class="gate-input" id="gate3">
-              <span class="gate-box" aria-hidden="true">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <span class="gate-label">2 brass screws &amp; care card inside</span>
-            </label>
-          </div>
+          <ul class="hand-check-grid" aria-label="Hand inspection steps completed before packing">
+            <li class="hand-check-item">
+              <span class="hand-check-icon" aria-hidden="true">&#10003;</span>
+              <span class="hand-check-text">Arabic lettering &amp; dots verified</span>
+            </li>
+            <li class="hand-check-item">
+              <span class="hand-check-icon" aria-hidden="true">&#10003;</span>
+              <span class="hand-check-text" id="handCheckLighting">Warm LED light tested</span>
+            </li>
+            <li class="hand-check-item">
+              <span class="hand-check-icon" aria-hidden="true">&#10003;</span>
+              <span class="hand-check-text">Protective acrylic film kept on &mdash; peel gently after hanging</span>
+            </li>
+            <li class="hand-check-item">
+              <span class="hand-check-icon" aria-hidden="true">&#10003;</span>
+              <span class="hand-check-text">2 brass wall screws &amp; gift card packed inside</span>
+            </li>
+          </ul>
         </div>
 
         <!-- High-Contrast Safe-Delivery Promise Box -->
@@ -1840,7 +1800,7 @@
           </div>
           <div class="promise-copy">
             <strong>Safe-Delivery Promise</strong>
-            Free 100% transit-damage replacement &mdash; please record a quick 360&deg; sealed-box unboxing video when opening.
+            100% free replacement for any transit damage &mdash; please record a quick unboxing video when opening your parcel.
           </div>
         </div>
 
@@ -1858,12 +1818,12 @@
           <!-- Balance Due + Live UPI QR View -->
           <div class="balance-due-box" id="balanceDueBox" hidden>
             <div class="balance-left">
-              <div class="balance-kicker" id="balanceKicker">Courier Delivery Settlement</div>
+              <div class="balance-kicker" id="balanceKicker">Balance on Delivery</div>
               <p class="balance-headline">
                 Balance Due on Delivery: <span class="amt-emph tnum" id="balanceDueAmt">₹1,249</span>
               </p>
               <p class="balance-breakdown tnum" id="balanceBreakdown">Order Total ₹2,499 &middot; Advance Paid ₹1,250</p>
-              <p class="balance-instr" id="balanceInstr">Scan this UPI QR with GPay, PhonePe or Paytm right when your courier arrives.</p>
+              <p class="balance-instr" id="balanceInstr">Scan this UPI QR with GPay, PhonePe or Paytm when your parcel arrives.</p>
               <span class="balance-upi-line tnum" id="balanceUpiLine">UPI: salmadesigns@okhdfcbank</span>
             </div>
 
@@ -2601,7 +2561,7 @@
         const panelsPerUnit = isPair ? 2 : 1;
         const totalPanels = panelsPerUnit * qty;
 
-        // 40mm EPE corner guards + double-wall carton padding on width/height
+        // Protective corner cushions + double-wall gift box padding on width/height
         let boxW = Math.ceil((wMm + 80) / 10);
         let boxH = Math.ceil((hMm + 80) / 10);
         let boxD;
@@ -2611,16 +2571,25 @@
           boxH = Math.max(22, Math.ceil((hMm + 70) / 10));
           boxD = Math.max(8, Math.ceil((totalPanels * 36 + 32) / 10));
         } else {
-          // Each framed panel ~30mm stack + 6mm EPE sheet separator + 28mm outer walls
+          // Each framed panel + soft foam sheet separator + sturdy outer walls
           boxD = Math.max(8, Math.ceil((totalPanels * 36 + 28) / 10));
         }
 
-        const volKg = (boxW * boxH * boxD) / 5000;
         return {
           boxText: `${boxW} × ${boxH} × ${boxD} cm`,
-          volKgText: `${volKg.toFixed(2)} kg vol.`,
           isPair,
         };
+      }
+
+      function friendlyStageLabel(rawStage) {
+        const key = String(rawStage || '').trim().toLowerCase();
+        if (key === 'inquiry') return 'Order Confirmed';
+        if (key === 'proof sent') return 'Proof Ready';
+        if (key === 'advance paid') return 'In Preparation';
+        if (key === 'cutting' || key === 'cnc cutting') return 'Being Crafted';
+        if (key === 'led & glue') return 'Ready to Pack';
+        if (key === 'dispatched') return 'On Its Way';
+        return 'Handcrafted Order';
       }
 
       function deriveFinish(order, cad) {
@@ -2651,44 +2620,10 @@
       }
 
       /* ======================================================================
-         3. LOCAL STORAGE FOR PACKING GATE & CUSTOM GIFT CARD LINES
+         3. LOCAL STORAGE FOR CUSTOM GIFT CARD LINES
          ====================================================================== */
-      function gateStorageKey(oid) {
-        return `salma_slip_gate_${oid}`;
-      }
-
       function giftStorageKey(oid) {
         return `salma_slip_gift_${oid}`;
-      }
-
-      function loadGateChecks(oid) {
-        try {
-          const raw = localStorage.getItem(gateStorageKey(oid));
-          const arr = raw ? JSON.parse(raw) : [];
-          return Array.isArray(arr) ? arr : [false, false, false, false];
-        } catch (_) {
-          return [false, false, false, false];
-        }
-      }
-
-      function saveGateChecks(oid) {
-        const vals = [0, 1, 2, 3].map((i) => Boolean($(`gate${i}`).checked));
-        try {
-          localStorage.setItem(gateStorageKey(oid), JSON.stringify(vals));
-        } catch (_) {}
-      }
-
-      function syncGateVisuals() {
-        let count = 0;
-        for (let i = 0; i < 4; i++) {
-          const cb = $(`gate${i}`);
-          const row = document.querySelector(`[data-gate="${i}"]`);
-          if (cb.checked) count++;
-          if (row) row.classList.toggle('is-checked', cb.checked);
-        }
-        const badge = $('gateCounter');
-        badge.textContent = count === 4 ? '4 / 4 sealed ✓' : `${count} / 4 sealed`;
-        badge.classList.toggle('is-done', count === 4);
       }
 
       function loadGiftCard(order) {
@@ -2742,7 +2677,7 @@
         const balanceDue = getBalanceDue(order);
         const qty = Math.max(1, Number(order.qty || 1));
 
-        document.title = `Packing Slip ${order.id} — ${brand}`;
+        document.title = `Order & Gift Slip ${order.id} — ${brand}`;
         $('slipBrandName').textContent = brand;
         $('giftBrandFoot').textContent = `${brand} · Chennai`;
         $('slipOrderId').textContent = order.id;
@@ -2750,7 +2685,7 @@
         $('openTicketBtn').href = `/ticket?id=${encodeURIComponent(order.id)}`;
 
         const dueStr = String(order.due_date || '').trim();
-        $('slipDateTag').textContent = dueStr ? `DUE ${dueStr}` : 'DISPATCH READY';
+        $('slipDateTag').textContent = dueStr ? `Delivery by ${dueStr}` : 'Packed with Care';
 
         // Carrier Badge
         const carrier = deriveCarrierInfo(order, cad);
@@ -2759,11 +2694,11 @@
         $('carrierText').textContent = carrier.label;
 
         // Deliver To
-        $('orderStageTag').textContent = String(order.stage || 'Ready');
+        $('orderStageTag').textContent = friendlyStageLabel(order.stage);
         $('deliverName').textContent = String(order.customer_name || order.customer || 'Valued Guest').trim();
         $('deliverCity').textContent = String(order.city || order.area || 'Chennai').trim();
         $('deliverPhone').textContent = String(order.phone || 'Phone on file').trim();
-        $('deliverDue').textContent = dueStr ? `Target: ${dueStr}` : '';
+        $('deliverDue').textContent = dueStr ? `Delivery: ${dueStr}` : '';
 
         const trackingId = String(order.tracking_id || (cad && cad.tracking_id) || '').trim();
         $('trackingChipWrap').hidden = !trackingId;
@@ -2775,8 +2710,8 @@
         $('deliverNote').hidden = !noteText;
         $('deliverNote').textContent = noteText;
 
-        // Parcel Specs
-        $('parcelQtyTag').textContent = qty > 1 ? `QTY ×${qty}` : 'QTY ×1';
+        // Order & Parcel Details
+        $('parcelQtyTag').textContent = qty > 1 ? `Qty ×${qty}` : 'Qty ×1';
         const pieceName = String(order.product_name || order.product_title || 'Custom Frame').trim();
         $('parcelPiece').textContent = qty > 1 ? `${pieceName} (×${qty})` : pieceName;
 
@@ -2788,21 +2723,19 @@
         $('parcelLighting').textContent = deriveLighting(order, cad);
 
         const parcel = computeParcelSpecs(order, cad);
-        $('parcelBoxSpecs').textContent = `Box: ${parcel.boxText} · ${parcel.volKgText}`;
+        $('parcelBoxSpecs').textContent = parcel.boxText;
 
-        // 4-Point Packing Gate Checks
-        const savedChecks = loadGateChecks(order.id);
-        for (let i = 0; i < 4; i++) {
-          $(`gate${i}`).checked = Boolean(savedChecks[i]);
-        }
-        syncGateVisuals();
+        const ledOn = Boolean(Number(order.led_enabled) !== 0);
+        $('handCheckLighting').textContent = ledOn
+          ? 'Warm LED light tested'
+          : 'Wood & mirror-gold finish checked';
 
         // Payment Status Strip
         if (balanceDue <= 0) {
           $('paidFullBox').hidden = false;
           $('balanceDueBox').hidden = true;
           $('paidFullTotal').textContent = `Total: ${formatMoney(totalAmt, currency)}`;
-          $('paidFullSub').textContent = 'Full payment settled — zero cash or UPI due on delivery.';
+          $('paidFullSub').textContent = 'Full payment received — nothing due on delivery. Thank you!';
         } else {
           $('paidFullBox').hidden = true;
           $('balanceDueBox').hidden = false;
@@ -2813,8 +2746,8 @@
           if (currency === 'INR') {
             const { upiId } = getUpiConfig();
             const upiUri = buildBalanceUpiUri(order, balanceDue);
-            $('balanceKicker').textContent = 'UPI Balance Settlement on Delivery';
-            $('balanceInstr').textContent = 'Scan with GPay, PhonePe or Paytm right when your courier arrives.';
+            $('balanceKicker').textContent = 'Balance on Delivery · UPI';
+            $('balanceInstr').textContent = 'Scan with GPay, PhonePe or Paytm when your parcel arrives.';
             $('balanceUpiLine').textContent = `UPI: ${upiId}`;
             $('balanceQrCaption').textContent = 'Scan & Pay Balance';
             try {
@@ -2831,7 +2764,7 @@
             const acctNo = String(state.settings.duitnow_account || '5140 8421 9034');
             const waMsg = `Assalamu Alaikum Salma! Sending remaining balance (${formatMoney(balanceDue, 'MYR')}) receipt for Order ${order.id}.`;
             const waUrl = `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent(waMsg)}`;
-            $('balanceKicker').textContent = 'DuitNow / Maybank Balance Settlement';
+            $('balanceKicker').textContent = 'Balance on Delivery · DuitNow';
             $('balanceInstr').textContent = `Transfer via DuitNow (Ref: ${order.id}) and scan to share receipt on WhatsApp.`;
             $('balanceUpiLine').textContent = `DuitNow / Maybank: ${acctNo}`;
             $('balanceQrCaption').textContent = 'WhatsApp Receipt';
@@ -2853,7 +2786,6 @@
           ? 'Hold frames side-by-side (leave 5–7 cm gap) and pencil two level spots matching the rear keyholes.'
           : 'Hold the frame flat on your wall and pencil two level spots matching the rear keyhole spacing.';
 
-        const ledOn = Boolean(Number(order.led_enabled) !== 0);
         if (!ledOn) {
           $('step3Desc').textContent = 'Slide rear keyholes onto the brass screws until flush against the wall. Zero wiring needed.';
         } else if (order.led_power === 'cordless') {
@@ -2958,13 +2890,6 @@
       /* ======================================================================
          5. EVENT BINDINGS
          ====================================================================== */
-      for (let i = 0; i < 4; i++) {
-        $(`gate${i}`).addEventListener('change', () => {
-          syncGateVisuals();
-          if (state.order) saveGateChecks(state.order.id);
-        });
-      }
-
       [$('giftTo'), $('giftFrom'), $('giftMsg')].forEach((el) => {
         el.addEventListener('input', saveGiftCard);
       });

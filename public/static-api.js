@@ -40,6 +40,9 @@
   if (IS_BROWSER && !STATIC_MODE) {
     return;
   }
+  if (IS_BROWSER) {
+    window.SALMA_STATIC_MODE = true;
+  }
 
   var STORAGE_KEY = 'salma_static_db_v2';
   var ORDER_STAGES = [

@@ -109,7 +109,7 @@
       title: 'Nikah Gift Under ₹999',
       platform: 'IG Reel + Status',
       hook: 'A Nikah gift they keep on their shelf for ten years.',
-      caption: 'Mirror-gold cast acrylic on fluted wood with a solid slotted base. Custom couple names and date engraved cleanly. Starts at ₹699 with Chennai delivery.',
+      caption: 'Mirror-gold cast acrylic on fluted wood with a solid slotted base. Custom couple names and date engraved cleanly. Starts at ₹499 with Chennai delivery.',
       hashtags: '#NikahGift #ChennaiWeddings #IslamicGifts #SalmaDesigns'
     },
     {
@@ -178,6 +178,7 @@
     visTemplate: 'day_night_split',
     visCarouselSlide: 0,
     visCustomDataUrl: '',
+    prodCustomDataUrl: '',
     visImgCache: {},
     pendingProofGate: null,
     pendingBalanceGate: null,
@@ -618,6 +619,9 @@
     if (ticketLink) {
       const targetOrder = activeOrders[0] || state.orders[0];
       ticketLink.href = targetOrder ? `/ticket?id=${encodeURIComponent(targetOrder.id)}` : '/ticket';
+      ticketLink.title = targetOrder
+        ? `Open Latest Job Sheet (${targetOrder.id})`
+        : 'Open Latest Job Sheet';
     }
   }
 
@@ -746,11 +750,7 @@
         sub: 'Calculate discounts for 5+ flats or 25–100 Nikah gifts',
         badge: 'Quote',
         keywords: 'bulk quoter apartment wedding nikah group buy favors quote',
-        run: () => {
-          switchTab('overview');
-          const el = $('bulkQuoterCard');
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
+        run: () => openBulkQuoterModal()
       },
       {
         group: 'Quick Tasks',
@@ -1278,47 +1278,84 @@
     );
   }
 
-  /* MyGate / Nikah Bulk & Group-Buy Quick Quoter */
+  /* Demo Setup Warning Banner (Only when placeholder WA or UPI is active) */
+  function updateDemoSetupBanner() {
+    const banner = $('demoSetupBanner');
+    if (!banner) return;
+    const s = state.settings || {};
+    const waDigits = cleanPhone(s.whatsapp_number || s.whatsapp || '');
+    const upi = String(s.upi_id || '').trim().toLowerCase();
+    const isDemoWa = !waDigits || waDigits === '919840000000';
+    const isDemoUpi = !upi || upi === 'salmadesigns@okhdfcbank';
+    banner.classList.toggle('hidden', !(isDemoWa || isDemoUpi));
+  }
+
+  function jumpToShopSetupSettings() {
+    switchTab('website');
+    const waInput = $('setWhatsapp');
+    const upiInput = $('setUpiId');
+    const waDigits = cleanPhone(state.settings.whatsapp_number || state.settings.whatsapp || '');
+    const targetInput = (!waDigits || waDigits === '919840000000') ? waInput : upiInput;
+    const form = $('settingsForm');
+    if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (targetInput) {
+      flashAutoFilledField(targetInput);
+      setTimeout(() => targetInput.focus(), 220);
+    }
+  }
+
+  /* MyGate / Nikah Bulk & Group-Buy Quick Quoter Modal */
+  function openBulkQuoterModal() {
+    renderBulkQuoter();
+    if ($('bulkQuoterModal')) $('bulkQuoterModal').classList.add('open');
+  }
+
+  function closeBulkQuoterModal() {
+    if ($('bulkQuoterModal')) $('bulkQuoterModal').classList.remove('open');
+  }
+
   function computeBulkQuote() {
     const sel = $('bqPiece');
     const opt = sel && sel.options[sel.selectedIndex];
-    const templateId = sel ? sel.value : 'custom_nameplate';
-    const pieceLabel = opt ? opt.textContent : 'Custom Apartment Nameplate';
-    const baseInr = Number(opt?.dataset.inr || 1799);
+    const templateId = opt?.dataset.template || (sel ? sel.value : 'custom_nameplate');
+    const pieceLabel = opt ? opt.textContent : 'MasyaAllah Custom Flat Nameplate';
+    const baseInr = Number(opt?.dataset.inr || 899);
     const minsPerUnit = Number(opt?.dataset.mins || 14);
+    const customW = Number(opt?.dataset.w || 0);
+    const customH = Number(opt?.dataset.h || 0);
     const qty = Math.max(1, Number($('bqQty')?.value || 10));
     const withLed = Boolean($('bqLed')?.checked);
     const finish = $('bqFinish')?.value || 'Burmese Teak';
     const community = $('bqCommunity')?.value.trim() || '';
 
-    const ledAdd = withLed ? (templateId === 'nikah_gift_stand' ? 150 : 250) : 0;
+    const ledAdd = withLed ? (templateId === 'nikah_gift_stand' ? 250 : 300) : 0;
     const rawUnit = baseInr + ledAdd;
     let unitInr = rawUnit;
     let tierText = 'Standard Rate';
 
     if (state.bqMode === 'mygate') {
       if (qty >= 20) {
-        unitInr = Math.max(499, rawUnit - 400);
-        tierText = '20+ Flats · Save ₹400 each';
+        unitInr = Math.max(349, Math.round(rawUnit * 0.8));
+        tierText = '20+ Flats · 20% Off';
       } else if (qty >= 10) {
-        unitInr = Math.max(499, rawUnit - 300);
-        tierText = '10+ Flats · Save ₹300 each';
+        unitInr = Math.max(379, Math.round(rawUnit * 0.85));
+        tierText = '10+ Flats · 15% Off';
       } else if (qty >= 5) {
-        unitInr = Math.max(499, rawUnit - 200);
-        tierText = '5+ Flats · Save ₹200 each';
+        unitInr = Math.max(399, Math.round(rawUnit * 0.9));
+        tierText = '5+ Flats · 10% Off';
       } else {
-        tierText = 'Add 5+ flats to save ₹200 each';
+        tierText = 'Add 5+ flats for 10% off';
       }
     } else {
       if (qty >= 100) {
-        unitInr = Math.round(rawUnit * 0.7);
-        tierText = '100+ Wedding Gifts · 30% Off';
+        unitInr = Math.max(349, Math.round(rawUnit * 0.75));
+        tierText = '100+ Wedding Gifts · 25% Off';
       } else if (qty >= 50) {
-        unitInr = Math.round(rawUnit * 0.78);
-        tierText = '50+ Wedding Gifts · 22% Off';
+        unitInr = Math.max(379, Math.round(rawUnit * 0.82));
+        tierText = '50+ Wedding Gifts · 18% Off';
       } else if (qty >= 25) {
-        unitInr = Math.round(rawUnit * 0.85);
-        tierText = '25+ Wedding Gifts · 15% Off';
+        unitInr = Math.max(399, Math.round(rawUnit * 0.88));
+        tierText = '25+ Wedding Gifts · 12% Off';
       } else {
         tierText = 'Add 25+ pieces for wedding discount';
       }
@@ -1334,6 +1371,8 @@
     return {
       templateId,
       pieceLabel,
+      customW,
+      customH,
       qty,
       withLed,
       finish,
@@ -1383,13 +1422,14 @@
 
   function loadBulkQuoteInCnc() {
     const q = computeBulkQuote();
+    closeBulkQuoterModal();
     state.cncOrderId = null;
     state.cncOrderCustomer = '';
     updateLinkedOrderBadge();
     if ($('cncTemplate')) $('cncTemplate').value = q.templateId;
     const def = TEMPLATE_DEFAULTS[q.templateId] || { w: 355, h: 203 };
-    if ($('cncW')) $('cncW').value = def.w;
-    if ($('cncH')) $('cncH').value = def.h;
+    if ($('cncW')) $('cncW').value = q.customW || def.w;
+    if ($('cncH')) $('cncH').value = q.customH || def.h;
     if ($('cncQty')) $('cncQty').value = Math.min(60, q.qty);
     if ($('cncFinish')) selectBestOption($('cncFinish'), q.finish);
     if ($('cncLed')) $('cncLed').checked = q.withLed;
@@ -1544,35 +1584,17 @@
               <button type="button" class="icon-btn icon-btn-cnc" data-load-cnc="${escapeAttr(o.id)}" title="Open this order in Cut Files (CNC)">
                 <span>Open Cut File</span>
               </button>
-              <button type="button" class="icon-btn icon-btn-proof" data-copy-proof="${escapeAttr(o.id)}" title="Copy Proof &amp; 50% UPI Link">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span>Copy Proof Link</span>
-              </button>
-              <a href="/proof?id=${encodeURIComponent(o.id)}" target="_blank" rel="noopener" class="icon-btn" title="Open Customer Proof &amp; UPI Page">
-                <span>View Proof &#8599;</span>
-              </a>
-              <a href="/ticket?id=${encodeURIComponent(o.id)}" target="_blank" rel="noopener" class="icon-btn" title="Print Job Sheet">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
-                <span>Job Sheet</span>
-              </a>
-              <a href="/slip?id=${encodeURIComponent(o.id)}" target="_blank" rel="noopener" class="icon-btn" title="Print Gift &amp; Packing Slip">
-                <span>Packing &amp; Gift Slip</span>
-              </a>
               <a href="${escapeAttr(buildOrderWhatsApp(o))}" target="_blank" rel="noopener" class="icon-btn icon-btn-wa" title="Message Customer on WhatsApp">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
                 <span>WhatsApp</span>
+              </a>
+              <a href="/proof?id=${encodeURIComponent(o.id)}" target="_blank" rel="noopener" class="icon-btn icon-btn-proof" title="Open Customer Proof &amp; UPI Page">
+                <span>Proof &#8599;</span>
               </a>
             </div>
           </div>
         `;
       }).join('');
-
-      ordersList.querySelectorAll('[data-copy-proof]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const order = state.orders.find((x) => String(x.id) === btn.dataset.copyProof);
-          if (order) copyProofLink(order);
-        });
-      });
 
       ordersList.querySelectorAll('[data-load-cnc]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1739,7 +1761,7 @@
       ctx.font = '600 26px "Plus Jakarta Sans", -apple-system, sans-serif';
       ctx.fillText('Allah & Muhammad Wall Frames · Starts at ₹499', W / 2, 254);
 
-      // 3. Center Elevated Scannable QR Plaque
+      // 3. Center Raised Scannable QR Plaque
       const cardSize = 576;
       const cardX = Math.round((W - cardSize) / 2);
       const cardY = 442;
@@ -3960,7 +3982,7 @@
 
   function extractInrNumber(text) {
     const m = String(text || '').replace(/,/g, '').match(/₹\s*(\d+)/);
-    return m ? Number(m[1]) : 2499;
+    return m ? Number(m[1]) : 999;
   }
 
   async function renderVisualCanvas(forExport = false) {
@@ -3980,7 +4002,7 @@
     const showSafe = !forExport && $('visSafeZone').checked;
 
     const headline = $('visHeadline').value.trim() || 'Warm Light. Sacred Wood.';
-    const pricePill = $('visPricePill').value.trim() || '₹2,499 · Free Chennai Delivery';
+    const pricePill = $('visPricePill').value.trim() || '₹999 · Made in Chennai';
     const handle = $('visHandle').value.trim() || '@salmadesigns.chennai';
     const specNote = $('visSpecNote').value.trim() || '12"×12" · Burmese Teak';
 
@@ -4624,7 +4646,7 @@
     return {
       selectedSrc: state.visCustomDataUrl || $('visPhoto').value,
       headline: $('visHeadline').value.trim() || 'Warm Light. Sacred Wood.',
-      pricePill: $('visPricePill').value.trim() || '₹2,499 · Free Chennai Delivery',
+      pricePill: $('visPricePill').value.trim() || '₹999 · Made in Chennai',
       handle: $('visHandle').value.trim() || '@salmadesigns.chennai',
       specNote: $('visSpecNote').value.trim() || '12"×12" · Burmese Teak',
       warmth,
@@ -5216,7 +5238,7 @@
       const opts = {
         selectedSrc: state.visCustomDataUrl || $('visPhoto').value,
         headline: $('visHeadline').value.trim() || 'Warm Light. Sacred Wood.',
-        pricePill: $('visPricePill').value.trim() || '₹2,499 · Free Chennai Delivery',
+        pricePill: $('visPricePill').value.trim() || '₹999 · Made in Chennai',
         handle: $('visHandle').value.trim() || '@salmadesigns.chennai',
         specNote: $('visSpecNote').value.trim() || '12"×12" · Burmese Teak',
         warmth,
@@ -5399,6 +5421,7 @@
     }
     syncGeminiBadges();
     updatePinUiStatus();
+    updateDemoSetupBanner();
   }
 
   async function saveSettings(e) {
@@ -5438,6 +5461,7 @@
       if ($('setStudioPin')) $('setStudioPin').value = '';
       syncGeminiBadges();
       updatePinUiStatus();
+      updateDemoSetupBanner();
       renderShopShareCard();
       showToast(newStudioPin ? 'Website settings & Studio PIN updated!' : 'Your website is updated live!', 'emerald');
     } catch (err) {
@@ -5479,6 +5503,157 @@
     }
   }
 
+  function normalizeStudioCategory(raw) {
+    const v = String(raw || '').trim().toLowerCase();
+    if (v.includes('makkah') || v.includes('mecca') || v.includes('madinah') || v.includes('medina') || v.includes('kaaba')) {
+      return 'Makkah & Madinah';
+    }
+    if (v.includes('pair') || v.includes('allah')) return 'Pairs';
+    if (v.includes('door') || v.includes('plaque') || v.includes('nameplate') || v.includes('entrance')) {
+      return 'Main Door';
+    }
+    if (v.includes('gift') || v.includes('stand') || v.includes('nikah') || v.includes('eid')) return 'Gifts';
+    return 'Frames';
+  }
+
+  function compressImageFileToDataUrl(file, maxDim = 900, quality = 0.82) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Could not read photo file'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('File is not a valid photo'));
+        img.onload = () => {
+          let w = img.naturalWidth || img.width || 900;
+          let h = img.naturalHeight || img.height || 900;
+          const longest = Math.max(w, h);
+          if (longest > maxDim) {
+            const scale = maxDim / longest;
+            w = Math.max(1, Math.round(w * scale));
+            h = Math.max(1, Math.round(h * scale));
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          resolve({ dataUrl, width: w, height: h, kb: Math.max(1, Math.round((dataUrl.length * 0.75) / 1024)) });
+        };
+        img.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleProdPhotoUpload(file) {
+    if (!file) return;
+    if (file.type && !file.type.startsWith('image/')) {
+      showToast('Please pick a JPG, PNG, or WebP photo');
+      return;
+    }
+    try {
+      const compressed = await compressImageFileToDataUrl(file, 900, 0.82);
+      state.prodCustomDataUrl = compressed.dataUrl;
+      if ($('prodImagePreview')) $('prodImagePreview').src = compressed.dataUrl;
+      if ($('prodPhotoFileName')) {
+        $('prodPhotoFileName').textContent = `${file.name} (${compressed.width}×${compressed.height} · ${compressed.kb} KB)`;
+      }
+      if ($('prodPhotoFilePill')) $('prodPhotoFilePill').classList.remove('hidden');
+      showToast(`Phone photo ready (${compressed.kb} KB) — tap Save Frame!`, 'emerald');
+    } catch (err) {
+      showToast(`Photo upload failed: ${err.message}`);
+    }
+  }
+
+  async function reloadStudioData() {
+    const [bootRes, analyticsRes, radarRes] = await Promise.allSettled([
+      apiJson('/api/bootstrap'),
+      apiJson('/api/analytics'),
+      fetch('/api/radar').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    ]);
+    if (bootRes.status === 'fulfilled') {
+      const data = bootRes.value || {};
+      state.settings = data.settings || {};
+      state.products = data.products || [];
+      state.orders = data.orders || [];
+      state.inventory = data.inventory || [];
+      state.remnants = data.remnants || [];
+      state.social_posts = data.social_posts || [];
+      if (state.settings.instagram_handle && $('visHandle')) $('visHandle').value = state.settings.instagram_handle;
+    }
+    if (analyticsRes.status === 'fulfilled') state.analytics = analyticsRes.value;
+    if (radarRes.status === 'fulfilled' && radarRes.value) {
+      state.radar = radarRes.value;
+      if (typeof radarRes.value.festive_rush === 'boolean') {
+        state.festiveRush = radarRes.value.festive_rush;
+      }
+    }
+    hydrateSettingsForm();
+    populateOrderProductSelect();
+    renderOverview();
+    renderCmsProducts();
+    renderKanban();
+    renderInventory();
+    renderRemnants();
+    renderSocial();
+    renderRadar();
+    renderBulkQuoter();
+    updateRailCounters();
+    updatePinUiStatus();
+    updateDemoSetupBanner();
+  }
+
+  function handleBackupRestoreFile(file) {
+    if (!file) return;
+    const inputEl = $('backupRestoreInput');
+    const reader = new FileReader();
+    reader.onerror = () => {
+      if (inputEl) inputEl.value = '';
+      showToast('Could not read that backup file');
+    };
+    reader.onload = async () => {
+      let parsed = null;
+      try {
+        parsed = JSON.parse(String(reader.result || ''));
+      } catch (_) {
+        if (inputEl) inputEl.value = '';
+        showToast('Invalid .json backup file');
+        return;
+      }
+      const validKeys = ['settings', 'products', 'orders', 'inventory', 'remnants', 'social_posts'];
+      if (!parsed || typeof parsed !== 'object' || !validKeys.some((k) => parsed[k] !== undefined)) {
+        if (inputEl) inputEl.value = '';
+        showToast('This file is not a Salma Studio backup snapshot');
+        return;
+      }
+      const prodCount = Array.isArray(parsed.products) ? parsed.products.length : 0;
+      const ordCount = Array.isArray(parsed.orders) ? parsed.orders.length : 0;
+      const ok = confirm(
+        `Restore backup from "${file.name}"?\n\nFound ${prodCount} frames and ${ordCount} orders. Current studio data will be replaced.`
+      );
+      if (!ok) {
+        if (inputEl) inputEl.value = '';
+        return;
+      }
+      try {
+        await apiJson('/api/backup/restore', {
+          method: 'POST',
+          body: JSON.stringify(parsed)
+        });
+        await reloadStudioData();
+        showToast('Backup restored! All frames, orders & settings loaded.', 'emerald');
+      } catch (err) {
+        showToast(`Restore failed: ${err.message}`);
+      } finally {
+        if (inputEl) inputEl.value = '';
+      }
+    };
+    reader.readAsText(file);
+  }
+
   function renderCmsProducts() {
     const list = $('cmsProductsList');
     $('cmsProductCount').textContent = String(state.products.length);
@@ -5498,6 +5673,7 @@
       const myr = Number(p.price_myr ?? p.myr_price ?? Math.round(inr / 10));
       const ledMyr = Number(p.price_led_myr ?? Math.round(ledInr / 10));
       const thumb = p.image || p.image_url || '/images/allah-muhammad-night.jpg';
+      const displayCat = normalizeStudioCategory(p.category || 'Frames');
       const classicLabel = state.currency === 'MYR' ? `RM ${Math.round(myr)}` : `₹${Math.round(inr).toLocaleString('en-IN')}`;
       const ledLabel = state.currency === 'MYR' ? `RM ${Math.round(ledMyr)}` : `₹${Math.round(ledInr).toLocaleString('en-IN')}`;
 
@@ -5510,7 +5686,7 @@
               ${p.badge ? `<span class="status-pill status-brass">${escapeHtml(p.badge)}</span>` : ''}
             </div>
             <div class="cms-prod-meta">
-              ${escapeHtml(p.category || 'Frames')} · <span class="mono">${escapeHtml(p.size || p.size_label || '')}</span>
+              ${escapeHtml(displayCat)} · <span class="mono">${escapeHtml(p.size || p.size_label || '')}</span>
             </div>
             <div class="cms-price-tag">
               <span class="cms-price-chip">${classicLabel} (Classic)</span>
@@ -5581,7 +5757,7 @@
     $('productModalTitle').textContent = prod ? 'Edit Frame' : 'Add New Frame';
     $('prodId').value = prod ? prod.id : '';
     $('prodTitle').value = prod ? (prod.title || prod.name || '') : '';
-    $('prodCategory').value = prod ? (prod.category || 'Frames') : 'Frames';
+    $('prodCategory').value = prod ? normalizeStudioCategory(prod.category || 'Frames') : 'Frames';
     $('prodSize').value = prod ? (prod.size || prod.size_label || '') : '10"×10"';
     const baseInr = prod ? Number(prod.price_inr ?? 999) : 999;
     const ledInr = prod ? Number(prod.price_led_inr ?? (baseInr + 300)) : 1299;
@@ -5594,10 +5770,22 @@
 
     const imgSelect = $('prodImage');
     const rawImg = prod ? (prod.image || prod.image_url || '/images/allah-muhammad-night.jpg') : '/images/allah-muhammad-night.jpg';
-    const cleanImg = String(rawImg).split('?')[0];
-    const hasOpt = Array.from(imgSelect.options).some((o) => o.value === cleanImg);
-    imgSelect.value = hasOpt ? cleanImg : '/images/allah-muhammad-night.jpg';
-    $('prodImagePreview').src = imgSelect.value;
+    const isCustomData = String(rawImg).startsWith('data:image/');
+    if ($('prodPhotoUpload')) $('prodPhotoUpload').value = '';
+
+    if (isCustomData) {
+      state.prodCustomDataUrl = rawImg;
+      $('prodImagePreview').src = rawImg;
+      if ($('prodPhotoFileName')) $('prodPhotoFileName').textContent = 'Custom uploaded photo';
+      if ($('prodPhotoFilePill')) $('prodPhotoFilePill').classList.remove('hidden');
+    } else {
+      state.prodCustomDataUrl = '';
+      if ($('prodPhotoFilePill')) $('prodPhotoFilePill').classList.add('hidden');
+      const cleanImg = String(rawImg).split('?')[0];
+      const hasOpt = Array.from(imgSelect.options).some((o) => o.value === cleanImg);
+      imgSelect.value = hasOpt ? cleanImg : '/images/allah-muhammad-night.jpg';
+      $('prodImagePreview').src = imgSelect.value;
+    }
 
     $('prodBadge').value = prod ? (prod.badge || '') : '';
     $('prodActive').checked = prod ? Boolean(prod.active !== 0 && prod.active !== false) : true;
@@ -5611,15 +5799,17 @@
     const priceLedInr = Number($('prodLedInr')?.value) || (priceInr + 300);
     const priceMyr = Number($('prodMyr').value) || Math.round(priceInr / 10);
     const priceLedMyr = Number($('prodLedMyr')?.value) || Math.round(priceLedInr / 10);
+    const finalImage = state.prodCustomDataUrl || $('prodImage').value;
     const payload = {
       title: $('prodTitle').value.trim(),
-      category: $('prodCategory').value,
+      category: normalizeStudioCategory($('prodCategory').value),
       size: $('prodSize').value.trim(),
       price_inr: priceInr,
       price_led_inr: priceLedInr,
       price_myr: priceMyr,
       price_led_myr: priceLedMyr,
-      image: $('prodImage').value,
+      image: finalImage,
+      image_url: finalImage,
       badge: $('prodBadge').value.trim(),
       active: $('prodActive').checked
     };
@@ -5640,6 +5830,7 @@
         });
         state.products.push(res.product || res);
       }
+      state.prodCustomDataUrl = '';
       $('productModal').classList.remove('open');
       renderCmsProducts();
       populateOrderProductSelect();
@@ -5752,6 +5943,33 @@
     $('proofGateModal').classList.add('open');
   }
 
+  function buildReviewRequestWhatsApp(order) {
+    const cust = order.customer || order.customer_name || 'Customer';
+    const prod = order.product_title || order.product || 'wall frame';
+    const waPretty = formatDisplayWhatsapp(state.settings.whatsapp_number || state.settings.whatsapp || '919840000000');
+    const body = `Assalamu Alaikum ${cust}! Hope your family loves the ${prod} (${order.id})! Share a quick photo or 10-sec evening LED video on WhatsApp (${waPretty}) and enjoy ₹250 OFF your next frame or Nikah gift.`;
+    const targetPhone = cleanPhone(order.phone || state.settings.whatsapp_number || '919840000000');
+    return `https://wa.me/${targetPhone}?text=${encodeURIComponent(body)}`;
+  }
+
+  function getStagePrimaryAction(stage) {
+    switch (stage) {
+      case 'Inquiry':
+        return { label: 'Send Proof (WA)', cls: 'btn-whatsapp', action: 'send_proof' };
+      case 'Proof Sent':
+        return { label: 'Mark 50% Paid', cls: 'btn-brass', action: 'mark_advance' };
+      case 'Advance Paid':
+        return { label: 'Open Cut File', cls: 'btn-load-cnc', action: 'open_cnc' };
+      case 'Cutting':
+        return { label: 'Ready to Pack →', cls: 'btn-obsidian', action: 'ready_pack' };
+      case 'LED & Glue':
+        return { label: 'Pack & Send →', cls: 'btn-brass', action: 'slip_and_send' };
+      case 'Dispatched':
+      default:
+        return { label: 'Ask for Review', cls: 'btn-whatsapp', action: 'review_wa' };
+    }
+  }
+
   function openBalanceGateModal(order, patch, balanceDue) {
     state.pendingBalanceGate = { order, patch, balanceDue };
     const cust = order.customer || order.customer_name || 'Customer';
@@ -5764,8 +5982,20 @@
     if ($('balanceGateTitle')) {
       $('balanceGateTitle').textContent = `Wait — ${balDisplay} balance is still unpaid!`;
     }
+    if ($('btnBalGateOpenSlip')) {
+      $('btnBalGateOpenSlip').href = `/slip?id=${encodeURIComponent(order.id)}`;
+    }
     $('balGateOverrideReason').value = 'Cash on Delivery (Porter)';
     $('balanceGateModal').classList.add('open');
+  }
+
+  function closeAllCardMoreMenus(exceptEl = null) {
+    document.querySelectorAll('.card-more-menu[open]').forEach((menu) => {
+      if (menu !== exceptEl) {
+        menu.removeAttribute('open');
+        menu.classList.remove('is-open-up');
+      }
+    });
   }
 
   function renderKanban() {
@@ -5775,36 +6005,43 @@
       const colInr = items.reduce((s, o) => s + Number(o.total_inr ?? o.price_inr ?? 0), 0);
       const colMyr = items.reduce((s, o) => s + Number(o.total_myr ?? Math.round((Number(o.total_inr ?? 0)) / 10)), 0);
       const colLabel = STAGE_LABELS[stage] || stage;
+      const primarySpec = getStagePrimaryAction(stage);
 
       const cardsHtml = items.map((o) => {
         const cust = o.customer || o.customer_name || 'Customer';
+        const area = o.area || o.city || 'Chennai';
         const prod = o.product_title || o.product || 'Custom Frame';
         const inr = Number(o.total_inr ?? o.price_inr ?? 0);
         const myr = o.total_myr ?? Math.round(inr / 10);
         const advPaid = Number(o.advance_paid || 0) > 0 || o.advance_paid === true;
+        const balPaid = Number(o.balance_paid || 0) > 0 || o.balance_paid === true;
         const proofOk = Boolean(o.proof_approved);
         const thumb = getOrderThumbnail(o);
         const ship = computeOrderShipping(o);
+        const payPillText = balPaid ? 'Paid Full' : (advPaid ? '50% Paid' : '50% Due');
+        const payPillCls = balPaid || advPaid ? 'status-pass' : 'status-warn';
 
         return `
           <article class="kanban-card" data-order-card="${escapeAttr(o.id)}">
             <div class="kanban-card-top">
               <img class="kanban-thumb" src="${escapeAttr(thumb)}" alt="${escapeAttr(prod)}" loading="lazy">
-              <div class="kanban-top-info">
-                <span class="order-id-pill">${escapeHtml(o.id)}</span>
-                <span class="status-pill ${advPaid ? 'status-pass' : 'status-warn'}">${advPaid ? '50% Paid' : '50% Unpaid'}</span>
+              <div class="kanban-head-meta">
+                <div class="kanban-top-info">
+                  <span class="order-id-pill">${escapeHtml(o.id)}</span>
+                  <span class="status-pill ${payPillCls}">${payPillText}</span>
+                </div>
+                <div class="kanban-customer">${escapeHtml(cust)} <span class="kanban-area">· ${escapeHtml(area)}</span></div>
               </div>
             </div>
-            <div>
-              <div class="kanban-customer">${escapeHtml(cust)}</div>
-              <div class="kanban-meta">${escapeHtml(prod)} · <span class="mono">${escapeHtml(o.size || '')}</span></div>
-              <div class="kanban-meta">${escapeHtml(o.finish || 'Teak Wood')} · ${escapeHtml(o.area || o.city || 'Chennai')}</div>
+
+            <div class="kanban-prod-line">
+              <div class="kanban-prod-copy">
+                <div class="kanban-prod-title">${escapeHtml(prod)}</div>
+                <div class="kanban-meta">${escapeHtml(o.finish || 'Teak Wood')}${o.size ? ` · <span class="mono">${escapeHtml(o.size)}</span>` : ''}</div>
+              </div>
+              <div class="kanban-price mono">${formatMoney(inr, myr)}</div>
             </div>
-            <div class="kanban-price mono">${formatMoney(inr, myr)}</div>
-            <button type="button" class="carrier-pill" data-ord-carrier="${escapeAttr(o.id)}" title="Edit Delivery &amp; Tracking">
-              <span class="mono">${escapeHtml(ship.carrier)} · ${ship.weightKg} kg${ship.tracking ? ` · ${escapeHtml(ship.tracking)}` : ''}</span>
-              <span>&#9998;</span>
-            </button>
+
             <div class="check-pills-row">
               <button type="button" class="check-pill ${proofOk ? 'is-checked' : ''}" data-ord-proof="${escapeAttr(o.id)}" aria-pressed="${proofOk}">
                 <span>${proofOk ? '✓' : '○'}</span>
@@ -5815,21 +6052,42 @@
                 <span>50% Advance</span>
               </button>
             </div>
-            <div class="kanban-actions">
-              ${stageIdx > 0 ? `<button type="button" class="btn btn-outline btn-xs" data-ord-move="${escapeAttr(o.id)}" data-dir="-1" title="Move back" aria-label="Move step back">&larr;</button>` : ''}
-              ${stageIdx < STAGES.length - 1 ? `<button type="button" class="btn btn-obsidian btn-xs" data-ord-move="${escapeAttr(o.id)}" data-dir="1" title="Move to next step" aria-label="Move to next step">&rarr;</button>` : ''}
-              <a href="${escapeAttr(buildOrderWhatsApp(o))}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-xs btn-wa-mini">WhatsApp</a>
-              <a href="/ticket?id=${encodeURIComponent(o.id)}" target="_blank" rel="noopener" class="btn btn-outline btn-xs">Job Sheet</a>
+
+            <div class="kanban-next-row">
+              <button type="button" class="btn ${primarySpec.cls} btn-xs btn-stage-primary" data-stage-primary="${escapeAttr(o.id)}" data-primary-action="${primarySpec.action}">
+                ${escapeHtml(primarySpec.label)}
+              </button>
+
+              <details class="card-more-menu" data-more-order="${escapeAttr(o.id)}">
+                <summary class="card-more-btn" aria-label="More actions for ${escapeAttr(o.id)}">More &#9662;</summary>
+                <div class="card-more-dropdown" role="menu">
+                  <a href="${escapeAttr(buildOrderWhatsApp(o))}" target="_blank" rel="noopener" class="card-more-item" role="menuitem">WhatsApp Customer</a>
+                  <button type="button" class="card-more-item" data-copy-proof="${escapeAttr(o.id)}" role="menuitem">Copy Proof Link</button>
+                  <a href="/proof?id=${encodeURIComponent(o.id)}" target="_blank" rel="noopener" class="card-more-item" role="menuitem">Open Proof &#8599;</a>
+                  <div class="card-more-sep"></div>
+                  <a href="/ticket?id=${encodeURIComponent(o.id)}" target="_blank" rel="noopener" class="card-more-item" role="menuitem">Job Sheet</a>
+                  <a href="/slip?id=${encodeURIComponent(o.id)}" target="_blank" rel="noopener" class="card-more-item" role="menuitem">Packing &amp; Gift Slip</a>
+                  <button type="button" class="card-more-item" data-load-cnc="${escapeAttr(o.id)}" role="menuitem">Open Cut File</button>
+                  <button type="button" class="card-more-item" data-ord-carrier="${escapeAttr(o.id)}" role="menuitem">
+                    <span>Carrier / Tracking</span>
+                    <span class="card-more-sub mono">${escapeHtml(ship.carrier)}</span>
+                  </button>
+                  ${stageIdx > 0 || stageIdx < STAGES.length - 1 ? '<div class="card-more-sep"></div>' : ''}
+                  ${stageIdx > 0 ? `<button type="button" class="card-more-item" data-ord-move="${escapeAttr(o.id)}" data-dir="-1" role="menuitem">&larr; Move Back</button>` : ''}
+                  ${stageIdx < STAGES.length - 1 ? `<button type="button" class="card-more-item" data-ord-move="${escapeAttr(o.id)}" data-dir="1" role="menuitem">Move Next &rarr;</button>` : ''}
+                </div>
+              </details>
             </div>
-            <div class="kanban-bridge-row">
-              <button type="button" class="btn btn-load-cnc btn-xs" data-load-cnc="${escapeAttr(o.id)}">Open Cut File</button>
-              <a href="/slip?id=${encodeURIComponent(o.id)}" target="_blank" rel="noopener" class="btn btn-outline btn-xs">Packing &amp; Gift Slip</a>
-              <a href="/proof?id=${encodeURIComponent(o.id)}" target="_blank" rel="noopener" class="btn btn-outline btn-xs">Proof &#8599;</a>
-            </div>
-            <div class="kanban-proof-row">
-              <button type="button" class="btn btn-proof-soft btn-xs" data-copy-proof="${escapeAttr(o.id)}">Copy Proof Link</button>
-              ${o.balance_paid ? '<span class="status-pill status-pass">Paid Full</span>' : '<span class="status-pill status-neutral">50% Left</span>'}
-            </div>
+
+            ${stage === 'Inquiry' ? `
+              <div class="kanban-inline-confirm hidden" data-proof-prompt="${escapeAttr(o.id)}" role="status">
+                <span>Sent on WhatsApp?</span>
+                <div class="kanban-inline-confirm-btns">
+                  <button type="button" class="btn btn-brass btn-xs" data-confirm-proof-sent="${escapeAttr(o.id)}">Move to Proof Sent &rarr;</button>
+                  <button type="button" class="pill-clear-btn" data-dismiss-proof-sent="${escapeAttr(o.id)}" aria-label="Dismiss">&times;</button>
+                </div>
+              </div>
+            ` : ''}
           </article>
         `;
       }).join('');
@@ -5849,8 +6107,70 @@
       `;
     }).join('');
 
+    // Wire 1-Tap Context-Aware Primary Next-Step Button per Stage
+    board.querySelectorAll('[data-stage-primary]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const order = state.orders.find((o) => String(o.id) === btn.dataset.stagePrimary);
+        if (!order) return;
+        const action = btn.dataset.primaryAction;
+
+        if (action === 'send_proof') {
+          window.open(buildOrderWhatsApp(order), '_blank', 'noopener');
+          const promptBar = board.querySelector(`[data-proof-prompt="${CSS.escape(String(order.id))}"]`);
+          if (promptBar) promptBar.classList.remove('hidden');
+          showToast('WhatsApp opened — tap "Move to Proof Sent →" once sent!');
+        } else if (action === 'mark_advance') {
+          await updateOrder(order, { advance_paid: true, stage: 'Advance Paid', status: 'Advance Paid' });
+        } else if (action === 'open_cnc') {
+          loadOrderInCnc(order);
+        } else if (action === 'ready_pack') {
+          await updateOrder(order, { stage: 'LED & Glue', status: 'LED & Glue' });
+        } else if (action === 'slip_and_send') {
+          const balPaid = Number(order.balance_paid || 0) > 0 || order.balance_paid === true;
+          if (balPaid) {
+            window.open(`/slip?id=${encodeURIComponent(order.id)}`, '_blank', 'noopener');
+            await updateOrder(order, { stage: 'Dispatched', status: 'Dispatched' });
+          } else {
+            await updateOrder(order, { stage: 'Dispatched', status: 'Dispatched' });
+          }
+        } else if (action === 'review_wa') {
+          window.open(buildReviewRequestWhatsApp(order), '_blank', 'noopener');
+          showToast(`Review request ready for ${order.customer || 'customer'}!`);
+        }
+      });
+    });
+
+    // Inline confirmation bar after Send Proof on WhatsApp
+    board.querySelectorAll('[data-confirm-proof-sent]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const order = state.orders.find((o) => String(o.id) === btn.dataset.confirmProofSent);
+        if (order) await updateOrder(order, { stage: 'Proof Sent', status: 'Proof Sent' });
+      });
+    });
+
+    board.querySelectorAll('[data-dismiss-proof-sent]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const promptBar = board.querySelector(`[data-proof-prompt="${CSS.escape(String(btn.dataset.dismissProofSent))}"]`);
+        if (promptBar) promptBar.classList.add('hidden');
+      });
+    });
+
+    // Single-open smart positioning for More ▾ menus
+    board.querySelectorAll('.card-more-menu').forEach((menu) => {
+      menu.addEventListener('toggle', () => {
+        if (menu.open) {
+          closeAllCardMoreMenus(menu);
+          const rect = menu.getBoundingClientRect();
+          menu.classList.toggle('is-open-up', rect.bottom + 270 > window.innerHeight && rect.top > 280);
+        } else {
+          menu.classList.remove('is-open-up');
+        }
+      });
+    });
+
     board.querySelectorAll('[data-ord-move]').forEach((btn) => {
       btn.addEventListener('click', async () => {
+        closeAllCardMoreMenus();
         const order = state.orders.find((o) => String(o.id) === btn.dataset.ordMove);
         if (!order) return;
         const curStage = order.stage || order.status || 'Inquiry';
@@ -5879,6 +6199,7 @@
 
     board.querySelectorAll('[data-copy-proof]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        closeAllCardMoreMenus();
         const order = state.orders.find((o) => String(o.id) === btn.dataset.copyProof);
         if (order) copyProofLink(order);
       });
@@ -5886,6 +6207,7 @@
 
     board.querySelectorAll('[data-load-cnc]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        closeAllCardMoreMenus();
         const order = state.orders.find((o) => String(o.id) === btn.dataset.loadCnc);
         if (order) loadOrderInCnc(order);
       });
@@ -5893,6 +6215,7 @@
 
     board.querySelectorAll('[data-ord-carrier]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        closeAllCardMoreMenus();
         const order = state.orders.find((o) => String(o.id) === btn.dataset.ordCarrier);
         if (order) openCarrierModal(order);
       });
@@ -5961,7 +6284,7 @@
     const sel = $('ordProduct');
     if (!sel) return;
     sel.innerHTML = state.products.map((p) => (
-      `<option value="${escapeAttr(p.id)}" data-title="${escapeAttr(p.title || p.name)}" data-size="${escapeAttr(p.size || p.size_label || '')}" data-inr="${Number(p.price_led_inr ?? p.price_inr ?? 1899)}">${escapeHtml(p.title || p.name)}</option>`
+      `<option value="${escapeAttr(p.id)}" data-title="${escapeAttr(p.title || p.name)}" data-size="${escapeAttr(p.size || p.size_label || '')}" data-inr="${Number(p.price_led_inr ?? p.price_inr ?? 999)}">${escapeHtml(p.title || p.name)}</option>`
     )).join('');
   }
 
@@ -5969,8 +6292,8 @@
     populateOrderProductSelect();
     const sel = $('ordProduct');
     if (sel.options[0]) {
-      $('ordSize').value = sel.options[0].dataset.size || '2× 12"×12"';
-      $('ordTotalInr').value = sel.options[0].dataset.inr || 2499;
+      $('ordSize').value = sel.options[0].dataset.size || '2× 8"×8"';
+      $('ordTotalInr').value = sel.options[0].dataset.inr || 999;
     }
     if ($('ordWaPaste')) $('ordWaPaste').value = '';
     if ($('waPasteStatus')) {
@@ -5984,7 +6307,7 @@
     e.preventDefault();
     const sel = $('ordProduct');
     const opt = sel.options[sel.selectedIndex];
-    const totalInr = Number($('ordTotalInr').value) || 1899;
+    const totalInr = Number($('ordTotalInr').value) || 999;
     const prodObj = state.products.find((p) => String(p.id) === sel.value);
 
     const payload = {
@@ -6381,18 +6704,14 @@
     if ($('btnSidebarLock')) $('btnSidebarLock').addEventListener('click', lockStudio);
     if ($('btnTopLock')) $('btnTopLock').addEventListener('click', lockStudio);
 
-    // Overview Radar, Festive Rush, Backup DB & Bulk Quoter Controls
+    // Overview Demo Setup Jump, Radar, Festive Rush, Backup DB & Bulk Quote Modal Controls
+    if ($('btnDemoSetupJump')) $('btnDemoSetupJump').addEventListener('click', jumpToShopSetupSettings);
     if ($('toggleFestiveRush')) {
       $('toggleFestiveRush').addEventListener('change', (e) => toggleFestiveRushMode(e.target.checked));
     }
-    if ($('btnOverviewBackupDb')) $('btnOverviewBackupDb').addEventListener('click', downloadBackupDb);
     if ($('btnPnlBackupDb')) $('btnPnlBackupDb').addEventListener('click', downloadBackupDb);
-    if ($('btnOpenBulkQuoter')) {
-      $('btnOpenBulkQuoter').addEventListener('click', () => {
-        const el = $('bulkQuoterCard');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    }
+    if ($('btnOpenBulkQuoter')) $('btnOpenBulkQuoter').addEventListener('click', openBulkQuoterModal);
+    if ($('closeBulkQuoterModal')) $('closeBulkQuoterModal').addEventListener('click', closeBulkQuoterModal);
     document.querySelectorAll('#bulkQuoterMode [data-bq-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#bulkQuoterMode [data-bq-mode]').forEach((b) => b.classList.remove('active'));
@@ -6453,6 +6772,8 @@
       if (e.key === 'Escape') {
         closeCommandPalette();
         closeEasyGuideModal();
+        closeBulkQuoterModal();
+        closeAllCardMoreMenus();
         ['orderModal', 'productModal', 'proofGateModal', 'balanceGateModal', 'carrierModal', 'waRepliesModal'].forEach((id) => {
           if ($(id)) $(id).classList.remove('open');
         });
@@ -6679,19 +7000,39 @@
     $('aiSceneForm').addEventListener('submit', handleGenerateAiScene);
     $('btnJumpGeminiSettings').addEventListener('click', jumpToGeminiSettings);
 
-    // My Website Settings, PIN/AI Card + Backups
+    // My Website Settings, PIN/AI Card + Backups & Restore + Phone Photo Upload
     $('settingsForm').addEventListener('submit', saveSettings);
     if ($('securityForm')) $('securityForm').addEventListener('submit', saveSecuritySettings);
     if ($('btnExportMetaCsv')) $('btnExportMetaCsv').addEventListener('click', downloadMetaCatalogCsv);
     if ($('btnDownloadSqliteDb')) $('btnDownloadSqliteDb').addEventListener('click', downloadBackupDb);
     if ($('btnDownloadJsonSnap')) $('btnDownloadJsonSnap').addEventListener('click', downloadBackupJson);
+    bindDropzone($('backupRestoreDropzone'), $('backupRestoreInput'), handleBackupRestoreFile);
     $('btnAddProduct').addEventListener('click', () => openProductModal(null));
     $('btnAddProductTop').addEventListener('click', () => openProductModal(null));
     $('closeProductModal').addEventListener('click', () => $('productModal').classList.remove('open'));
     $('prodImage').addEventListener('change', (e) => {
+      state.prodCustomDataUrl = '';
+      if ($('prodPhotoUpload')) $('prodPhotoUpload').value = '';
+      if ($('prodPhotoFilePill')) $('prodPhotoFilePill').classList.add('hidden');
       $('prodImagePreview').src = e.target.value;
     });
+    bindDropzone($('prodPhotoDropzone'), $('prodPhotoUpload'), handleProdPhotoUpload);
+    if ($('btnClearProdPhoto')) {
+      $('btnClearProdPhoto').addEventListener('click', () => {
+        state.prodCustomDataUrl = '';
+        if ($('prodPhotoUpload')) $('prodPhotoUpload').value = '';
+        if ($('prodPhotoFilePill')) $('prodPhotoFilePill').classList.add('hidden');
+        if ($('prodImagePreview') && $('prodImage')) $('prodImagePreview').src = $('prodImage').value;
+      });
+    }
     $('productForm').addEventListener('submit', submitProductForm);
+
+    // Close open Kanban More ▾ menus when clicking anywhere outside
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.card-more-menu')) {
+        closeAllCardMoreMenus();
+      }
+    });
 
     // Proof-Gate, Balance-Gate & Carrier Modals
     if ($('closeProofGateModal')) $('closeProofGateModal').addEventListener('click', () => $('proofGateModal').classList.remove('open'));
@@ -6811,7 +7152,7 @@
     });
 
     // Backdrop click close for modals
-    ['orderModal', 'productModal', 'proofGateModal', 'balanceGateModal', 'carrierModal', 'waRepliesModal'].forEach((id) => {
+    ['orderModal', 'productModal', 'proofGateModal', 'balanceGateModal', 'carrierModal', 'waRepliesModal', 'bulkQuoterModal'].forEach((id) => {
       if (!$(id)) return;
       $(id).addEventListener('click', (e) => {
         if (e.target === $(id)) $(id).classList.remove('open');

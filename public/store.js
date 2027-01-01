@@ -18,8 +18,8 @@
       label: 'Main Door',
       img: '/images/room-blank-door.jpg',
       alt: 'Clean corridor wall beside a tall teak apartment door',
-      anchorX: 32,
-      anchorY: 38
+      anchorX: 29,
+      anchorY: 40
     },
     painted: {
       label: 'Painted Wall',
@@ -38,68 +38,70 @@
   };
 
   const LEGACY_ANNOUNCEMENTS = new Set([
-    'Made in Chennai · Ships in 48 hrs · 50% UPI Advance'
+    'Made in Chennai · Ships in 48 hrs · 50% UPI Advance',
+    'Starts at ₹499 · Most Frames Under ₹1,199 · Pay 50% UPI to Order'
   ]);
   const LEGACY_SUBLINES = new Set([
-    'Teak wood, acoustic felt & warm LED. Made in Chennai.'
+    'Teak wood, acoustic felt & warm LED. Made in Chennai.',
+    'Starts at ₹499 · Made in Chennai · Home Delivery'
   ]);
 
   const FALLBACK_SETTINGS = {
     brand_name: 'Salma Designs',
     hero_headline: 'Allah & Muhammad Wall Frames',
-    hero_subline: 'Starts at ₹499 · Made in Chennai · Home Delivery',
-    announcement: 'Starts at ₹499 · Most Frames Under ₹1,199 · Pay 50% UPI to Order',
+    hero_subline: 'Starts at ₹499 · Teak wood, dark felt & warm LED.',
+    announcement: 'Most Frames Under ₹1,199 · Free Chennai Delivery Over ₹1,499 · 50% UPI',
     whatsapp_number: '919840000000',
     instagram_handle: '@salmadesigns.chennai',
     facebook_page: 'SalmaDesignsChennai',
     default_currency: 'INR'
   };
 
-  /* 19-Design Volume Catalog (used offline or until /api/bootstrap responds) */
+  /* 19-Design Volume Catalog (unified with db.py & static-api.js) */
   const FALLBACK_PRODUCTS = [
     {
-      id: 14,
+      id: 1,
       slug: 'allah-muhammad-compact-999',
       template_id: 'allah_muhammad_pair',
-      title: 'Allah & Muhammad Compact Pair',
+      title: 'Allah & Muhammad · Compact Pair',
       category: 'Pairs',
-      size: '2× 10"×10"',
-      w_mm: 254,
-      h_mm: 254,
+      size: '2× 8"×8"',
+      w_mm: 203,
+      h_mm: 203,
       price_inr: 999,
       price_led_inr: 1299,
       price_myr: 99,
       price_led_myr: 129,
       image: '/images/allah-muhammad-compact-999.jpg',
-      badge: '₹999 Hit',
+      badge: '₹999 Bestseller',
       active: 1
     },
     {
-      id: 1,
+      id: 2,
       slug: 'allah-muhammad-pair',
       template_id: 'allah_muhammad_pair',
       title: 'Allah & Muhammad · Teak & Gold',
       category: 'Pairs',
-      size: '2× 12"×12"',
-      w_mm: 305,
-      h_mm: 305,
+      size: '2× 10"×10"',
+      w_mm: 254,
+      h_mm: 254,
       price_inr: 1099,
       price_led_inr: 1499,
       price_myr: 109,
       price_led_myr: 149,
       image: '/images/allah-muhammad-pair.jpg',
-      badge: 'Bestseller',
+      badge: 'Most Loved',
       active: 1
     },
     {
-      id: 6,
+      id: 3,
       slug: 'allah-muhammad-white-black',
       template_id: 'allah_muhammad_pair',
       title: 'Allah & Muhammad · White & Black',
       category: 'Pairs',
-      size: '2× 12"×12"',
-      w_mm: 305,
-      h_mm: 305,
+      size: '2× 10"×10"',
+      w_mm: 254,
+      h_mm: 254,
       price_inr: 1099,
       price_led_inr: 1499,
       price_myr: 109,
@@ -109,14 +111,14 @@
       active: 1
     },
     {
-      id: 7,
+      id: 4,
       slug: 'allah-muhammad-black-white',
       template_id: 'allah_muhammad_pair',
       title: 'Allah & Muhammad · Black & White',
       category: 'Pairs',
-      size: '2× 12"×12"',
-      w_mm: 305,
-      h_mm: 305,
+      size: '2× 10"×10"',
+      w_mm: 254,
+      h_mm: 254,
       price_inr: 1099,
       price_led_inr: 1499,
       price_myr: 109,
@@ -126,14 +128,48 @@
       active: 1
     },
     {
-      id: 15,
+      id: 5,
+      slug: 'allah-muhammad-arch-white',
+      template_id: 'allah_muhammad_arch',
+      title: 'Allah & Muhammad · Arched Cream',
+      category: 'Pairs',
+      size: '2× 10"×14"',
+      w_mm: 254,
+      h_mm: 355,
+      price_inr: 1199,
+      price_led_inr: 1599,
+      price_myr: 119,
+      price_led_myr: 159,
+      image: '/images/allah-muhammad-arch-white.jpg',
+      badge: 'Arch Style',
+      active: 1
+    },
+    {
+      id: 6,
+      slug: 'allah-muhammad-round-minimal',
+      template_id: 'allah_muhammad_round',
+      title: 'Allah & Muhammad · Round Frame',
+      category: 'Pairs',
+      size: '2× 12" Round',
+      w_mm: 305,
+      h_mm: 305,
+      price_inr: 1299,
+      price_led_inr: 1699,
+      price_myr: 129,
+      price_led_myr: 169,
+      image: '/images/allah-muhammad-round-minimal.jpg',
+      badge: 'Round',
+      active: 1
+    },
+    {
+      id: 7,
       slug: 'makkah-kaaba-single-999',
       template_id: 'makkah_madinah_pair',
-      title: 'Makkah Kaaba Wall Frame',
+      title: 'Makkah Kaaba · White & Black',
       category: 'Makkah & Madinah',
-      size: '12"×16"',
-      w_mm: 305,
-      h_mm: 406,
+      size: '10"×14"',
+      w_mm: 254,
+      h_mm: 355,
       price_inr: 899,
       price_led_inr: 1199,
       price_myr: 89,
@@ -143,14 +179,14 @@
       active: 1
     },
     {
-      id: 16,
+      id: 8,
       slug: 'madinah-dome-single-999',
       template_id: 'makkah_madinah_pair',
-      title: 'Madinah Green Dome Frame',
+      title: 'Madinah Dome · White & Black',
       category: 'Makkah & Madinah',
-      size: '12"×16"',
-      w_mm: 305,
-      h_mm: 406,
+      size: '10"×14"',
+      w_mm: 254,
+      h_mm: 355,
       price_inr: 899,
       price_led_inr: 1199,
       price_myr: 89,
@@ -160,14 +196,31 @@
       active: 1
     },
     {
-      id: 11,
+      id: 9,
+      slug: 'makkah-madinah-white-black',
+      template_id: 'makkah_madinah_pair',
+      title: 'Makkah & Madinah · White & Black Pair',
+      category: 'Makkah & Madinah',
+      size: '2× 10"×14"',
+      w_mm: 254,
+      h_mm: 355,
+      price_inr: 1299,
+      price_led_inr: 1699,
+      price_myr: 129,
+      price_led_myr: 169,
+      image: '/images/makkah-madinah-white-black.jpg',
+      badge: '2-Piece Set',
+      active: 1
+    },
+    {
+      id: 10,
       slug: 'makkah-madinah-teak-gold',
       template_id: 'makkah_madinah_pair',
-      title: 'Makkah & Madinah · Teak & Gold',
+      title: 'Makkah & Madinah · Teak & Gold Pair',
       category: 'Makkah & Madinah',
-      size: '2× 12"×16"',
-      w_mm: 305,
-      h_mm: 406,
+      size: '2× 10"×14"',
+      w_mm: 254,
+      h_mm: 355,
       price_inr: 1399,
       price_led_inr: 1799,
       price_myr: 139,
@@ -177,61 +230,27 @@
       active: 1
     },
     {
-      id: 10,
-      slug: 'makkah-madinah-white-black',
-      template_id: 'makkah_madinah_pair',
-      title: 'Makkah & Madinah · White & Black',
-      category: 'Makkah & Madinah',
-      size: '2× 12"×16"',
+      id: 11,
+      slug: 'bismillah-door-strip',
+      template_id: 'bismillah_foyer',
+      title: 'Bismillah Doorway Frame',
+      category: 'Main Door',
+      size: '12"×6"',
       w_mm: 305,
-      h_mm: 406,
-      price_inr: 1299,
-      price_led_inr: 1699,
-      price_myr: 129,
-      price_led_myr: 169,
-      image: '/images/makkah-madinah-white-black.jpg',
-      badge: 'Popular',
+      h_mm: 152,
+      price_inr: 699,
+      price_led_inr: 999,
+      price_myr: 69,
+      price_led_myr: 99,
+      image: '/images/bismillah-door-strip.jpg',
+      badge: 'Above Door',
       active: 1
     },
     {
-      id: 8,
-      slug: 'allah-muhammad-arch-white',
-      template_id: 'allah_muhammad_arch',
-      title: 'Allah & Muhammad · Arched Cream',
-      category: 'Pairs',
-      size: '2× 12"×16"',
-      w_mm: 305,
-      h_mm: 406,
-      price_inr: 1199,
-      price_led_inr: 1599,
-      price_myr: 119,
-      price_led_myr: 159,
-      image: '/images/allah-muhammad-arch-white.jpg',
-      badge: 'Arch Pair',
-      active: 1
-    },
-    {
-      id: 9,
-      slug: 'allah-muhammad-round-minimal',
-      template_id: 'allah_muhammad_round',
-      title: 'Allah & Muhammad · Round Pair',
-      category: 'Pairs',
-      size: '2× 14" Round',
-      w_mm: 355,
-      h_mm: 355,
-      price_inr: 1299,
-      price_led_inr: 1699,
-      price_myr: 129,
-      price_led_myr: 169,
-      image: '/images/allah-muhammad-round-minimal.jpg',
-      badge: 'Round Pair',
-      active: 1
-    },
-    {
-      id: 17,
+      id: 12,
       slug: 'subhanallah-compact-white',
       template_id: 'bismillah_foyer',
-      title: 'SubhanAllah Frame · White & Black',
+      title: 'SubhanAllah · White & Black',
       category: 'Frames',
       size: '12"×8"',
       w_mm: 305,
@@ -245,7 +264,7 @@
       active: 1
     },
     {
-      id: 18,
+      id: 13,
       slug: 'allahu-akbar-black-gold',
       template_id: 'bismillah_foyer',
       title: 'Allahu Akbar · Black & Gold',
@@ -258,31 +277,31 @@
       price_myr: 79,
       price_led_myr: 109,
       image: '/images/allahu-akbar-black-gold.jpg',
-      badge: 'New',
+      badge: 'Under ₹999',
       active: 1
     },
     {
-      id: 12,
+      id: 14,
       slug: 'alhamdulillah-minimal-white',
       template_id: 'bismillah_foyer',
       title: 'Alhamdulillah · White & Black',
       category: 'Frames',
-      size: '18"×9"',
-      w_mm: 457,
-      h_mm: 228,
+      size: '16"×8"',
+      w_mm: 406,
+      h_mm: 203,
       price_inr: 899,
       price_led_inr: 1199,
       price_myr: 89,
       price_led_myr: 119,
       image: '/images/alhamdulillah-minimal-white.jpg',
-      badge: 'Popular',
+      badge: 'Under ₹999',
       active: 1
     },
     {
-      id: 2,
+      id: 15,
       slug: 'bismillah-foyer-frame',
       template_id: 'bismillah_foyer',
-      title: 'Bismillah Entry Frame',
+      title: 'Bismillah Hall Frame',
       category: 'Frames',
       size: '16"×8"',
       w_mm: 406,
@@ -296,27 +315,10 @@
       active: 1
     },
     {
-      id: 19,
-      slug: 'bismillah-door-strip',
-      template_id: 'bismillah_foyer',
-      title: 'Bismillah Main Door Strip',
-      category: 'Main Door',
-      size: '12"×4"',
-      w_mm: 305,
-      h_mm: 102,
-      price_inr: 699,
-      price_led_inr: 999,
-      price_myr: 69,
-      price_led_myr: 99,
-      image: '/images/bismillah-door-strip.jpg',
-      badge: 'Main Door',
-      active: 1
-    },
-    {
-      id: 3,
+      id: 16,
       slug: 'masyaallah-entrance-plaque',
       template_id: 'custom_nameplate',
-      title: 'MasyaAllah Door Nameplate',
+      title: 'MasyaAllah Flat Nameplate',
       category: 'Main Door',
       size: '14"×8"',
       w_mm: 355,
@@ -326,11 +328,11 @@
       price_myr: 89,
       price_led_myr: 119,
       image: '/images/entrance-nameplate-led.jpg',
-      badge: 'Custom Name',
+      badge: 'Main Door',
       active: 1
     },
     {
-      id: 4,
+      id: 17,
       slug: 'nikah-eid-gift-stand',
       template_id: 'nikah_gift_stand',
       title: 'Nikah & Eid Gift Stand',
@@ -343,18 +345,18 @@
       price_myr: 49,
       price_led_myr: 74,
       image: '/images/nikah-gift-stand.jpg',
-      badge: 'Starts ₹499',
+      badge: '₹499 Gift',
       active: 1
     },
     {
-      id: 13,
+      id: 18,
       slug: 'zikr-3pc-triptych-white',
       template_id: 'bismillah_foyer',
-      title: 'Zikr 3-Piece Wall Set',
+      title: 'SubhanAllah · Alhamdulillah · Allahu Akbar (3-Pc)',
       category: 'Frames',
-      size: '3× 12"×16"',
-      w_mm: 305,
-      h_mm: 406,
+      size: '3× 10"×14"',
+      w_mm: 254,
+      h_mm: 355,
       price_inr: 1999,
       price_led_inr: 2599,
       price_myr: 199,
@@ -364,7 +366,7 @@
       active: 1
     },
     {
-      id: 5,
+      id: 19,
       slug: 'mihrab-wall-feature',
       template_id: 'bismillah_foyer',
       title: 'Mihrab Prayer Corner Wall',
@@ -377,7 +379,7 @@
       price_myr: 499,
       price_led_myr: 649,
       image: '/images/mihrab-wall-concept.jpg',
-      badge: 'Custom Wall',
+      badge: 'Full Wall',
       active: 1
     }
   ];
@@ -466,8 +468,8 @@
   };
 
   const NAMEPLATE_SIZES = {
-    '12x7': { label: '12"×7"', w_mm: 305, h_mm: 178, price_inr: 899, price_myr: 89 },
-    '14x8': { label: '14"×8"', w_mm: 355, h_mm: 203, price_inr: 999, price_myr: 99 }
+    '12x7': { label: '12"×7"', w_mm: 305, h_mm: 178, price_inr: 799, price_myr: 79 },
+    '14x8': { label: '14"×8"', w_mm: 355, h_mm: 203, price_inr: 899, price_myr: 89 }
   };
 
   const ROOM_REFERENCES = {
@@ -476,133 +478,26 @@
     door: { label: 'Main Door · 3 ft', rule: 'Main Door · 3 ft (90 cm)' }
   };
 
+  /* Bundle option metadata — sizes & prices are derived live from state.products */
   const BUNDLE_MAIN_OPTIONS = [
-    {
-      slug: 'allah-muhammad-compact-999',
-      shortTitle: 'Allah & Muhammad Compact',
-      size: '2× 10"×10"',
-      image: '/images/allah-muhammad-compact-999.jpg',
-      price_inr: 999,
-      price_led_inr: 1299,
-      price_myr: 99,
-      price_led_myr: 129
-    },
-    {
-      slug: 'allah-muhammad-pair',
-      shortTitle: 'Allah & Muhammad · Teak & Gold',
-      size: '2× 12"×12"',
-      image: '/images/allah-muhammad-night.jpg',
-      price_inr: 1099,
-      price_led_inr: 1499,
-      price_myr: 109,
-      price_led_myr: 149
-    },
-    {
-      slug: 'allah-muhammad-white-black',
-      shortTitle: 'Allah & Muhammad · White & Black',
-      size: '2× 12"×12"',
-      image: '/images/allah-muhammad-white-black.jpg',
-      price_inr: 1099,
-      price_led_inr: 1499,
-      price_myr: 109,
-      price_led_myr: 149
-    },
-    {
-      slug: 'allah-muhammad-black-white',
-      shortTitle: 'Allah & Muhammad · Black & White',
-      size: '2× 12"×12"',
-      image: '/images/allah-muhammad-black-white.jpg',
-      price_inr: 1099,
-      price_led_inr: 1499,
-      price_myr: 109,
-      price_led_myr: 149
-    },
-    {
-      slug: 'allah-muhammad-arch-white',
-      shortTitle: 'Allah & Muhammad · Arched',
-      size: '2× 12"×16"',
-      image: '/images/allah-muhammad-arch-white.jpg',
-      price_inr: 1199,
-      price_led_inr: 1599,
-      price_myr: 119,
-      price_led_myr: 159
-    },
-    {
-      slug: 'allah-muhammad-round-minimal',
-      shortTitle: 'Allah & Muhammad · Round',
-      size: '2× 14" Round',
-      image: '/images/allah-muhammad-round-minimal.jpg',
-      price_inr: 1299,
-      price_led_inr: 1699,
-      price_myr: 129,
-      price_led_myr: 169
-    }
+    { slug: 'allah-muhammad-compact-999', shortTitle: 'Allah & Muhammad Compact' },
+    { slug: 'allah-muhammad-pair', shortTitle: 'Allah & Muhammad · Teak & Gold', image: '/images/allah-muhammad-night.jpg' },
+    { slug: 'allah-muhammad-white-black', shortTitle: 'Allah & Muhammad · White & Black' },
+    { slug: 'allah-muhammad-black-white', shortTitle: 'Allah & Muhammad · Black & White' },
+    { slug: 'allah-muhammad-arch-white', shortTitle: 'Allah & Muhammad · Arched' },
+    { slug: 'allah-muhammad-round-minimal', shortTitle: 'Allah & Muhammad · Round' }
   ];
 
   const BUNDLE_COMPANION_OPTIONS = [
-    {
-      slug: 'makkah-kaaba-single-999',
-      shortTitle: 'Makkah Kaaba Single',
-      size: '12"×16"',
-      image: '/images/makkah-kaaba-single-999.jpg',
-      price_inr: 899,
-      price_led_inr: 1199,
-      price_myr: 89,
-      price_led_myr: 119
-    },
-    {
-      slug: 'madinah-dome-single-999',
-      shortTitle: 'Madinah Dome Single',
-      size: '12"×16"',
-      image: '/images/madinah-dome-single-999.jpg',
-      price_inr: 899,
-      price_led_inr: 1199,
-      price_myr: 89,
-      price_led_myr: 119
-    },
-    {
-      slug: 'alhamdulillah-minimal-white',
-      shortTitle: 'Alhamdulillah · White & Black',
-      size: '18"×9"',
-      image: '/images/alhamdulillah-minimal-white.jpg',
-      price_inr: 899,
-      price_led_inr: 1199,
-      price_myr: 89,
-      price_led_myr: 119
-    },
-    {
-      slug: 'bismillah-foyer-frame',
-      shortTitle: 'Bismillah Entry Frame',
-      size: '16"×8"',
-      image: '/images/bismillah-foyer-frame.jpg',
-      price_inr: 899,
-      price_led_inr: 1199,
-      price_myr: 89,
-      price_led_myr: 119
-    },
-    {
-      slug: 'makkah-madinah-teak-gold',
-      shortTitle: 'Makkah & Madinah Pair',
-      size: '2× 12"×16"',
-      image: '/images/makkah-madinah-teak-gold.jpg',
-      price_inr: 1399,
-      price_led_inr: 1799,
-      price_myr: 139,
-      price_led_myr: 179
-    },
-    {
-      slug: 'bismillah-door-strip',
-      shortTitle: 'Bismillah Door Strip',
-      size: '12"×4"',
-      image: '/images/bismillah-door-strip.jpg',
-      price_inr: 699,
-      price_led_inr: 999,
-      price_myr: 69,
-      price_led_myr: 99
-    }
+    { slug: 'makkah-kaaba-single-999', shortTitle: 'Makkah Kaaba Single' },
+    { slug: 'madinah-dome-single-999', shortTitle: 'Madinah Dome Single' },
+    { slug: 'alhamdulillah-minimal-white', shortTitle: 'Alhamdulillah · White & Black' },
+    { slug: 'bismillah-foyer-frame', shortTitle: 'Bismillah Hall Frame' },
+    { slug: 'makkah-madinah-teak-gold', shortTitle: 'Makkah & Madinah Pair' },
+    { slug: 'bismillah-door-strip', shortTitle: 'Bismillah Doorway Frame' }
   ];
 
-  /* Top 14 designs for Visual Photo Thumbnail Strip in Wall Preview */
+  /* All 15 Wall Preview designs with pixel-verified tight frame crop coordinates (zero room clutter) */
   const WALL_PIECES = [
     {
       key: 'allah-muhammad-compact-999',
@@ -610,7 +505,15 @@
       label: 'Allah & Muhammad Compact Pair',
       dayImg: '/images/allah-muhammad-compact-999.jpg',
       nightImg: '/images/allah-muhammad-compact-999.jpg',
-      matchSlug: 'allah-muhammad-compact-999'
+      matchSlug: 'allah-muhammad-compact-999',
+      shape: 'rect',
+      gapPct: 8,
+      widthMult: 0.94,
+      crop: { xPct: 29.8, yPct: 27.3, wPct: 40.2, hPct: 25.0, aspect: 2.14 },
+      panels: [
+        { xPct: 29.9, yPct: 27.4, wPct: 18.5, hPct: 24.8 },
+        { xPct: 51.4, yPct: 27.4, wPct: 18.5, hPct: 24.8 }
+      ]
     },
     {
       key: 'allah-muhammad-pair',
@@ -619,7 +522,18 @@
       dayImg: PAIR_DAY_IMG,
       nightImg: PAIR_NIGHT_IMG,
       matchSlug: 'allah-muhammad-pair',
-      usePairCutout: true
+      shape: 'rect',
+      gapPct: 8,
+      widthMult: 0.98,
+      crop: { xPct: 13.1, yPct: 23.7, wPct: 73.8, hPct: 45.8, aspect: 2.15 },
+      dayPanels: [
+        { xPct: 16.4, yPct: 23.0, wPct: 31.5, hPct: 42.1 },
+        { xPct: 51.9, yPct: 23.0, wPct: 31.5, hPct: 42.1 }
+      ],
+      nightPanels: [
+        { xPct: 13.2, yPct: 23.8, wPct: 34.2, hPct: 45.6 },
+        { xPct: 52.6, yPct: 23.8, wPct: 34.2, hPct: 45.6 }
+      ]
     },
     {
       key: 'allah-muhammad-white-black',
@@ -627,7 +541,15 @@
       label: 'Allah & Muhammad · White & Black',
       dayImg: '/images/allah-muhammad-white-black.jpg',
       nightImg: '/images/allah-muhammad-white-black.jpg',
-      matchSlug: 'allah-muhammad-white-black'
+      matchSlug: 'allah-muhammad-white-black',
+      shape: 'rect',
+      gapPct: 8,
+      widthMult: 0.96,
+      crop: { xPct: 18.1, yPct: 30.8, wPct: 63.6, hPct: 38.3, aspect: 2.21 },
+      panels: [
+        { xPct: 18.2, yPct: 30.9, wPct: 28.5, hPct: 38.1 },
+        { xPct: 53.1, yPct: 30.9, wPct: 28.5, hPct: 38.1 }
+      ]
     },
     {
       key: 'allah-muhammad-black-white',
@@ -635,7 +557,15 @@
       label: 'Allah & Muhammad · Black & White',
       dayImg: '/images/allah-muhammad-black-white.jpg',
       nightImg: '/images/allah-muhammad-black-white.jpg',
-      matchSlug: 'allah-muhammad-black-white'
+      matchSlug: 'allah-muhammad-black-white',
+      shape: 'rect',
+      gapPct: 8,
+      widthMult: 0.98,
+      crop: { xPct: 13.0, yPct: 27.3, wPct: 73.9, hPct: 45.3, aspect: 2.17 },
+      panels: [
+        { xPct: 13.1, yPct: 27.4, wPct: 33.7, hPct: 45.1 },
+        { xPct: 53.1, yPct: 27.4, wPct: 33.7, hPct: 45.1 }
+      ]
     },
     {
       key: 'allah-muhammad-arch-white',
@@ -643,15 +573,31 @@
       label: 'Allah & Muhammad · Arched Cream',
       dayImg: '/images/allah-muhammad-arch-white.jpg',
       nightImg: '/images/allah-muhammad-arch-white.jpg',
-      matchSlug: 'allah-muhammad-arch-white'
+      matchSlug: 'allah-muhammad-arch-white',
+      shape: 'arch',
+      gapPct: 7,
+      widthMult: 0.86,
+      crop: { xPct: 21.0, yPct: 21.5, wPct: 57.7, hPct: 48.0, aspect: 1.60 },
+      panels: [
+        { xPct: 21.2, yPct: 21.7, wPct: 26.2, hPct: 47.6 },
+        { xPct: 52.3, yPct: 21.7, wPct: 26.2, hPct: 47.6 }
+      ]
     },
     {
       key: 'allah-muhammad-round-minimal',
       shortLabel: 'Round Pair',
-      label: 'Allah & Muhammad · Round Pair',
+      label: 'Allah & Muhammad · Round Frame',
       dayImg: '/images/allah-muhammad-round-minimal.jpg',
       nightImg: '/images/allah-muhammad-round-minimal.jpg',
-      matchSlug: 'allah-muhammad-round-minimal'
+      matchSlug: 'allah-muhammad-round-minimal',
+      shape: 'circle',
+      gapPct: 8,
+      widthMult: 0.96,
+      crop: { xPct: 14.5, yPct: 23.7, wPct: 70.9, hPct: 44.5, aspect: 2.12 },
+      panels: [
+        { xPct: 14.7, yPct: 23.9, wPct: 33.0, hPct: 44.0 },
+        { xPct: 52.2, yPct: 23.9, wPct: 33.0, hPct: 44.0 }
+      ]
     },
     {
       key: 'makkah-kaaba-single-999',
@@ -659,7 +605,14 @@
       label: 'Makkah Kaaba Wall Frame',
       dayImg: '/images/makkah-kaaba-single-999.jpg',
       nightImg: '/images/makkah-kaaba-single-999.jpg',
-      matchSlug: 'makkah-kaaba-single-999'
+      matchSlug: 'makkah-kaaba-single-999',
+      shape: 'rect',
+      gapPct: 0,
+      widthMult: 0.48,
+      crop: { xPct: 33.5, yPct: 15.4, wPct: 33.0, hPct: 57.2, aspect: 0.77 },
+      panels: [
+        { xPct: 33.5, yPct: 15.4, wPct: 33.0, hPct: 57.2 }
+      ]
     },
     {
       key: 'madinah-dome-single-999',
@@ -667,23 +620,61 @@
       label: 'Madinah Green Dome Frame',
       dayImg: '/images/madinah-dome-single-999.jpg',
       nightImg: '/images/madinah-dome-single-999.jpg',
-      matchSlug: 'madinah-dome-single-999'
+      matchSlug: 'madinah-dome-single-999',
+      shape: 'rect',
+      gapPct: 0,
+      widthMult: 0.46,
+      crop: { xPct: 34.2, yPct: 17.5, wPct: 31.6, hPct: 57.9, aspect: 0.73 },
+      panels: [
+        { xPct: 34.2, yPct: 17.5, wPct: 31.6, hPct: 57.9 }
+      ]
+    },
+    {
+      key: 'makkah-madinah-white-black',
+      shortLabel: 'Makkah & Madinah W/B',
+      label: 'Makkah & Madinah · White & Black Pair',
+      dayImg: '/images/makkah-madinah-white-black.jpg',
+      nightImg: '/images/makkah-madinah-white-black.jpg',
+      matchSlug: 'makkah-madinah-white-black',
+      shape: 'rect',
+      gapPct: 7,
+      widthMult: 0.86,
+      crop: { xPct: 21.5, yPct: 21.4, wPct: 57.0, hPct: 47.2, aspect: 1.61 },
+      panels: [
+        { xPct: 21.6, yPct: 21.5, wPct: 26.3, hPct: 47.0 },
+        { xPct: 52.1, yPct: 21.5, wPct: 26.3, hPct: 47.0 }
+      ]
     },
     {
       key: 'makkah-madinah-teak-gold',
       shortLabel: 'Makkah & Madinah',
-      label: 'Makkah & Madinah Pair',
+      label: 'Makkah & Madinah · Teak & Gold Pair',
       dayImg: '/images/makkah-madinah-teak-gold.jpg',
       nightImg: '/images/makkah-madinah-teak-gold.jpg',
-      matchSlug: 'makkah-madinah-teak-gold'
+      matchSlug: 'makkah-madinah-teak-gold',
+      shape: 'rect',
+      gapPct: 7,
+      widthMult: 0.88,
+      crop: { xPct: 13.4, yPct: 18.8, wPct: 73.1, hPct: 59.8, aspect: 1.63 },
+      panels: [
+        { xPct: 13.5, yPct: 18.9, wPct: 33.9, hPct: 59.6 },
+        { xPct: 52.5, yPct: 18.9, wPct: 33.9, hPct: 59.6 }
+      ]
     },
     {
       key: 'subhanallah-compact-white',
       shortLabel: 'SubhanAllah',
-      label: 'SubhanAllah Frame',
+      label: 'SubhanAllah · White & Black',
       dayImg: '/images/subhanallah-compact-white.jpg',
       nightImg: '/images/subhanallah-compact-white.jpg',
-      matchSlug: 'subhanallah-compact-white'
+      matchSlug: 'subhanallah-compact-white',
+      shape: 'rect',
+      gapPct: 0,
+      widthMult: 0.72,
+      crop: { xPct: 29.5, yPct: 25.4, wPct: 41.0, hPct: 37.6, aspect: 1.45 },
+      panels: [
+        { xPct: 29.5, yPct: 25.4, wPct: 41.0, hPct: 37.6 }
+      ]
     },
     {
       key: 'allahu-akbar-black-gold',
@@ -691,7 +682,14 @@
       label: 'Allahu Akbar · Black & Gold',
       dayImg: '/images/allahu-akbar-black-gold.jpg',
       nightImg: '/images/allahu-akbar-black-gold.jpg',
-      matchSlug: 'allahu-akbar-black-gold'
+      matchSlug: 'allahu-akbar-black-gold',
+      shape: 'rect',
+      gapPct: 0,
+      widthMult: 0.74,
+      crop: { xPct: 18.9, yPct: 18.7, wPct: 62.0, hPct: 57.6, aspect: 1.44 },
+      panels: [
+        { xPct: 18.9, yPct: 18.7, wPct: 62.0, hPct: 57.6 }
+      ]
     },
     {
       key: 'alhamdulillah-minimal-white',
@@ -699,15 +697,29 @@
       label: 'Alhamdulillah · White & Black',
       dayImg: '/images/alhamdulillah-minimal-white.jpg',
       nightImg: '/images/alhamdulillah-minimal-white.jpg',
-      matchSlug: 'alhamdulillah-minimal-white'
+      matchSlug: 'alhamdulillah-minimal-white',
+      shape: 'rect',
+      gapPct: 0,
+      widthMult: 0.82,
+      crop: { xPct: 19.9, yPct: 22.8, wPct: 60.3, hPct: 44.5, aspect: 1.81 },
+      panels: [
+        { xPct: 19.9, yPct: 22.8, wPct: 60.3, hPct: 44.5 }
+      ]
     },
     {
       key: 'bismillah-door-strip',
       shortLabel: 'Bismillah Door',
-      label: 'Bismillah Main Door Strip',
+      label: 'Bismillah Doorway Frame',
       dayImg: '/images/bismillah-door-strip.jpg',
       nightImg: '/images/bismillah-door-strip.jpg',
-      matchSlug: 'bismillah-door-strip'
+      matchSlug: 'bismillah-door-strip',
+      shape: 'rect',
+      gapPct: 0,
+      widthMult: 0.84,
+      crop: { xPct: 26.8, yPct: 28.6, wPct: 46.4, hPct: 31.1, aspect: 1.99 },
+      panels: [
+        { xPct: 26.8, yPct: 28.6, wPct: 46.4, hPct: 31.1 }
+      ]
     },
     {
       key: 'zikr-3pc-triptych-white',
@@ -715,7 +727,16 @@
       label: 'Zikr 3-Piece Wall Set',
       dayImg: '/images/subhanallah-triptych-white.jpg',
       nightImg: '/images/subhanallah-triptych-white.jpg',
-      matchSlug: 'zikr-3pc-triptych-white'
+      matchSlug: 'zikr-3pc-triptych-white',
+      shape: 'rect',
+      gapPct: 4.5,
+      widthMult: 1.0,
+      crop: { xPct: 17.1, yPct: 21.8, wPct: 65.8, hPct: 36.2, aspect: 2.42 },
+      panels: [
+        { xPct: 17.2, yPct: 21.9, wPct: 20.4, hPct: 36.0 },
+        { xPct: 39.8, yPct: 21.9, wPct: 20.4, hPct: 36.0 },
+        { xPct: 62.4, yPct: 21.9, wPct: 20.4, hPct: 36.0 }
+      ]
     }
   ];
 
@@ -795,6 +816,73 @@
 
   function cleanPhone(raw) {
     return String(raw || '919840000000').replace(/[^\d]/g, '') || '919840000000';
+  }
+
+  function isStaticMode() {
+    if (window.SALMA_STATIC_MODE === true) return true;
+    if (window.__SALMA_STATIC_API__ && window.__SALMA_STATIC_API__.isStaticMode) return true;
+    const host = String(window.location && window.location.hostname ? window.location.hostname : '').toLowerCase();
+    const search = String(window.location && window.location.search ? window.location.search : '');
+    if (/(?:^|[?&])static=1(?:&|$)/.test(search)) return true;
+    if (host === 'salmadesigns.whynt.co' || host.endsWith('.whynt.co') || host.endsWith('.github.io')) return true;
+    return false;
+  }
+
+  function syncBuyerContactFields(nameVal, phoneVal) {
+    const nameIds = ['cfgCustomer', 'npCustomerName', 'bundleCustomerName', 'bagCustomer'];
+    const phoneIds = ['cfgPhone', 'npCustomerPhone', 'bundleCustomerPhone', 'bagPhone'];
+    if (nameVal) {
+      nameIds.forEach((id) => {
+        const el = $(id);
+        if (el && !el.value.trim()) el.value = nameVal;
+      });
+    }
+    if (phoneVal) {
+      phoneIds.forEach((id) => {
+        const el = $(id);
+        if (el && !el.value.trim()) el.value = phoneVal;
+      });
+    }
+  }
+
+  function validateBuyerContact(nameEl, phoneEl, fbEl) {
+    const name = nameEl ? nameEl.value.trim() : '';
+    const phone = phoneEl ? phoneEl.value.trim() : '';
+    const digits = phone.replace(/\D/g, '');
+
+    if (nameEl) nameEl.classList.remove('is-invalid');
+    if (phoneEl) phoneEl.classList.remove('is-invalid');
+
+    if (name.length < 2) {
+      if (nameEl) {
+        nameEl.classList.add('is-invalid');
+        nameEl.focus();
+        nameEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (fbEl) {
+        fbEl.hidden = false;
+        fbEl.className = 'cfg-feedback is-error';
+        fbEl.textContent = 'Please enter your name and WhatsApp number (min 8 digits) to book.';
+      }
+      return null;
+    }
+
+    if (digits.length < 8) {
+      if (phoneEl) {
+        phoneEl.classList.add('is-invalid');
+        phoneEl.focus();
+        phoneEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (fbEl) {
+        fbEl.hidden = false;
+        fbEl.className = 'cfg-feedback is-error';
+        fbEl.textContent = 'Please enter a valid WhatsApp number (at least 8 digits) so Salma can confirm your order.';
+      }
+      return null;
+    }
+
+    syncBuyerContactFields(name, phone);
+    return { name, phone };
   }
 
   function buildWhatsAppUrl(text) {
@@ -912,17 +1000,31 @@
       : rawSubline;
 
     $('announcementBar').textContent = state.currency === 'MYR'
-      ? 'Starts at RM 49 · Most Frames Under RM 119 · Pay 50% DuitNow to Order'
+      ? 'Most Frames Under RM 119 · Direct KL Shipping · 50% DuitNow'
       : announcement;
 
     $('heroHeadline').textContent = s.hero_headline || FALLBACK_SETTINGS.hero_headline;
     $('heroSubline').textContent = state.currency === 'MYR'
-      ? 'Starts at RM 49 · Made in Chennai · Ships to KL'
+      ? 'Starts at RM 49 · Teak wood, dark felt & warm LED.'
       : subline;
 
-    const specFrom = $('heroSpecFrom');
-    if (specFrom) {
-      specFrom.textContent = state.currency === 'MYR' ? 'From RM 49' : 'From ₹499';
+    const specDelivery = $('heroSpecDelivery');
+    if (specDelivery) {
+      specDelivery.textContent = state.currency === 'MYR' ? '3–5 Day KL & MY Delivery' : '48 hr Chennai Delivery';
+    }
+    const mobileDelivery = $('heroMobileDelivery');
+    if (mobileDelivery) {
+      mobileDelivery.textContent = state.currency === 'MYR' ? '3–5 Day KL & MY Delivery' : '48 hr Chennai Delivery';
+    }
+    const mobileAdvance = $('heroMobileAdvance');
+    if (mobileAdvance) {
+      mobileAdvance.textContent = state.currency === 'MYR' ? '50% DuitNow' : '50% UPI';
+    }
+    const npEyebrow = $('npEyebrowText');
+    if (npEyebrow) {
+      npEyebrow.textContent = state.currency === 'MYR'
+        ? 'Live Door Plate Studio · From RM 79'
+        : 'Live Door Plate Studio · From ₹799';
     }
 
     const underTab = $('tabUnder999');
@@ -1121,7 +1223,7 @@
                 <span class="product-price">${formatMoney(basePrice)}</span>
                 ${ledExtra > 0 ? `<span class="product-led-note">+${formatMoney(ledExtra)} LED</span>` : ''}
               </div>
-              <button type="button" class="configure-pill" data-open-id="${escapeAttr(p.id)}">Order Now</button>
+              <button type="button" class="configure-pill" data-open-id="${escapeAttr(p.id)}">Order</button>
             </div>
           </div>
         </article>
@@ -1325,6 +1427,8 @@
       btn.classList.toggle('is-active', btn.dataset.size === np.sizeKey);
     });
 
+    const buyerName = $('npCustomerName') ? $('npCustomerName').value.trim() : '';
+    const buyerPhone = $('npCustomerPhone') ? $('npCustomerPhone').value.trim() : '';
     const waLines = [
       `Assalamu Alaikum Salma Designs! I designed my Custom Family Nameplate (${price.sizeInfo.label}):`,
       `• Style: ${shapeLabel}`,
@@ -1335,7 +1439,9 @@
       `• Colors: ${pal.label}`,
       `• Font: ${fontLabel}`,
       `• Lighting: ${np.led ? 'Warm Yellow LED' : 'Without Light'}`,
-      `• Total: ${formatMoney(price.total)} (${advLabel}: ${formatMoney(price.advance)})`
+      `• Total: ${formatMoney(price.total)} (${advLabel}: ${formatMoney(price.advance)})`,
+      buyerName ? `• Name: ${buyerName}` : null,
+      buyerPhone ? `• WhatsApp: ${buyerPhone}` : null
     ].filter(Boolean).join('\n');
     $('btnNpWhatsApp').href = buildWhatsAppUrl(waLines);
 
@@ -1728,6 +1834,9 @@
   async function saveCustomNameplateRequest() {
     const btn = $('btnNpSave');
     const fb = $('npFeedback');
+    const contact = validateBuyerContact($('npCustomerName'), $('npCustomerPhone'), fb);
+    if (!contact) return;
+
     const np = state.nameplate;
     const pal = getActiveNameplatePalette();
     const shapeLabel = NAMEPLATE_SHAPES[np.shape] || 'Wood & Star';
@@ -1746,7 +1855,8 @@
       : np.colorway;
 
     const payload = {
-      customer_name: `${familyText} (${flatText})`,
+      customer_name: contact.name,
+      phone: contact.phone,
       city: state.currency === 'MYR' ? 'Kuala Lumpur' : 'Chennai',
       product_id: plaqueProd && typeof plaqueProd.id === 'number' ? plaqueProd.id : null,
       product_name: `Custom Nameplate (${shapeLabel}) · ${flatText}`,
@@ -1802,12 +1912,14 @@
       const orderId = created.id || 'NEW';
       fb.hidden = false;
       fb.className = 'cfg-feedback is-pass';
-      fb.textContent = `Order #${orderId} booked for ${flatText} · ${familyText}.`;
+      fb.textContent = `Order #${orderId} booked for ${contact.name} (${flatText} · ${familyText}).`;
       openOrderBookedModal({
         orderId,
         summary: `Custom ${currPrice.sizeInfo.label} Nameplate (${shapeLabel}) · ${flatText} · ${familyText}`,
         total: currPrice.total,
         currency: state.currency,
+        customerName: contact.name,
+        customerPhone: contact.phone,
         itemsDetail: `Custom Nameplate (${shapeLabel}, ${currPrice.sizeInfo.label}, ${pal.label}, ${np.led ? 'Warm LED' : 'Without Light'}) — ${flatText} · ${familyText}`
       });
     } catch (_) {
@@ -1914,6 +2026,14 @@
     $('btnNpTryOnDoor').addEventListener('click', tryNameplateOnRealDoor);
     $('btnNpAddBag').addEventListener('click', addNameplateToBag);
     $('btnNpSave').addEventListener('click', saveCustomNameplateRequest);
+    ['npCustomerName', 'npCustomerPhone'].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        el.classList.remove('is-invalid');
+        renderNameplateStudio();
+      });
+    });
 
     renderNameplateStudio();
   }
@@ -1923,20 +2043,26 @@
      ======================================================================== */
 
   function resolveBundleItem(opt, currency = state.currency) {
-    const live = state.products.find((p) => p.slug === opt.slug);
-    const classicInr = Number(live?.price_inr ?? opt.price_inr);
-    const ledInr = Number(live?.price_led_inr ?? opt.price_led_inr);
-    const classicMyr = Number(live?.price_myr ?? opt.price_myr);
-    const ledMyr = Number(live?.price_led_myr ?? opt.price_led_myr);
+    const live =
+      state.products.find((p) => p.slug === opt.slug) ||
+      FALLBACK_PRODUCTS.find((p) => p.slug === opt.slug) ||
+      {};
+    const classicInr = Number(live.price_inr ?? 999);
+    const ledInr = Number(live.price_led_inr ?? (classicInr + 300));
+    const classicMyr = Number(live.price_myr ?? Math.round(classicInr / 10));
+    const ledMyr = Number(live.price_led_myr ?? (classicMyr + 30));
     const activeInr = state.bundle.ledOn ? ledInr : classicInr;
     const activeMyr = state.bundle.ledOn ? ledMyr : classicMyr;
 
     return {
       ...opt,
-      product_id: live && typeof live.id === 'number' ? live.id : null,
-      template_id: live?.template_id || 'allah_muhammad_pair',
-      w_mm: Number(live?.w_mm) || 305,
-      h_mm: Number(live?.h_mm) || 305,
+      shortTitle: opt.shortTitle || live.title || live.name || 'Wall Frame',
+      size: live.size || live.size_label || '10"×10"',
+      image: opt.image || live.image || live.image_url || PAIR_NIGHT_IMG,
+      product_id: typeof live.id === 'number' ? live.id : null,
+      template_id: live.template_id || 'allah_muhammad_pair',
+      w_mm: Number(live.w_mm) || 254,
+      h_mm: Number(live.h_mm) || 254,
       classicPrice: currency === 'MYR' ? classicMyr : classicInr,
       ledPrice: currency === 'MYR' ? ledMyr : ledInr,
       price: currency === 'MYR' ? activeMyr : activeInr
@@ -1969,11 +2095,11 @@
       return `
         <button type="button" class="bundle-option${active ? ' is-active' : ''}" role="radio" aria-checked="${active}" data-bundle-main="${escapeAttr(opt.slug)}">
           <span class="bundle-option-thumb">
-            <img src="${escapeAttr(opt.image)}" alt="" width="112" height="84" loading="lazy">
+            <img src="${escapeAttr(item.image)}" alt="" width="112" height="84" loading="lazy">
           </span>
           <span class="bundle-option-info">
-            <strong>${escapeHtml(opt.shortTitle)}</strong>
-            <small>${escapeHtml(opt.size)}</small>
+            <strong>${escapeHtml(item.shortTitle)}</strong>
+            <small>${escapeHtml(item.size)}</small>
           </span>
           <span class="bundle-option-price">${formatMoney(item.price)}</span>
         </button>
@@ -1986,11 +2112,11 @@
       return `
         <button type="button" class="bundle-option${active ? ' is-active' : ''}" role="radio" aria-checked="${active}" data-bundle-comp="${escapeAttr(opt.slug)}">
           <span class="bundle-option-thumb">
-            <img src="${escapeAttr(opt.image)}" alt="" width="112" height="84" loading="lazy">
+            <img src="${escapeAttr(item.image)}" alt="" width="112" height="84" loading="lazy">
           </span>
           <span class="bundle-option-info">
-            <strong>${escapeHtml(opt.shortTitle)}</strong>
-            <small>${escapeHtml(opt.size)}</small>
+            <strong>${escapeHtml(item.shortTitle)}</strong>
+            <small>${escapeHtml(item.size)}</small>
           </span>
           <span class="bundle-option-price">${formatMoney(item.price)}</span>
         </button>
@@ -2049,6 +2175,8 @@
     $('bundleAdvance').textContent = formatMoney(calc.advance);
     $('btnBundleLock').textContent = state.currency === 'MYR' ? 'Book Combo (50% DuitNow)' : 'Book Combo (50% UPI)';
 
+    const buyerName = $('bundleCustomerName') ? $('bundleCustomerName').value.trim() : '';
+    const buyerPhone = $('bundleCustomerPhone') ? $('bundleCustomerPhone').value.trim() : '';
     const waLines = [
       'Assalamu Alaikum Salma Designs! I want to order a Combo Set (Save 12%):',
       `• Main Pair: ${calc.main.shortTitle} (${calc.main.size})`,
@@ -2057,7 +2185,9 @@
       state.bundle.giftBox ? `• Add-on: Nikah / Housewarming Gift Box + Dua Card (+${formatMoney(calc.giftUnit)})` : null,
       `• Regular Total: ${formatMoney(calc.regular)}`,
       `• 12% Combo Savings: -${formatMoney(calc.savings)}`,
-      `• Combo Total: ${formatMoney(calc.total)} (${advLabel}: ${formatMoney(calc.advance)})`
+      `• Combo Total: ${formatMoney(calc.total)} (${advLabel}: ${formatMoney(calc.advance)})`,
+      buyerName ? `• Name: ${buyerName}` : null,
+      buyerPhone ? `• WhatsApp: ${buyerPhone}` : null
     ].filter(Boolean).join('\n');
     $('btnBundleWhatsApp').href = buildWhatsAppUrl(waLines);
   }
@@ -2065,12 +2195,16 @@
   async function lockBundleOrder() {
     const btn = $('btnBundleLock');
     const fb = $('bundleFeedback');
+    const contact = validateBuyerContact($('bundleCustomerName'), $('bundleCustomerPhone'), fb);
+    if (!contact) return;
+
     const calcCurr = computeBundlePricing(state.currency);
     const calcInr = computeBundlePricing('INR');
 
     const giftNote = state.bundle.giftBox ? ' + Nikah/Housewarming Gift Box & Card' : '';
     const payload = {
-      customer_name: 'Combo Set Buyer',
+      customer_name: contact.name,
+      phone: contact.phone,
       city: state.currency === 'MYR' ? 'Kuala Lumpur' : 'Chennai',
       product_id: calcCurr.main.product_id,
       product_name: `Combo (12% Off): ${calcCurr.main.shortTitle} + ${calcCurr.comp.shortTitle}`,
@@ -2105,18 +2239,20 @@
       const orderId = created.id || 'NEW';
       fb.hidden = false;
       fb.className = 'cfg-feedback is-pass';
-      fb.textContent = `Combo order #${orderId} booked (12% off applied).`;
+      fb.textContent = `Combo order #${orderId} booked for ${contact.name} (12% off applied).`;
       openOrderBookedModal({
         orderId,
         summary: `Combo Set (12% Off): ${calcCurr.main.shortTitle} + ${calcCurr.comp.shortTitle}`,
         total: calcCurr.total,
         currency: state.currency,
+        customerName: contact.name,
+        customerPhone: contact.phone,
         itemsDetail: `Combo Set (12% Off): ${calcCurr.main.shortTitle} + ${calcCurr.comp.shortTitle} (${state.bundle.ledOn ? 'With Warm LED' : 'Without Light'}${giftNote})`
       });
     } catch (_) {
       fb.hidden = false;
       fb.className = 'cfg-feedback is-error';
-      fb.textContent = 'Could not reach server right now. Tap Order Combo on WhatsApp to send directly.';
+      fb.textContent = 'Could not reach server right now. Tap Order on WhatsApp to send directly.';
     } finally {
       btn.disabled = false;
       btn.textContent = origText;
@@ -2135,6 +2271,14 @@
     });
     $('btnBundleAddBag').addEventListener('click', addBundleToBag);
     $('btnBundleLock').addEventListener('click', lockBundleOrder);
+    ['bundleCustomerName', 'bundleCustomerPhone'].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        el.classList.remove('is-invalid');
+        renderBundleBuilder();
+      });
+    });
     renderBundleBuilder();
   }
 
@@ -2244,6 +2388,19 @@
     showToast('Showing your custom family nameplate beside a real teak door!');
   }
 
+  function getWallPiecePanels(piece, haloOn) {
+    if (piece.dayPanels && piece.nightPanels) {
+      return haloOn ? piece.nightPanels : piece.dayPanels;
+    }
+    if (Array.isArray(piece.panels) && piece.panels.length) {
+      return piece.panels;
+    }
+    if (piece.crop) {
+      return [piece.crop];
+    }
+    return [{ xPct: 0, yPct: 0, wPct: 100, hPct: 100 }];
+  }
+
   function renderWallThumbStrip() {
     const strip = $('wallPiecePicker');
     if (!strip) return;
@@ -2276,8 +2433,14 @@
     strip.querySelectorAll('.wall-thumb-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.wall.pieceKey = btn.dataset.piece;
-        if (state.wall.pieceKey === 'custom-nameplate' && state.wall.scene === 'living') {
-          state.wall.scale = Math.min(state.wall.scale, 46);
+        if (
+          (state.wall.pieceKey === 'custom-nameplate' || state.wall.pieceKey === 'bismillah-door-strip') &&
+          !(state.wall.scene === 'upload' && state.wall.userPhotoUrl)
+        ) {
+          state.wall.scene = 'door';
+          state.wall.dx = 0;
+          state.wall.dy = 0;
+          state.wall.scale = Math.min(state.wall.scale, 48);
           const range = $('wallScaleRange');
           if (range) range.value = String(state.wall.scale);
         }
@@ -2286,20 +2449,64 @@
     });
   }
 
+  function renderWallFramesStage(piece, haloOn) {
+    const stage = $('wallFramesStage');
+    if (!stage) return;
+
+    const imgSrc = haloOn ? piece.nightImg : piece.dayImg;
+    const renderKey = `${piece.key}|${haloOn ? '1' : '0'}`;
+    if (stage.dataset.renderKey === renderKey) return;
+    stage.dataset.renderKey = renderKey;
+
+    const panels = getWallPiecePanels(piece, haloOn);
+    const shape = piece.shape || 'rect';
+    const gapPct = Number(piece.gapPct || 0);
+    const groupW = Math.round((piece.widthMult || 0.85) * 100);
+
+    stage.style.setProperty('--wall-cols', String(panels.length));
+    stage.style.setProperty('--wall-gap', `${gapPct}%`);
+    stage.style.setProperty('--wall-group-w', `${groupW}%`);
+
+    stage.innerHTML = panels.map((p, idx) => {
+      const aspect = ((p.wPct * 4) / (p.hPct * 3)).toFixed(4);
+      const imgW = (10000 / p.wPct).toFixed(3);
+      const imgH = (10000 / p.hPct).toFixed(3);
+      const imgLeft = (-((p.xPct / p.wPct) * 100)).toFixed(3);
+      const imgTop = (-((p.yPct / p.hPct) * 100)).toFixed(3);
+      const panelAlt = panels.length > 1
+        ? `${piece.label} panel ${idx + 1}`
+        : `${piece.label} on wall`;
+
+      return `
+        <div class="wall-frame-unit" data-shape="${escapeAttr(shape)}">
+          <div class="wall-halo" aria-hidden="true"></div>
+          <div class="wall-piece-frame" style="aspect-ratio:${aspect};">
+            <img
+              src="${escapeAttr(imgSrc)}"
+              alt="${escapeAttr(panelAlt)}"
+              class="wall-crop-img"
+              style="width:${imgW}%;height:${imgH}%;left:${imgLeft}%;top:${imgTop}%;"
+              draggable="false"
+            >
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
   function renderWallStudio() {
     const w = state.wall;
     const piece = getWallPieceMeta(w.pieceKey);
     const sceneMeta = ROOM_SCENES[w.scene] || ROOM_SCENES.living;
     const canvas = $('wallCanvas');
     const pieceEl = $('wallPiece');
-    const pieceImg = $('wallPieceImg');
     const userBg = $('wallUserBg');
     const scaleDesc = getWallScaleDescriptor(w.scale);
 
     const isPhotoScene = w.scene === 'living' || w.scene === 'door' || (w.scene === 'upload' && Boolean(w.userPhotoUrl));
     const widthPct = w.scene === 'door'
-      ? (24 + (w.scale / 100) * 26)   // 24% to 50% on left corridor wall beside teak door
-      : (32 + (w.scale / 100) * 38);  // 32% to 70% above living sofa or painted wall
+      ? (18 + (w.scale / 100) * 20)   // 18% to 38% on left corridor wall beside teak door
+      : (34 + (w.scale / 100) * 38);  // 34% to 72% above living sofa or painted wall
 
     const refMeta = ROOM_REFERENCES[w.roomRef] || ROOM_REFERENCES.sofa;
     canvas.dataset.scene = w.scene;
@@ -2368,19 +2575,14 @@
     pieceEl.style.setProperty('--dy', `${w.dy}px`);
 
     const isCustomNp = w.pieceKey === 'custom-nameplate';
-    const isPairCutout = !isCustomNp && Boolean(piece.usePairCutout);
     $('wallNameplateUnit').hidden = !isCustomNp;
-    $('wallPairFrames').hidden = !isPairCutout;
-    $('wallSingleUnit').hidden = isCustomNp || isPairCutout;
+    if ($('wallPairFrames')) $('wallPairFrames').hidden = true;
+    $('wallSingleUnit').hidden = isCustomNp;
 
     if (isCustomNp) {
       syncWallCustomNameplate();
-    } else if (!isPairCutout) {
-      const targetSrc = w.haloOn ? piece.nightImg : piece.dayImg;
-      if (pieceImg.getAttribute('src') !== targetSrc) {
-        pieceImg.src = targetSrc;
-      }
-      pieceImg.alt = `${piece.label} on wall`;
+    } else {
+      renderWallFramesStage(piece, w.haloOn);
     }
 
     const toneNameEl = $('wallToneName');
@@ -2469,13 +2671,18 @@
         ? sceneMeta.img
         : (w.scene === 'upload' && w.userPhotoUrl ? w.userPhotoUrl : '');
 
-      // 1. Background (Real room photo, user room photo, or painted wall + furniture)
+      // 1. Background (Real room photo with warm evening grading, user room photo, or painted wall + furniture)
       if (bgPhotoSrc) {
         const bgImg = await loadImageObj(bgPhotoSrc);
         const scale = Math.max(W / bgImg.width, H / bgImg.height);
         const dw = bgImg.width * scale;
         const dh = bgImg.height * scale;
+        ctx.save();
+        if (w.haloOn) {
+          ctx.filter = 'brightness(0.76) contrast(1.06) saturate(0.95)';
+        }
         ctx.drawImage(bgImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        ctx.restore();
       } else {
         ctx.fillStyle = w.tone;
         ctx.fillRect(0, 0, W, H);
@@ -2504,10 +2711,11 @@
       const cx = (sceneMeta.anchorX / 100) * W + dxNorm;
       const cy = (sceneMeta.anchorY / 100) * H + dyNorm;
 
-      if (w.haloOn) {
+      // Dim ambient room only on painted wall (real photos use warm evening grading filter)
+      if (w.haloOn && !bgPhotoSrc) {
         const dim = ctx.createRadialGradient(cx, cy, 110, cx, cy, W * 0.68);
-        dim.addColorStop(0, bgPhotoSrc ? 'rgba(24, 16, 8, 0.04)' : 'rgba(28, 19, 10, 0.08)');
-        dim.addColorStop(1, bgPhotoSrc ? 'rgba(14, 10, 7, 0.30)' : 'rgba(16, 12, 9, 0.44)');
+        dim.addColorStop(0, 'rgba(28, 19, 10, 0.08)');
+        dim.addColorStop(1, 'rgba(16, 12, 9, 0.44)');
         ctx.fillStyle = dim;
         ctx.fillRect(0, 0, W, H);
       }
@@ -2560,48 +2768,90 @@
         ctx.fillText(refMeta.rule, W / 2, H - 44);
       }
 
-      // 2. Positioned Artwork or Live Custom Nameplate
+      // 2. Positioned Tight-Cropped Artwork or Live Custom Nameplate
       const widthFrac = w.scene === 'door'
         ? (24 + (w.scale / 100) * 26) / 100
-        : (32 + (w.scale / 100) * 38) / 100;
+        : (34 + (w.scale / 100) * 38) / 100;
 
       if (w.pieceKey === 'custom-nameplate') {
         const pal = getActiveNameplatePalette();
         const targetW = W * widthFrac * (state.nameplate.shape === 'arch' ? 0.78 : 1.0);
         drawCustomNameplateVector(ctx, cx, cy, targetW, state.nameplate, pal, w.haloOn);
       } else {
-        const drawW = W * widthFrac * (piece.usePairCutout ? 0.96 : 0.82);
-        const drawH = drawW * 0.75;
-
-        if (w.haloOn) {
-          const glow = ctx.createRadialGradient(cx, cy, drawW * 0.16, cx, cy, drawW * 0.72);
-          glow.addColorStop(0, 'rgba(248, 198, 108, 0.70)');
-          glow.addColorStop(0.58, 'rgba(235, 165, 68, 0.25)');
-          glow.addColorStop(1, 'rgba(235, 165, 68, 0)');
-          ctx.fillStyle = glow;
-          ctx.fillRect(cx - drawW, cy - drawH, drawW * 2, drawH * 2);
-        }
-
         const artImg = await loadImageObj(w.haloOn ? piece.nightImg : piece.dayImg);
-        ctx.save();
-        ctx.shadowColor = w.haloOn ? 'rgba(243, 187, 98, 0.50)' : 'rgba(18, 12, 7, 0.44)';
-        ctx.shadowBlur = 38;
-        ctx.shadowOffsetY = 18;
-        traceRoundRect(ctx, cx - drawW / 2, cy - drawH / 2, drawW, drawH, 14);
-        ctx.fillStyle = '#1B1714';
-        ctx.fill();
-        ctx.restore();
+        const srcW = artImg.naturalWidth || artImg.width || 1152;
+        const srcH = artImg.naturalHeight || artImg.height || 864;
+        const panels = getWallPiecePanels(piece, w.haloOn);
+        const shape = piece.shape || 'rect';
+        const groupW = W * widthFrac * (piece.widthMult || 0.85);
+        const gapPx = panels.length > 1 ? groupW * ((piece.gapPct || 7) / 100) : 0;
+        const panelW = (groupW - gapPx * (panels.length - 1)) / panels.length;
+        const p0 = panels[0];
+        const panelAspect = (p0.wPct * srcW) / (p0.hPct * srcH);
+        const panelH = panelW / panelAspect;
+        const startX = cx - groupW / 2;
+        const topY = cy - panelH / 2;
 
-        ctx.save();
-        traceRoundRect(ctx, cx - drawW / 2, cy - drawH / 2, drawW, drawH, 14);
-        ctx.clip();
-        ctx.drawImage(artImg, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
-        ctx.restore();
+        const tracePanelShape = (px, py, pw, ph) => {
+          if (shape === 'circle') {
+            ctx.beginPath();
+            ctx.arc(px + pw / 2, py + ph / 2, Math.min(pw, ph) / 2, 0, Math.PI * 2);
+            ctx.closePath();
+          } else if (shape === 'arch') {
+            const r = pw / 2;
+            ctx.beginPath();
+            ctx.moveTo(px, py + ph - 3);
+            ctx.lineTo(px, py + r);
+            ctx.arc(px + r, py + r, r, Math.PI, 0, false);
+            ctx.lineTo(px + pw, py + ph - 3);
+            ctx.quadraticCurveTo(px + pw, py + ph, px + pw - 3, py + ph);
+            ctx.lineTo(px + 3, py + ph);
+            ctx.quadraticCurveTo(px, py + ph, px, py + ph - 3);
+            ctx.closePath();
+          } else {
+            traceRoundRect(ctx, px, py, pw, ph, 4);
+          }
+        };
 
-        traceRoundRect(ctx, cx - drawW / 2, cy - drawH / 2, drawW, drawH, 14);
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
-        ctx.stroke();
+        panels.forEach((p, idx) => {
+          const px = startX + idx * (panelW + gapPx);
+          const py = topY;
+          const pcx = px + panelW / 2;
+          const pcy = py + panelH / 2;
+
+          if (w.haloOn) {
+            const glowR = Math.max(panelW, panelH) * 0.78;
+            const glow = ctx.createRadialGradient(pcx, pcy, glowR * 0.22, pcx, pcy, glowR);
+            glow.addColorStop(0, 'rgba(248, 198, 108, 0.70)');
+            glow.addColorStop(0.58, 'rgba(235, 165, 68, 0.26)');
+            glow.addColorStop(1, 'rgba(235, 165, 68, 0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(px - glowR, py - glowR, panelW + glowR * 2, panelH + glowR * 2);
+          }
+
+          // Realistic directional window drop shadow
+          ctx.save();
+          ctx.shadowColor = w.haloOn ? 'rgba(12, 8, 4, 0.56)' : 'rgba(20, 14, 8, 0.42)';
+          ctx.shadowBlur = 28;
+          ctx.shadowOffsetX = -8;
+          ctx.shadowOffsetY = 18;
+          tracePanelShape(px, py, panelW, panelH);
+          ctx.fillStyle = '#1B1714';
+          ctx.fill();
+          ctx.restore();
+
+          // Tight source-cropped panel draw
+          const sx = (p.xPct / 100) * srcW;
+          const sy = (p.yPct / 100) * srcH;
+          const sw = (p.wPct / 100) * srcW;
+          const sh = (p.hPct / 100) * srcH;
+
+          ctx.save();
+          tracePanelShape(px, py, panelW, panelH);
+          ctx.clip();
+          ctx.drawImage(artImg, sx, sy, sw, sh, px, py, panelW, panelH);
+          ctx.restore();
+        });
       }
 
       // Top corner badge watermark
@@ -2867,6 +3117,8 @@
     const title = p.title || p.name;
     const size = p.size || p.size_label || 'Standard';
     const inscription = $('cfgInscription').value.trim();
+    const customer = $('cfgCustomer') ? $('cfgCustomer').value.trim() : '';
+    const phone = $('cfgPhone') ? $('cfgPhone').value.trim() : '';
     const city = $('cfgArea').value.trim() || (state.currency === 'MYR' ? 'Kuala Lumpur' : 'Chennai');
 
     const waText = [
@@ -2875,6 +3127,8 @@
       `• Color / Finish: ${state.drawer.finish}`,
       `• Lighting: ${getPowerLabel(state.drawer.power)}`,
       inscription ? `• Custom Name / Door No.: ${inscription}` : null,
+      customer ? `• Name: ${customer}` : null,
+      phone ? `• WhatsApp: ${phone}` : null,
       `• City / Area: ${city}`,
       `• Total: ${formatMoney(total)} (${advLabel}: ${formatMoney(advance)})`
     ].filter(Boolean).join('\n');
@@ -2888,10 +3142,12 @@
 
     const btn = $('btnSaveRequest');
     const fb = $('cfgFeedback');
+    const contact = validateBuyerContact($('cfgCustomer'), $('cfgPhone'), fb);
+    if (!contact) return;
 
-    const customerName = $('cfgCustomer').value.trim() || 'Storefront Buyer';
+    const customerName = contact.name;
     const city = $('cfgArea').value.trim() || (state.currency === 'MYR' ? 'Kuala Lumpur' : 'Chennai');
-    const phone = $('cfgPhone').value.trim();
+    const phone = contact.phone;
     const inscription = $('cfgInscription').value.trim();
 
     const totalInr = getPriceForPower(p, state.drawer.power, 'INR');
@@ -2907,9 +3163,9 @@
       product_id: typeof p.id === 'number' ? p.id : null,
       product_name: p.title || p.name,
       template_id: p.template_id || 'allah_muhammad_pair',
-      w_mm: Number(p.w_mm) || 305,
-      h_mm: Number(p.h_mm) || 305,
-      size: p.size || p.size_label || '12"×12"',
+      w_mm: Number(p.w_mm) || 254,
+      h_mm: Number(p.h_mm) || 254,
+      size: p.size || p.size_label || '10"×10"',
       finish: state.drawer.finish,
       power_mode: getPowerLabel(state.drawer.power),
       total_amount: totalAmount,
@@ -2937,12 +3193,14 @@
       const orderId = created.id || 'NEW';
       fb.hidden = false;
       fb.className = 'cfg-feedback is-pass';
-      fb.textContent = `Order #${orderId} booked!`;
+      fb.textContent = `Order #${orderId} booked for ${customerName}!`;
       openOrderBookedModal({
         orderId,
         summary: `${p.title || p.name} (${p.size || p.size_label || 'Standard'}) · ${state.drawer.finish}`,
         total: totalAmount,
         currency: state.currency,
+        customerName,
+        customerPhone: phone,
         itemsDetail: `${p.title || p.name} (${p.size || p.size_label || 'Standard'}, ${state.drawer.finish}, ${getPowerLabel(state.drawer.power)})${inscription ? ` — ${inscription}` : ''}`
       });
     } catch (_) {
@@ -2988,6 +3246,20 @@
 
   function computeBagTotals(currency = state.currency) {
     const totalQty = state.bag.reduce((sum, it) => sum + Math.max(1, Number(it.qty) || 1), 0);
+    const totalFrames = state.bag.reduce((sum, it) => {
+      const qty = Math.max(1, Number(it.qty) || 1);
+      const isCombo = Boolean(it.isCombo || it.type === 'combo');
+      const fc = Math.max(1, Number(it.frameCount) || (isCombo ? 2 : 1));
+      return sum + qty * fc;
+    }, 0);
+    const hasCombo = state.bag.some((it) => Boolean(it.isCombo || it.type === 'combo'));
+    const nonComboFrames = state.bag.reduce((sum, it) => {
+      const isCombo = Boolean(it.isCombo || it.type === 'combo');
+      if (isCombo) return sum;
+      const qty = Math.max(1, Number(it.qty) || 1);
+      const fc = Math.max(1, Number(it.frameCount) || 1);
+      return sum + qty * fc;
+    }, 0);
     const subtotal = state.bag.reduce((sum, it) => {
       const unit = currency === 'MYR' ? Number(it.unit_myr || 0) : Number(it.unit_inr || 0);
       return sum + unit * Math.max(1, Number(it.qty) || 1);
@@ -2996,12 +3268,16 @@
     const freeDelivery = subtotal >= freeThreshold;
     const remainingForFree = Math.max(0, freeThreshold - subtotal);
     const progressPct = Math.min(100, Math.round((subtotal / freeThreshold) * 100));
-    const rawDiscount = totalQty >= 2 ? (currency === 'MYR' ? 20 : 200) : 0;
+    // Avoid double-discounting combos (which already include 12% off); apply multi-frame ₹200 off only on 2+ non-combo frames
+    const rawDiscount = nonComboFrames >= 2 ? (currency === 'MYR' ? 20 : 200) : 0;
     const discount = Math.min(rawDiscount, subtotal);
     const finalTotal = Math.max(0, subtotal - discount);
     const advance = Math.ceil(finalTotal * 0.5);
     return {
       totalQty,
+      totalFrames,
+      nonComboFrames,
+      hasCombo,
       subtotal,
       freeThreshold,
       freeDelivery,
@@ -3095,6 +3371,8 @@
       h_mm: Number(p.h_mm) || 305,
       unit_inr: unitInr,
       unit_myr: unitMyr,
+      isCombo: false,
+      frameCount: 1,
       qty: 1
     }, true);
   }
@@ -3131,6 +3409,8 @@
       h_mm: inrPrice.sizeInfo.h_mm,
       unit_inr: inrPrice.total,
       unit_myr: myrPrice.total,
+      isCombo: false,
+      frameCount: 1,
       qty: 1,
       cad_params_json: {
         template_id: 'custom_nameplate',
@@ -3177,6 +3457,8 @@
       h_mm: calcInr.main.h_mm,
       unit_inr: calcInr.total,
       unit_myr: calcMyr.total,
+      isCombo: true,
+      frameCount: 2,
       qty: 1
     }, true);
   }
@@ -3184,22 +3466,29 @@
   function renderBag() {
     const calc = computeBagTotals(state.currency);
     const saveTag = formatMoney(state.currency === 'MYR' ? 20 : 200);
+    const deliveryArea = state.currency === 'MYR' ? 'KL & MY' : 'Chennai';
 
     const headerCount = $('headerBagCount');
     const mobileCount = $('mobileBagCount');
-    if (headerCount) headerCount.textContent = String(calc.totalQty);
-    if (mobileCount) mobileCount.textContent = String(calc.totalQty);
+    if (headerCount) headerCount.textContent = String(calc.totalFrames);
+    if (mobileCount) mobileCount.textContent = String(calc.totalFrames);
 
     const headerBtn = $('headerBagBtn');
     const mobileBtn = $('mobileBagBtn');
-    if (headerBtn) headerBtn.classList.toggle('has-items', calc.totalQty > 0);
-    if (mobileBtn) mobileBtn.classList.toggle('has-items', calc.totalQty > 0);
+    if (headerBtn) headerBtn.classList.toggle('has-items', calc.totalFrames > 0);
+    if (mobileBtn) mobileBtn.classList.toggle('has-items', calc.totalFrames > 0);
 
     const metaEl = $('bagHeaderMeta');
     if (metaEl) {
-      metaEl.textContent = calc.discount > 0
-        ? `${calc.totalQty} items · -${formatMoney(calc.discount)} Multi-Frame Savings applied`
-        : `${calc.totalQty} ${calc.totalQty === 1 ? 'item' : 'items'} · Add 2+ frames to save ${saveTag}`;
+      if (calc.hasCombo && calc.discount > 0) {
+        metaEl.textContent = `${calc.totalFrames} frames · Combo 12% + -${formatMoney(calc.discount)} applied`;
+      } else if (calc.hasCombo) {
+        metaEl.textContent = `${calc.totalFrames} frames · Combo 12% Savings applied`;
+      } else if (calc.discount > 0) {
+        metaEl.textContent = `${calc.totalFrames} frames · -${formatMoney(calc.discount)} Multi-Frame Savings applied`;
+      } else {
+        metaEl.textContent = `${calc.totalFrames} ${calc.totalFrames === 1 ? 'frame' : 'frames'} · Add 2+ frames to save ${saveTag}`;
+      }
     }
 
     // Delivery progress bar
@@ -3210,23 +3499,32 @@
     if (progressBand && deliveryText && deliveryPct && deliveryFill) {
       progressBand.classList.toggle('is-free-unlocked', calc.freeDelivery);
       if (calc.freeDelivery) {
-        deliveryText.textContent = 'Free Chennai Delivery ✓';
+        deliveryText.textContent = `Free ${deliveryArea} Delivery ✓`;
         deliveryPct.textContent = '100%';
         deliveryFill.style.width = '100%';
       } else {
-        deliveryText.textContent = `Add ${formatMoney(calc.remainingForFree)} more for Free Chennai Delivery`;
+        deliveryText.textContent = `Add ${formatMoney(calc.remainingForFree)} more for Free ${deliveryArea} Delivery`;
         deliveryPct.textContent = `${calc.progressPct}%`;
         deliveryFill.style.width = `${calc.progressPct}%`;
       }
     }
 
-    // Auto multi-frame savings banner
+    const delLabel = $('bagDeliveryLabel');
+    if (delLabel) {
+      delLabel.textContent = `${deliveryArea} Delivery`;
+    }
+
+    // Auto multi-frame / combo savings banner (zero double-discount clash)
     const savingsBanner = $('bagSavingsBanner');
     if (savingsBanner) {
-      savingsBanner.classList.toggle('is-unlocked', calc.discount > 0);
-      if (calc.discount > 0) {
+      savingsBanner.classList.toggle('is-unlocked', calc.discount > 0 || calc.hasCombo);
+      if (calc.hasCombo && calc.discount > 0) {
+        savingsBanner.textContent = `Combo 12% + -${formatMoney(calc.discount)} Multi-Frame Savings Applied ✓`;
+      } else if (calc.hasCombo) {
+        savingsBanner.textContent = 'Combo 12% Savings Already Applied ✓';
+      } else if (calc.discount > 0) {
         savingsBanner.textContent = `Multi-Frame Savings Applied: -${formatMoney(calc.discount)} OFF ✓`;
-      } else if (calc.totalQty === 1) {
+      } else if (calc.totalFrames === 1) {
         savingsBanner.textContent = `Add 1 more frame to get -${saveTag} OFF automatically`;
       } else {
         savingsBanner.textContent = `Add 2+ frames to get -${saveTag} Multi-Frame Savings automatically`;
@@ -3334,18 +3632,21 @@
     if (!state.bag.length) return;
     const btn = $('btnBagBook');
     const fb = $('bagFeedback');
+    const contact = validateBuyerContact($('bagCustomer'), $('bagPhone'), fb);
+    if (!contact) return;
+
     const calcCurr = computeBagTotals(state.currency);
     const calcInr = computeBagTotals('INR');
 
-    const customerName = ($('bagCustomer') ? $('bagCustomer').value.trim() : '') || 'Storefront Bag Buyer';
+    const customerName = contact.name;
     const city = ($('bagArea') ? $('bagArea').value.trim() : '') || (state.currency === 'MYR' ? 'Kuala Lumpur' : 'Chennai');
-    const phone = $('bagPhone') ? $('bagPhone').value.trim() : '';
+    const phone = contact.phone;
 
     const first = state.bag[0];
     const itemLines = state.bag.map((it) => `${it.title} ×${it.qty} (${it.summary})`);
     const productName = state.bag.length === 1
       ? `${first.title}${first.qty > 1 ? ` ×${first.qty}` : ''}`
-      : `Multi-Frame Bag (${calcCurr.totalQty} items): ${first.title} + ${state.bag.length - 1} more`;
+      : `Multi-Frame Bag (${calcCurr.totalFrames} frames): ${first.title} + ${state.bag.length - 1} more`;
 
     const hasLed = state.bag.some((it) => Number(it.led_enabled) === 1);
     const firstLedItem = state.bag.find((it) => Number(it.led_enabled) === 1);
@@ -3357,10 +3658,10 @@
       product_id: typeof first.product_id === 'number' ? first.product_id : null,
       product_name: productName,
       template_id: first.template_id || 'allah_muhammad_pair',
-      w_mm: Number(first.w_mm) || 305,
-      h_mm: Number(first.h_mm) || 305,
-      qty: calcCurr.totalQty,
-      size: state.bag.length === 1 ? first.size : `${calcCurr.totalQty} pcs`,
+      w_mm: Number(first.w_mm) || 254,
+      h_mm: Number(first.h_mm) || 254,
+      qty: calcCurr.totalFrames,
+      size: state.bag.length === 1 ? first.size : `${calcCurr.totalFrames} frames`,
       finish: state.bag.length === 1 ? first.finish : 'Multi-Frame Bag',
       power_mode: hasLed ? (firstLedItem.power_mode || 'With Warm LED Light') : 'Without Light (Classic)',
       total_amount: calcCurr.finalTotal,
@@ -3371,16 +3672,16 @@
       led_power: hasLed ? (firstLedItem.led_power || 'plug_in') : 'none',
       stage: 'Inquiry',
       notes: [
-        `Bag Items (${calcCurr.totalQty}): ${itemLines.join(' ; ')}`,
+        `Bag Items (${calcCurr.totalFrames} frames): ${itemLines.join(' ; ')}`,
         calcCurr.discount > 0 ? `Multi-Frame Savings: -${formatMoney(calcCurr.discount)}` : null,
-        calcCurr.freeDelivery ? 'Free Chennai Delivery unlocked' : null
+        calcCurr.freeDelivery ? 'Free delivery unlocked' : null
       ].filter(Boolean).join(' | '),
       cad_params_json: {
         ...(first.cad_params_json || {}),
         template_id: first.template_id || 'allah_muhammad_pair',
-        w_mm: Number(first.w_mm) || 305,
-        h_mm: Number(first.h_mm) || 305,
-        qty: calcCurr.totalQty,
+        w_mm: Number(first.w_mm) || 254,
+        h_mm: Number(first.h_mm) || 254,
+        qty: calcCurr.totalFrames,
         include_led: hasLed,
         led_power: hasLed ? (firstLedItem.led_power || 'plug_in') : 'none',
         bag_items: state.bag.map((it) => ({
@@ -3424,6 +3725,8 @@
         summary: productName,
         total: calcCurr.finalTotal,
         currency: state.currency,
+        customerName,
+        customerPhone: phone,
         itemsDetail: `${summaryText}${calcCurr.discount > 0 ? ` (includes -${formatMoney(calcCurr.discount)} Multi-Frame Savings)` : ''}`
       });
     } catch (_) {
@@ -3438,12 +3741,13 @@
     }
   }
 
-  function openOrderBookedModal({ orderId, summary, total, currency = state.currency, itemsDetail = '' }) {
+  function openOrderBookedModal({ orderId, summary, total, currency = state.currency, itemsDetail = '', customerName = '', customerPhone = '' }) {
     const cleanId = String(orderId || 'NEW').replace(/^#/, '');
     const adv = Math.ceil(Number(total || 0) * 0.5);
     const proofPath = `/proof?id=${encodeURIComponent(cleanId)}`;
     const proofFullUrl = `${window.location.origin}${proofPath}`;
     const advLabel = currency === 'MYR' ? '50% DuitNow Advance' : '50% Advance';
+    const staticMode = isStaticMode();
 
     state.booked = { orderId: cleanId, summary, total, currency };
 
@@ -3456,19 +3760,57 @@
     $('bookedAdvanceLabel').textContent = advLabel;
     $('bookedAdvance').textContent = formatMoney(adv, currency);
 
+    const subEl = $('bookedSub');
+    const actionsEl = $('bookedActions');
     const payBtn = $('btnBookedPayUpi');
+    const waBtn = $('btnBookedWhatsApp');
+    const closeBtn = $('btnBookedClose');
+
     payBtn.href = proofPath;
-    payBtn.textContent = currency === 'MYR'
-      ? 'Pay 50% DuitNow Advance Now (Scan QR) →'
-      : 'Pay 50% UPI Advance Now (Scan QR) →';
 
     const waLines = [
       `Assalamu Alaikum Salma Designs! I just booked Order #${cleanId}:`,
+      customerName ? `• Name: ${customerName}` : null,
+      customerPhone ? `• WhatsApp: ${customerPhone}` : null,
       `• Order: ${itemsDetail || summary}`,
       `• Total: ${formatMoney(total, currency)} (${advLabel}: ${formatMoney(adv, currency)})`,
       `• Live Proof & UPI QR Link: ${proofFullUrl}`
-    ].join('\n');
-    $('btnBookedWhatsApp').href = buildWhatsAppUrl(waLines);
+    ].filter(Boolean).join('\n');
+    waBtn.href = buildWhatsAppUrl(waLines);
+
+    if (staticMode) {
+      if (subEl) {
+        subEl.textContent = currency === 'MYR'
+          ? 'Step 1: Send your order to Salma on WhatsApp. Step 2: Open your live 50% DuitNow QR.'
+          : 'Step 1: Send your order to Salma on WhatsApp. Step 2: Open your live 50% UPI QR.';
+      }
+      waBtn.className = 'btn btn-pine btn-block booked-primary-btn';
+      waBtn.textContent = 'Step 1: Send Order on WhatsApp →';
+      payBtn.className = 'btn btn-outline-espresso btn-block';
+      payBtn.textContent = currency === 'MYR'
+        ? 'Step 2: Open Live 50% DuitNow QR →'
+        : 'Step 2: Open Live 50% UPI QR →';
+      if (actionsEl && closeBtn) {
+        actionsEl.insertBefore(waBtn, closeBtn);
+        actionsEl.insertBefore(payBtn, closeBtn);
+      }
+    } else {
+      if (subEl) {
+        subEl.textContent = currency === 'MYR'
+          ? 'Scan the live DuitNow QR on the next screen to start workshop cutting.'
+          : 'Scan the live UPI QR on the next screen to start workshop cutting.';
+      }
+      payBtn.className = 'btn btn-pine btn-block booked-primary-btn';
+      payBtn.textContent = currency === 'MYR'
+        ? 'Pay 50% DuitNow Advance Now (Scan QR) →'
+        : 'Pay 50% UPI Advance Now (Scan QR) →';
+      waBtn.className = 'btn btn-outline-espresso btn-block';
+      waBtn.textContent = 'Send Order on WhatsApp';
+      if (actionsEl && closeBtn) {
+        actionsEl.insertBefore(payBtn, closeBtn);
+        actionsEl.insertBefore(waBtn, closeBtn);
+      }
+    }
 
     $('orderBookedBackdrop').classList.add('is-open');
     $('orderBookedBackdrop').setAttribute('aria-hidden', 'false');
@@ -3524,7 +3866,12 @@
     });
     ['bagCustomer', 'bagArea', 'bagPhone'].forEach((id) => {
       const el = $(id);
-      if (el) el.addEventListener('input', updateBagWhatsAppHref);
+      if (el) {
+        el.addEventListener('input', () => {
+          el.classList.remove('is-invalid');
+          updateBagWhatsAppHref();
+        });
+      }
     });
     $('btnBagBook').addEventListener('click', bookBagOrder);
 
@@ -3570,8 +3917,14 @@
       });
     });
 
-    ['cfgInscription', 'cfgArea', 'cfgCustomer'].forEach((id) => {
-      $(id).addEventListener('input', updateDrawerTotals);
+    ['cfgInscription', 'cfgArea', 'cfgCustomer', 'cfgPhone'].forEach((id) => {
+      const el = $(id);
+      if (el) {
+        el.addEventListener('input', () => {
+          el.classList.remove('is-invalid');
+          updateDrawerTotals();
+        });
+      }
     });
 
     $('btnSaveRequest').addEventListener('click', saveOrderRequest);

@@ -3,9 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Client Proof &amp; Payment — Salma Designs</title>
-  <meta name="description" content="Review your custom frame proof, verify Arabic spelling and size, and send 50% UPI advance to start Chennai CNC cutting.">
+  <title>Your Custom Frame Proof &amp; 50% UPI QR — Salma Designs</title>
+  <meta name="description" content="Check your Arabic calligraphy, size &amp; finish, then scan the 50% UPI QR to start Chennai cutting.">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#FBF9F5">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316120F'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%23B88A44' stroke-opacity='0.6' stroke-width='1.2'/%3E%3Cpath d='M7 26V14.5C7 9.8 10.9 6.2 16 4.8C21.1 6.2 25 9.8 25 14.5V26' fill='none' stroke='%23FAF6EE' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M11.5 26V15.8C11.5 13 13.4 11 16 10.1C18.6 11 20.5 13 20.5 15.8V26' fill='none' stroke='%23DFBA72' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='16' y1='10.1' x2='16' y2='26' stroke='%23DFBA72' stroke-width='1.2' stroke-opacity='0.75'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Salma Designs">
+  <meta property="og:title" content="Your Custom Frame Proof &amp; 50% UPI QR — Salma Designs">
+  <meta property="og:description" content="Check your Arabic calligraphy, size &amp; finish, then scan the 50% UPI QR to start Chennai cutting.">
+  <meta property="og:image" content="https://salmadesigns.whynt.co/images/allah-muhammad-night.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Your Custom Frame Proof &amp; 50% UPI QR — Salma Designs">
+  <meta name="twitter:description" content="Check your Arabic calligraphy, size &amp; finish, then scan the 50% UPI QR to start Chennai cutting.">
+  <meta name="twitter:image" content="https://salmadesigns.whynt.co/images/allah-muhammad-night.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1447,13 +1458,91 @@
     }
 
     /* ========================================================================
-       Loading Skeleton
+       Loading Skeleton & Privacy-Safe Single-Order Lookup
        ======================================================================== */
     .loading-state {
       padding: 48px 16px;
       text-align: center;
       color: var(--ink-soft);
       font-size: 14px;
+    }
+
+    .lookup-card {
+      max-width: 460px;
+      margin: 24px auto;
+      padding: 24px 20px;
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    .lookup-title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--espresso);
+    }
+
+    .lookup-sub {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .lookup-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lookup-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--hairline-strong);
+      background: var(--bg);
+      color: var(--espresso);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .lookup-input::placeholder {
+      text-transform: none;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--ink-muted);
+    }
+
+    .lookup-input:focus {
+      outline: none;
+      border-color: var(--brass);
+      background: var(--surface);
+    }
+
+    .lookup-err {
+      margin: 0;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lookup-help {
+      margin: 14px 0 0;
+      font-size: 13px;
+      color: var(--ink-muted);
     }
 
     .spinner {
@@ -1605,6 +1694,29 @@
       <div class="spinner" aria-hidden="true"></div>
       <div>Loading your order proof…</div>
     </div>
+
+    <!-- Privacy-Safe Order ID Prompt / Not-Found Card -->
+    <section class="lookup-card" id="orderLookupCard" hidden aria-labelledby="lookupTitle">
+      <h1 class="lookup-title" id="lookupTitle">Open your frame proof</h1>
+      <p class="lookup-sub" id="lookupSub">Enter your Order ID from WhatsApp to check your proof and 50% UPI QR.</p>
+      <form class="lookup-form" id="orderLookupForm" novalidate>
+        <input
+          type="text"
+          id="lookupOrderInput"
+          class="lookup-input"
+          maxlength="24"
+          autocomplete="off"
+          aria-label="Order ID"
+          placeholder="e.g. SLM-1001"
+        >
+        <p class="lookup-err" id="lookupError" hidden role="alert"></p>
+        <button type="submit" class="btn btn-espresso btn-full" id="lookupSubmitBtn">View My Proof</button>
+      </form>
+      <p class="lookup-help">
+        Can't find your Order ID?
+        <a href="#" id="lookupWaLink" class="help-link" target="_blank" rel="noopener">Message Salma on WhatsApp</a>
+      </p>
+    </section>
 
     <!-- Main Proof View -->
     <div id="proofApp" hidden>
@@ -2049,11 +2161,11 @@
     </div>
   </main>
 
-  <!-- Subtle Footer + Order Switcher -->
+  <!-- Subtle Footer + Admin-Only Order Switcher -->
   <footer class="proof-footer">
     <div class="footer-row">
       <span id="footerBrand">Salma Designs · Chennai</span>
-      <button type="button" class="footer-link" id="switchOrderToggle" aria-expanded="false" aria-controls="switcherTray">Switch Order</button>
+      <button type="button" class="footer-link" id="switchOrderToggle" hidden aria-expanded="false" aria-controls="switcherTray">Switch Order</button>
       <a href="/" class="footer-link">View Store</a>
     </div>
     <div class="switcher-tray" id="switcherTray" hidden>
@@ -2585,6 +2697,11 @@
         return (params.get('id') || params.get('order') || '').trim();
       }
 
+      function isAdminMode() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('admin') === '1' || params.get('studio') === '1';
+      }
+
       function parseCadParams(order) {
         if (!order || !order.cad_params_json) return {};
         if (typeof order.cad_params_json === 'object') return order.cad_params_json;
@@ -2975,6 +3092,7 @@
         // Top Trust Bar
         $('topOrderId').textContent = order.id;
         const badge = $('topStatusBadge');
+        badge.hidden = false;
         badge.classList.toggle('is-approved', approved);
         badge.classList.toggle('is-pending', !approved);
         $('topStatusText').textContent = approved
@@ -3196,10 +3314,12 @@
         $('approveError').hidden = true;
         syncChecklistState();
 
-        // Sync order switcher selection
-        const sel = $('orderSwitcher');
-        if (sel && sel.value !== order.id) {
-          sel.value = order.id;
+        // Sync admin-only order switcher selection
+        if (isAdminMode()) {
+          const sel = $('orderSwitcher');
+          if (sel && sel.value !== order.id) {
+            sel.value = order.id;
+          }
         }
       }
 
@@ -3330,11 +3450,12 @@
       }
 
       /* ======================================================================
-         5. BOOTSTRAP & ORDER SWITCHER
+         5. BOOTSTRAP & PRIVACY-GATED ORDER LOADER
          ====================================================================== */
       function populateOrderSwitcher(orders, activeId) {
         const sel = $('orderSwitcher');
         sel.innerHTML = '';
+        if (!isAdminMode()) return;
         orders.forEach((o) => {
           const opt = document.createElement('option');
           opt.value = o.id;
@@ -3345,18 +3466,117 @@
         });
       }
 
-      async function loadOrderById(oid) {
+      function applyBrandFromSettings() {
+        const brand = String(state.settings.brand_name || 'Salma Designs');
+        $('brandName').textContent = brand;
+        $('footerBrand').textContent = `${brand} · Chennai`;
+        $('lookupWaLink').href = buildWhatsAppUrl(
+          'Assalamu Alaikum Salma! Could you please resend my custom frame proof link?'
+        );
+      }
+
+      function showOrderLookup(opts) {
+        const title = (opts && opts.title) || 'Open your frame proof';
+        const sub = (opts && opts.sub) || 'Enter your Order ID from WhatsApp to check your proof and 50% UPI QR.';
+        const errText = (opts && opts.error) || '';
+        const prefill = (opts && opts.prefill) || '';
+
+        applyBrandFromSettings();
+        $('topOrderId').textContent = 'SLM-—';
+        $('topStatusBadge').hidden = true;
+        $('loadingState').hidden = true;
+        $('proofApp').hidden = true;
+        $('orderLookupCard').hidden = false;
+
+        $('lookupTitle').textContent = title;
+        $('lookupSub').textContent = sub;
+        $('lookupOrderInput').value = prefill;
+        $('lookupError').textContent = errText;
+        $('lookupError').hidden = !errText;
+      }
+
+      async function loadOrderById(oid, allowCacheFallback) {
         try {
           const res = await fetch(`/api/orders/${encodeURIComponent(oid)}`);
           if (res.ok) return await res.json();
         } catch (_) {
-          // Fall back to bootstrap cache
+          // Network or lookup miss
         }
-        return state.orders.find((o) => String(o.id) === String(oid)) || null;
+        if (allowCacheFallback && isAdminMode()) {
+          return state.orders.find((o) => String(o.id) === String(oid)) || null;
+        }
+        return null;
+      }
+
+      async function loadCustomerOrder(orderId) {
+        const [ordRes, setRes, prodRes] = await Promise.all([
+          fetch(`/api/orders/${encodeURIComponent(orderId)}`),
+          fetch('/api/settings'),
+          fetch('/api/products'),
+        ]);
+
+        if (setRes.ok) {
+          const s = await setRes.json().catch(() => ({}));
+          if (s && typeof s === 'object') state.settings = s;
+        }
+        if (prodRes.ok) {
+          const p = await prodRes.json().catch(() => []);
+          state.products = Array.isArray(p) ? p : [];
+        }
+
+        const activeOrder = ordRes.ok ? await ordRes.json().catch(() => null) : null;
+        return activeOrder;
       }
 
       async function init() {
+        const adminMode = isAdminMode();
+        const toggleBtn = $('switchOrderToggle');
+        const tray = $('switcherTray');
+
+        // Strictly hide order switcher unless explicitly in admin/studio testing mode
+        toggleBtn.hidden = !adminMode;
+        tray.hidden = true;
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        $('orderSwitcher').innerHTML = '';
+
+        const requestedId = getParamOrderId();
+
         try {
+          if (!adminMode) {
+            state.orders = [];
+
+            if (!requestedId) {
+              const setRes = await fetch('/api/settings').catch(() => null);
+              if (setRes && setRes.ok) {
+                const s = await setRes.json().catch(() => ({}));
+                if (s && typeof s === 'object') state.settings = s;
+              }
+              showOrderLookup({
+                title: 'Open your frame proof',
+                sub: 'Enter the Order ID Salma sent you on WhatsApp (e.g. SLM-1001) to view your proof & 50% UPI QR.',
+              });
+              return;
+            }
+
+            const activeOrder = await loadCustomerOrder(requestedId);
+            if (!activeOrder) {
+              showOrderLookup({
+                title: 'Order not found',
+                sub: 'Please check the proof link Salma sent you, or try entering your Order ID below.',
+                error: `We couldn't find order "${requestedId}".`,
+                prefill: requestedId,
+              });
+              return;
+            }
+
+            renderOrder(activeOrder);
+            $('orderLookupCard').hidden = true;
+            $('loadingState').hidden = true;
+            $('proofApp').hidden = false;
+            return;
+          }
+
+          // Admin / Studio internal testing mode (?admin=1 or ?studio=1)
           const bootRes = await fetch('/api/bootstrap');
           if (!bootRes.ok) throw new Error(`Bootstrap failed (${bootRes.status})`);
           const boot = await bootRes.json();
@@ -3373,11 +3593,10 @@
             }
           }
 
-          const requestedId = getParamOrderId();
           let activeOrder = null;
 
           if (requestedId) {
-            activeOrder = await loadOrderById(requestedId);
+            activeOrder = await loadOrderById(requestedId, true);
             if (!activeOrder && state.orders.length) {
               activeOrder = state.orders[0];
               $('fallbackNotice').textContent = `Order "${requestedId}" was not found — showing ${activeOrder.id}.`;
@@ -3388,18 +3607,19 @@
           }
 
           if (!activeOrder) {
-            $('loadingState').innerHTML = 'No orders found yet. Create an order in Salma Studio OS first.';
+            $('loadingState').textContent = 'No orders found yet. Create an order in Salma Studio first.';
             return;
           }
 
           populateOrderSwitcher(state.orders, activeOrder.id);
           renderOrder(activeOrder);
 
+          $('orderLookupCard').hidden = true;
           $('loadingState').hidden = true;
           $('proofApp').hidden = false;
         } catch (err) {
-          $('loadingState').innerHTML =
-            `Could not load your proof right now. Please refresh or message Salma on WhatsApp.`;
+          $('loadingState').textContent =
+            'Could not load your proof right now. Please refresh or message Salma on WhatsApp.';
         }
       }
 
@@ -3442,7 +3662,46 @@
 
       $('printReceiptBtn').addEventListener('click', () => window.print());
 
+      $('orderLookupForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const entered = $('lookupOrderInput').value.trim().toUpperCase();
+        const errEl = $('lookupError');
+        if (!entered) {
+          errEl.textContent = 'Please enter your Order ID (for example SLM-1001).';
+          errEl.hidden = false;
+          return;
+        }
+
+        const btn = $('lookupSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Checking…';
+        errEl.hidden = true;
+
+        try {
+          const found = await loadCustomerOrder(entered);
+          if (!found) {
+            errEl.textContent = `We couldn't find order "${entered}". Check your WhatsApp message or ask Salma.`;
+            errEl.hidden = false;
+            return;
+          }
+          const url = new URL(window.location.href);
+          url.searchParams.set('id', found.id);
+          window.history.replaceState({}, '', url.toString());
+          renderOrder(found);
+          $('orderLookupCard').hidden = true;
+          $('proofApp').hidden = false;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (_) {
+          errEl.textContent = 'Could not check that order right now. Please try again.';
+          errEl.hidden = false;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'View My Proof';
+        }
+      });
+
       $('switchOrderToggle').addEventListener('click', () => {
+        if (!isAdminMode()) return;
         const tray = $('switcherTray');
         const btn = $('switchOrderToggle');
         const willOpen = tray.hidden;
@@ -3451,10 +3710,11 @@
       });
 
       $('orderSwitcher').addEventListener('change', async (e) => {
+        if (!isAdminMode()) return;
         const nextId = e.target.value;
         if (!nextId) return;
         $('fallbackNotice').hidden = true;
-        const fresh = await loadOrderById(nextId);
+        const fresh = await loadOrderById(nextId, true);
         if (fresh) {
           const url = new URL(window.location.href);
           url.searchParams.set('id', fresh.id);

@@ -457,6 +457,19 @@ input:focus-visible {
   gap: 11px;
 }
 
+.hero-mobile-badges {
+  margin: 12px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+
 .hero-specs {
   margin: 28px 0 0;
   padding-top: 20px;
@@ -1477,15 +1490,17 @@ input:focus-visible {
   font-size: clamp(8.5px, 1.05vw, 11px);
 }
 
-/* Stage Footer Download PNG Row */
+/* Stage Footer Download PNG Row (sits neatly inside controls so mobile sticky preview stays compact) */
 .np-stage-actions-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--hairline);
+  gap: 8px 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--bg-warm);
+  border: 1px solid var(--hairline);
 }
 
 .np-stage-btns {
@@ -1493,43 +1508,45 @@ input:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-}
-
-.np-stage.is-led-on .np-stage-actions-row {
-  border-top-color: var(--hairline-dark);
+  width: 100%;
 }
 
 .np-download-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 7px;
+  flex: 1 1 160px;
   min-height: 44px;
-  padding: 0 15px;
+  padding: 0 13px;
   border-radius: var(--radius-pill);
-  background: var(--bg-cream);
+  background: #FFFFFF;
   color: var(--ink);
   border: 1px solid var(--hairline-strong);
   font-size: 12.5px;
   font-weight: 700;
   white-space: nowrap;
-  transition: transform 200ms var(--ease-smooth), background 200ms ease;
+  transition: transform 200ms var(--ease-smooth), background 200ms ease, border-color 180ms ease;
 }
 
 .np-download-btn:hover {
-  background: #FFFFFF;
+  background: var(--bg-cream);
+  border-color: var(--ink);
   transform: translateY(-1px);
 }
 
 .np-door-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  flex: 1 1 140px;
   min-height: 44px;
-  padding: 0 15px;
+  padding: 0 13px;
   border-radius: var(--radius-pill);
   background: var(--brass);
   color: #16120F;
-  border: 1px solid rgba(255, 250, 240, 0.25);
+  border: 1px solid rgba(27, 23, 20, 0.14);
   font-size: 12.5px;
   font-weight: 700;
   white-space: nowrap;
@@ -1547,8 +1564,16 @@ input:focus-visible {
   color: var(--ink-muted);
 }
 
-.np-stage.is-led-on .np-stage-hint {
-  color: var(--ink-on-dark-muted);
+.inline-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field-input.is-invalid {
+  border-color: #B42318;
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.14);
+  background: #FFF9F8;
 }
 
 /* Nameplate Right Column Controls */
@@ -2309,6 +2334,11 @@ input:focus-visible {
   height: 100%;
   object-fit: cover;
   z-index: 0;
+  transition: filter 380ms var(--ease-smooth);
+}
+
+.wall-canvas.is-halo-on.is-photo-scene .wall-user-bg {
+  filter: brightness(0.76) contrast(1.06) saturate(0.95);
 }
 
 /* Realistic diagonal window sunlight & plaster shading */
@@ -2362,10 +2392,10 @@ input:focus-visible {
 }
 
 .wall-canvas.is-photo-scene .wall-ambient-dim {
-  background: radial-gradient(circle at var(--anchor-x, 50%) var(--anchor-y, 36%), rgba(24, 16, 8, 0.04), rgba(14, 10, 7, 0.32) 86%);
+  opacity: 0 !important;
 }
 
-.wall-canvas.is-halo-on .wall-ambient-dim {
+.wall-canvas.is-halo-on:not(.is-photo-scene) .wall-ambient-dim {
   opacity: 1;
 }
 
@@ -2572,19 +2602,29 @@ input:focus-visible {
 }
 
 .wall-cutout-unit,
-.wall-single-unit {
+.wall-single-unit,
+.wall-frame-unit {
   position: relative;
 }
 
 .wall-single-unit {
-  width: 82%;
+  width: 100%;
   margin: 0 auto;
+}
+
+.wall-frames-stage {
+  display: grid;
+  grid-template-columns: repeat(var(--wall-cols, 1), minmax(0, 1fr));
+  gap: var(--wall-gap, 0%);
+  width: var(--wall-group-w, 82%);
+  margin: 0 auto;
+  align-items: center;
 }
 
 .wall-halo {
   position: absolute;
   inset: -7px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: radial-gradient(circle, rgba(248, 198, 108, 0.72) 0%, rgba(235, 165, 68, 0.30) 58%, transparent 100%);
   filter: blur(18px);
   opacity: 0;
@@ -2598,21 +2638,29 @@ input:focus-visible {
   transform: scale(1.07);
 }
 
+.wall-frame-unit[data-shape="arch"] .wall-halo {
+  border-radius: 50% 50% 8px 8px / 37% 37% 8px 8px;
+}
+
+.wall-frame-unit[data-shape="circle"] .wall-halo {
+  border-radius: 50%;
+}
+
 .wall-cutout-frame {
   position: relative;
   width: 100%;
-  border-radius: 4px;
+  border-radius: 3px;
   background-repeat: no-repeat;
   box-shadow:
-    0 20px 36px -10px rgba(16, 10, 6, 0.48),
-    0 2px 6px rgba(16, 10, 6, 0.28);
+    -8px 18px 28px -8px rgba(20, 14, 8, 0.42),
+    0 2px 5px rgba(0, 0, 0, 0.25);
   transition: box-shadow 380ms var(--ease-smooth);
 }
 
 .wall-canvas.is-halo-on .wall-cutout-frame {
   box-shadow:
     0 0 22px 3px rgba(245, 190, 96, 0.56),
-    0 22px 42px -10px rgba(10, 6, 3, 0.62);
+    -8px 18px 30px -8px rgba(10, 6, 3, 0.58);
 }
 
 .wall-pair-left,
@@ -2643,25 +2691,37 @@ input:focus-visible {
 
 .wall-piece-frame {
   position: relative;
-  border-radius: 10px;
+  width: 100%;
+  border-radius: 3px;
   overflow: hidden;
+  border: 0;
   box-shadow:
-    0 24px 44px -12px rgba(18, 12, 7, 0.45),
-    0 3px 8px rgba(18, 12, 7, 0.22);
-  border: 2px solid rgba(255, 255, 255, 0.24);
+    -8px 18px 28px -8px rgba(20, 14, 8, 0.42),
+    0 2px 5px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 380ms var(--ease-smooth);
+}
+
+.wall-frame-unit[data-shape="arch"] .wall-piece-frame {
+  border-radius: 50% 50% 2px 2px / 37% 37% 2px 2px;
+}
+
+.wall-frame-unit[data-shape="circle"] .wall-piece-frame {
+  border-radius: 50%;
 }
 
 .wall-canvas.is-halo-on .wall-piece-frame {
   box-shadow:
-    0 0 26px 4px rgba(243, 187, 98, 0.50),
-    0 24px 48px -10px rgba(12, 8, 4, 0.58);
+    0 0 24px 3px rgba(245, 190, 96, 0.54),
+    -8px 18px 30px -8px rgba(12, 8, 4, 0.56);
 }
 
-.wall-piece-frame img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+.wall-piece-frame img.wall-crop-img {
+  position: absolute;
+  max-width: none;
+  display: block;
   pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .wall-stage-meta {
@@ -3287,6 +3347,91 @@ input:focus-visible {
 }
 
 /* ==========================================================================
+   Compact 4-Item Chennai FAQ (#faq)
+   ========================================================================== */
+
+.faq-section {
+  background: var(--bg-cream);
+  border-top: 1px solid var(--hairline);
+  padding: clamp(44px, 5.5vw, 72px) 0;
+}
+
+.faq-head {
+  margin-bottom: clamp(18px, 2.6vw, 28px);
+}
+
+.faq-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  max-width: 900px;
+}
+
+.faq-item {
+  background: #FFFFFF;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 0 18px;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.faq-item[open] {
+  border-color: var(--hairline-strong);
+  box-shadow: 0 10px 26px -18px rgba(24, 17, 11, 0.20);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 52px;
+  padding: 14px 28px 14px 0;
+  position: relative;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-warm);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  transition: transform 200ms var(--ease-smooth), background 200ms ease, color 200ms ease;
+}
+
+.faq-item[open] summary::after {
+  content: '−';
+  background: var(--ink);
+  color: var(--bg-cream);
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0 0 15px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
    Human Founder Section — Made by Salma in Chennai (#workshop-story)
    ========================================================================== */
 
@@ -3383,7 +3528,14 @@ input:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px 16px;
+  gap: 6px 14px;
+}
+
+.footer-address {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
 }
 
 .footer-note {
@@ -4277,12 +4429,21 @@ input:focus-visible {
     display: inline;
   }
 
+  .hero-mobile-badges {
+    display: none;
+  }
+
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .stories-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .faq-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
   }
 
   .collection-head {
@@ -4314,6 +4475,251 @@ input:focus-visible {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+  }
+}
+
+/* Mobile-First Conversion Layout (< 960px & < 640px) */
+@media (max-width: 959px) {
+  .hero-section {
+    padding: 14px 0 34px;
+  }
+
+  .hero-grid {
+    gap: 16px;
+  }
+
+  .hero-curtain-col {
+    order: -1;
+  }
+
+  .curtain-bar {
+    margin-top: 9px;
+    gap: 8px;
+  }
+
+  /* Sticky Compact Nameplate Preview on Mobile (< 960px) */
+  .np-stage-col {
+    position: sticky;
+    top: 56px;
+    z-index: 25;
+  }
+
+  .np-stage {
+    padding: 10px;
+    gap: 6px;
+    border-radius: 16px;
+    max-height: 190px;
+    box-shadow: 0 14px 30px -12px rgba(20, 14, 9, 0.34);
+  }
+
+  .np-stage-top {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .np-stage-tag {
+    font-size: 9.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .np-stage-glow-btn {
+    min-height: 28px;
+    padding: 0 9px;
+    font-size: 9.5px;
+    flex-shrink: 0;
+  }
+
+  .np-plaque-wrap {
+    min-height: 0;
+    max-height: 132px;
+    max-width: 214px;
+    margin: 0 auto;
+    padding: 3px 2px;
+  }
+
+  .np-halo {
+    inset: 2px 0;
+    filter: blur(14px);
+  }
+
+  .np-plaque {
+    border-radius: 9px;
+    border-width: 2px;
+  }
+
+  .np-star-crest {
+    width: 26px;
+    height: 26px;
+  }
+
+  .np-face {
+    padding: 7px 10px;
+    gap: 2px;
+  }
+
+  .np-inner-border {
+    inset: 5px;
+  }
+
+  .np-blessing {
+    font-size: 15px;
+    line-height: 1.15;
+  }
+
+  .np-rule {
+    width: 34px;
+  }
+
+  .np-flat {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+
+  .np-family {
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+  }
+
+  .np-family.is-long {
+    font-size: 9.5px;
+  }
+
+  .np-subtitle {
+    font-size: 8px;
+  }
+
+  .np-stage[data-shape="arch"] .np-plaque {
+    max-width: 134px;
+  }
+
+  .np-stage[data-shape="arch"] .np-face {
+    padding-top: 16px;
+    padding-bottom: 8px;
+  }
+
+  .np-stage[data-shape="hanging-2part"] .np-plaque {
+    max-width: 204px;
+  }
+
+  .np-stage[data-shape="hanging-2part"] .np-chain-link {
+    width: 4px;
+    height: 9px;
+    border-width: 1.5px;
+  }
+
+  .np-stage[data-shape="hanging-2part"] .np-lower-bar {
+    min-height: 24px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    border-width: 1.5px;
+  }
+
+  .np-stage[data-shape="hanging-2part"] .np-lower-flat {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero-copy .eyebrow {
+    margin-bottom: 6px;
+    font-size: 10px;
+  }
+
+  .hero-headline {
+    font-size: clamp(26px, 7.2vw, 34px);
+    line-height: 1.05;
+  }
+
+  .hero-subline {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .hero-actions {
+    margin-top: 14px;
+    gap: 8px;
+  }
+
+  .hero-actions .btn {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 13.5px;
+  }
+
+  .hero-specs {
+    display: none;
+  }
+
+  .curtain-caption {
+    display: none;
+  }
+
+  /* Compact 2-Column Mobile Shop Grid */
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+
+  .product-card {
+    padding: 10px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+  }
+
+  .product-media {
+    border-radius: 10px;
+  }
+
+  .product-badge {
+    top: 6px;
+    left: 6px;
+    padding: 3px 7px;
+    font-size: 9px;
+  }
+
+  .product-meta {
+    padding-top: 9px;
+    gap: 8px;
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .product-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.24;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .product-size {
+    margin-top: 2px;
+    font-size: 10.5px;
+  }
+
+  .product-foot {
+    padding-top: 8px;
+    gap: 6px;
+  }
+
+  .product-price {
+    font-size: 15.5px;
+  }
+
+  .product-led-note {
+    font-size: 10px;
+  }
+
+  .configure-pill {
+    min-height: 44px;
+    padding: 0 11px;
+    font-size: 12px;
   }
 }
 
@@ -4503,6 +4909,7 @@ input:focus-visible {
   }
 
   .np-input-grid,
+  .inline-contact-grid,
   .np-cta-row,
   .bundle-cta-pair,
   .wall-btn-pair {

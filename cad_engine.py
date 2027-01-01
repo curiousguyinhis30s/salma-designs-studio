@@ -1367,7 +1367,9 @@ def normalize_params(raw: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         "finish": str(raw.get("finish") or "Burmese Teak").strip() or "Burmese Teak",
         "flat_no": "B-402" if raw.get("flat_no") is None else str(raw.get("flat_no") or "").strip()[:32],
         "family_name": "BAITUL RAHMAN" if raw.get("family_name") is None else str(raw.get("family_name") or "").strip()[:40],
-        "blessing": "ما شاء الله" if raw.get("blessing") is None else str(raw.get("blessing") or "").strip()[:40],
+        "blessing": "مَا شَاءَ اللَّهُ" if raw.get("blessing") is None else str(raw.get("blessing") or "").strip()[:40],
+        "arabic_text": str(raw.get("arabic_text") or "").strip()[:48],
+        "product_name": str(raw.get("product_name") or "").strip()[:80],
     }
 
 
@@ -3715,7 +3717,7 @@ def export_mockup_svg(geometry: Dict[str, Any], params: Dict[str, Any]) -> str:
     if has_custom_svg or tid == "makkah_madinah_pair":
         _emit_vector_artwork()
     elif tid == "allah_muhammad_arch" and len(felt_panels) >= 2:
-        labels = ["اللَّه", "مُحَمَّد"]
+        labels = ["الله", "محمد"]
         for idx, pmeta in enumerate(felt_panels[:2]):
             ox, oy = pmeta["ox"], pmeta["oy"]
             pw, ph = pmeta["w_mm"], pmeta["h_mm"]
@@ -3737,10 +3739,10 @@ def export_mockup_svg(geometry: Dict[str, Any], params: Dict[str, Any]) -> str:
                 f'text-anchor="middle" direction="rtl" unicode-bidi="embed" '
                 f'font-family="Amiri, \'Traditional Arabic\', \'Geeza Pro\', serif" '
                 f'font-size="{fsize:.1f}" font-weight="700" fill="{art_fill}" '
-                f'stroke="{art_stroke}" stroke-width="0.4">{labels[idx]}</text>'
+                f'stroke="{art_stroke}" stroke-width="0.2">{labels[idx]}</text>'
             )
     elif tid == "allah_muhammad_round" and len(felt_panels) >= 2:
-        labels = ["اللَّه", "مُحَمَّد"]
+        labels = ["الله", "محمد"]
         for idx, pmeta in enumerate(felt_panels[:2]):
             cx_mm = pmeta["cx"]
             cy_mm = pmeta["cy"]
@@ -3756,10 +3758,10 @@ def export_mockup_svg(geometry: Dict[str, Any], params: Dict[str, Any]) -> str:
                 f'text-anchor="middle" direction="rtl" unicode-bidi="embed" '
                 f'font-family="Amiri, \'Traditional Arabic\', \'Geeza Pro\', serif" '
                 f'font-size="{fsize:.1f}" font-weight="700" fill="{art_fill}" '
-                f'stroke="{art_stroke}" stroke-width="0.4">{labels[idx]}</text>'
+                f'stroke="{art_stroke}" stroke-width="0.2">{labels[idx]}</text>'
             )
     elif tid == "allah_muhammad_pair" and len(felt_panels) >= 2:
-        labels = ["اللَّه", "مُحَمَّد"]
+        labels = ["الله", "محمد"]
         for idx, pmeta in enumerate(felt_panels[:2]):
             fb_box = pmeta["felt_box"]
             fx, fy, fw, fh = fb_box["x"], fb_box["y"], fb_box["w"], fb_box["h"]
@@ -3780,7 +3782,7 @@ def export_mockup_svg(geometry: Dict[str, Any], params: Dict[str, Any]) -> str:
                 f'text-anchor="middle" direction="rtl" unicode-bidi="embed" '
                 f'font-family="Amiri, \'Traditional Arabic\', \'Geeza Pro\', serif" '
                 f'font-size="{fsize:.1f}" font-weight="700" fill="{art_fill}" '
-                f'stroke="{art_stroke}" stroke-width="0.45">{labels[idx]}</text>'
+                f'stroke="{art_stroke}" stroke-width="0.2">{labels[idx]}</text>'
             )
     elif tid == "custom_nameplate" and felt_panels:
         # 1) Left 8-point star crest on fluted wood band (from right-reading mockup_acrylic)
@@ -3879,11 +3881,26 @@ def export_mockup_svg(geometry: Dict[str, Any], params: Dict[str, Any]) -> str:
         bw = fw - inset * 2
         bh = fh - inset * 2
         text_map = {
-            "bismillah_foyer": ("بِسْمِ اللَّهِ", min(fw * 0.26, fh * 0.46)),
+            "bismillah_foyer": ("بسم الله", min(fw * 0.26, fh * 0.46)),
             "masyaallah_entrance": ("ما شاء الله", min(fw * 0.24, fh * 0.44)),
-            "nikah_gift_stand": ("اللَّه", min(fw, fh) * 0.48),
+            "nikah_gift_stand": ("الله", min(fw, fh) * 0.48),
         }
         ar_text, fsize = text_map[tid]
+        explicit_ar = str(params.get("arabic_text") or "").strip()
+        pname_l = str(params.get("product_name") or "").lower()
+        if explicit_ar:
+            ar_text = explicit_ar
+            fsize = min(fw * 0.22, fh * 0.42)
+        elif tid == "bismillah_foyer":
+            if "alhamdulillah" in pname_l:
+                ar_text = "الحمد لله"
+                fsize = min(fw * 0.24, fh * 0.44)
+            elif "subhanallah" in pname_l and "3-pc" not in pname_l:
+                ar_text = "سبحان الله"
+                fsize = min(fw * 0.22, fh * 0.42)
+            elif "allahu akbar" in pname_l:
+                ar_text = "الله أكبر"
+                fsize = min(fw * 0.24, fh * 0.44)
         parts.append(
             f'    <rect x="{bx:.2f}" y="{by:.2f}" width="{bw:.2f}" height="{bh:.2f}" '
             f'fill="none" stroke="{hairline}" stroke-width="2.2" opacity="0.92"/>'
@@ -3893,7 +3910,7 @@ def export_mockup_svg(geometry: Dict[str, Any], params: Dict[str, Any]) -> str:
             f'text-anchor="middle" direction="rtl" unicode-bidi="embed" '
             f'font-family="Amiri, \'Traditional Arabic\', \'Geeza Pro\', serif" '
             f'font-size="{fsize:.1f}" font-weight="700" fill="{art_fill}" '
-            f'stroke="{art_stroke}" stroke-width="0.45">{ar_text}</text>'
+            f'stroke="{art_stroke}" stroke-width="0.2">{html.escape(ar_text)}</text>'
         )
     else:
         _emit_vector_artwork()

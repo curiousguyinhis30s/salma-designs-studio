@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Production Job Ticket — Salma Studio</title>
+  <title>Production Job Ticket | Salma Studio</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#14110F">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316120F'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%23B88A44' stroke-opacity='0.6' stroke-width='1.2'/%3E%3Cpath d='M7 26V14.5C7 9.8 10.9 6.2 16 4.8C21.1 6.2 25 9.8 25 14.5V26' fill='none' stroke='%23FAF6EE' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M11.5 26V15.8C11.5 13 13.4 11 16 10.1C18.6 11 20.5 13 20.5 15.8V26' fill='none' stroke='%23DFBA72' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='16' y1='10.1' x2='16' y2='26' stroke='%23DFBA72' stroke-width='1.2' stroke-opacity='0.75'/%3E%3C/svg%3E">
@@ -1501,7 +1501,7 @@
           </div>
 
           <div class="order-id-row">
-            <div class="order-id-display" id="tkOrderId">SLM-1001</div>
+            <h1 class="order-id-display" id="tkOrderId" style="margin:0;">SLM-1001</h1>
             <div class="header-badges">
               <span class="stage-pill" id="tkStagePill" data-tone="orange">
                 <span class="stage-dot" aria-hidden="true"></span>
@@ -1698,7 +1698,13 @@
               <tr>
                 <th>Custom Inscription</th>
                 <td>
-                  <div class="inscription-box" id="tkInscription">Standard verified script</div>
+                  <div class="inscription-box" id="tkInscription">None (Standard Verified Script)</div>
+                </td>
+              </tr>
+              <tr id="tkNotesRow">
+                <th>Shop Notes</th>
+                <td>
+                  <div class="inscription-box" id="tkShopNotes" style="background:transparent;border-style:dashed;">None</div>
                 </td>
               </tr>
               <tr>
@@ -1816,7 +1822,7 @@
                 <svg viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
               </span>
               <span class="step-body">
-                <span class="qc-num">04</span>Run <span class="mono">15-minute</span> burn-in test &mdash; verify uniform warm halo &amp; zero pinholes
+                <span class="qc-num">04</span>Run <span class="mono">15-minute</span> burn-in test: verify uniform warm halo &amp; zero pinholes
               </span>
             </li>
 
@@ -2162,7 +2168,9 @@
         const area = order.area || order.city || 'Chennai';
         const pieceTitle = order.product_title || order.product_name || order.product || 'Custom Piece';
         const finishLabel = order.finish || 'Burmese Teak';
-        const inscription = String(order.inscription || order.notes || '').trim() || 'Standard verified script';
+        const shopNotes = String(order.notes || '').trim();
+        const rawInsc = String(order.inscription || '').trim();
+        const inscription = (rawInsc && rawInsc !== shopNotes) ? rawInsc : 'None (Standard Verified Script)';
         const proofOk = Boolean(order.proof_approved);
 
         $('tkSpecCurrency').textContent = `${currency} · SHOP COPY`;
@@ -2176,13 +2184,15 @@
         $('tkPower').textContent = powerText;
         $('tkPowerDot').classList.toggle('off', ledOff);
         $('tkInscription').textContent = inscription;
+        if ($('tkShopNotes')) $('tkShopNotes').textContent = shopNotes || 'None';
+        if ($('tkNotesRow')) $('tkNotesRow').hidden = !shopNotes;
 
         const proofPill = $('tkProofPill');
         const proofSub = $('tkProofSub');
         if (proofOk) {
           proofPill.textContent = '✓ APPROVED';
           proofPill.className = 'proof-pill approved';
-          proofSub.textContent = 'Customer sign-off logged — cleared for CNC cut';
+          proofSub.textContent = 'Customer sign-off logged. Cleared for CNC cut.';
         } else {
           proofPill.textContent = '▲ VERIFY BEFORE CUT';
           proofPill.className = 'proof-pill verify';
@@ -2216,7 +2226,7 @@
 
         // Checklist state & document title
         applyChecksForOrder(orderId);
-        document.title = `Job Ticket ${orderId} — Salma Studio`;
+        document.title = `Job Ticket ${orderId} | Salma Studio`;
       }
 
       /* ----------------------------------------------------------------------
@@ -2230,7 +2240,7 @@
           opt.value = o.id;
           const name = o.customer || o.customer_name || 'Buyer';
           const stage = o.stage || o.status || '';
-          opt.textContent = stage ? `${o.id} — ${name} (${stage})` : `${o.id} — ${name}`;
+          opt.textContent = stage ? `${o.id} · ${name} (${stage})` : `${o.id} · ${name}`;
           sel.appendChild(opt);
         });
       }

@@ -46,12 +46,20 @@ class TestDatabaseCRUD(unittest.TestCase):
         boot = db.get_bootstrap(self.db_path)
         self.assertEqual(boot["settings"]["brand_name"], "Salma Designs")
         self.assertEqual(boot["settings"]["hero_headline"], "Allah & Muhammad Wall Frames")
-        self.assertEqual(boot["settings"]["hero_subline"], "Starts at ₹499 · Made in Chennai · Home Delivery")
+        self.assertEqual(boot["settings"]["hero_subline"], "Starts at ₹499 · Teak wood, dark felt & warm LED.")
         self.assertEqual(
             boot["settings"]["announcement"],
-            "Starts at ₹499 · Most Frames Under ₹1,199 · Pay 50% UPI to Order",
+            "Most Frames Under ₹1,199 · Free Chennai Delivery · 50% UPI",
         )
-        self.assertEqual(boot["settings"]["studio_pin"], "1234")
+        # Public settings never expose plaintext studio_pin; internal DB keeps '1234'
+        self.assertEqual(boot["settings"]["studio_pin"], "")
+        self.assertTrue(boot["settings"]["studio_pin_is_default"])
+        self.assertEqual(db.get_settings(self.db_path)["studio_pin"], "1234")
+        # Freshly seeded orders use dynamic future due dates & MYR DuitNow prompt
+        radar = db.get_radar(self.db_path)
+        self.assertEqual([a for a in radar["alerts"] if "Overdue" in a.get("title", "")], [])
+        myr_alerts = [a for a in radar["alerts"] if a.get("order_id") == "SLM-1004" and a.get("type") == "awaiting_proof"]
+        self.assertTrue(myr_alerts and "DuitNow" in myr_alerts[0]["detail"])
         self.assertEqual(boot["settings"]["upi_id"], "salmadesigns@okhdfcbank")
         self.assertEqual(boot["settings"]["upi_name"], "Salma Designs Chennai")
         self.assertIn("DuitNow", boot["settings"]["duitnow_note"])
@@ -325,8 +333,8 @@ class TestCADEngine(unittest.TestCase):
             self.assertIsNotNone(y_lim)
             self.assertLessEqual(max(fl["y1"], fl["y2"]), y_lim + 0.05)
         arch_svg = cad_engine.export_mockup_svg(d_arch["geometry"], d_arch["params"])
-        self.assertIn("اللَّه", arch_svg)
-        self.assertIn("مُحَمَّد", arch_svg)
+        self.assertIn("الله", arch_svg)
+        self.assertIn("محمد", arch_svg)
         self.assertIn("#C9A87C", arch_svg)
         self.assertIn("#F4EFE6", arch_svg)
 
@@ -354,8 +362,8 @@ class TestCADEngine(unittest.TestCase):
             self.assertLessEqual(max(r1, r2), p["r_out"])
         rnd_svg = cad_engine.export_mockup_svg(d_rnd["geometry"], d_rnd["params"])
         self.assertIn("<circle", rnd_svg)
-        self.assertIn("اللَّه", rnd_svg)
-        self.assertIn("مُحَمَّد", rnd_svg)
+        self.assertIn("الله", rnd_svg)
+        self.assertIn("محمد", rnd_svg)
 
         # 3) Makkah & Madinah pair: genuine architectural closed-vector polylines
         d_mm = cad_engine.build_design({"template_id": "makkah_madinah_pair", "finish": "White & Black"})
@@ -853,6 +861,50 @@ class TestLiveHTTPAPI(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("image/jpeg", headers.get("Content-Type", ""))
         self.assertGreater(len(raw), 10000)
+
+    def test_batch3_security_public_store_bootstrap_and_zikr_svg(self) -> None:
+        # 1) Public /api/store/bootstrap exposes ONLY settings + active products (ZERO customer orders/PII)
+        status, _, raw = self._req("GET", "/api/store/bootstrap")
+        self.assertEqual(status, 200)
+        store_boot = json.loads(raw)
+        self.assertIn("settings", store_boot)
+        self.assertIn("products", store_boot)
+        self.assertNotIn("orders", store_boot)
+        self.assertEqual(len(store_boot["products"]), 19)
+
+        # 2) studio_pin MUST NEVER leak in plaintext from /api/settings, /api/store/bootstrap, or /api/bootstrap
+        for ep in ("/api/settings", "/api/store/bootstrap", "/api/bootstrap"):
+            st, _, body = self._req("GET", ep)
+            self.assertEqual(st, 200)
+            payload = json.loads(body)
+            s = payload["settings"] if "settings" in payload else payload
+            self.assertEqual(s.get("studio_pin"), "")
+            self.assertTrue(s.get("studio_pin_is_default"))
+
+        # 3) Dead GET /api/auth/verify no longer crashes with NameError 500
+        st, _, _ = self._req("GET", "/api/auth/verify")
+        self.assertEqual(st, 404)
+
+        # 4) Seeded orders use dynamic future due dates (zero false overdue alarms)
+        st, _, raw = self._req("GET", "/api/radar")
+        self.assertEqual(st, 200)
+        radar = json.loads(raw)
+        overdue_alerts = [a for a in radar["alerts"] if "Overdue" in a.get("title", "")]
+        self.assertEqual(len(overdue_alerts), 0, f"Unexpected overdue alerts on fresh seed: {overdue_alerts}")
+
+        # 5) Mockup SVG renders exact Zikr Arabic phrase for Alhamdulillah / SubhanAllah / Allahu Akbar
+        for pname, expected_ar in (
+            ("Alhamdulillah · White & Black", "الحمد لله"),
+            ("SubhanAllah · White & Black", "سبحان الله"),
+            ("Allahu Akbar · Black & Gold", "الله أكبر"),
+        ):
+            st, _, raw = self._req(
+                "POST",
+                "/api/cad/preview",
+                {"template_id": "bismillah_foyer", "product_name": pname},
+            )
+            self.assertEqual(st, 200)
+            self.assertIn(expected_ar, json.loads(raw)["svg_mockup"])
 
 
 if __name__ == "__main__":

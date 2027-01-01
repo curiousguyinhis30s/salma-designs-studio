@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Order &amp; Gift Slip — Salma Designs</title>
+  <title>Order &amp; Gift Slip | Salma Designs</title>
   <meta name="description" content="Printable order and gift slip, detachable Nikah or housewarming card, and 5-minute wall-mount guide from Salma Designs, Chennai.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#14110F">
@@ -1781,7 +1781,7 @@
             </li>
             <li class="hand-check-item">
               <span class="hand-check-icon" aria-hidden="true">&#10003;</span>
-              <span class="hand-check-text">Protective acrylic film kept on &mdash; peel gently after hanging</span>
+              <span class="hand-check-text">Protective acrylic film kept on: peel gently after hanging</span>
             </li>
             <li class="hand-check-item">
               <span class="hand-check-icon" aria-hidden="true">&#10003;</span>
@@ -1800,7 +1800,7 @@
           </div>
           <div class="promise-copy">
             <strong>Safe-Delivery Promise</strong>
-            100% free replacement for any transit damage &mdash; please record a quick unboxing video when opening your parcel.
+            100% free replacement for any transit damage. Please record a quick unboxing video when opening your parcel.
           </div>
         </div>
 
@@ -1864,8 +1864,8 @@
                 <span class="gift-kicker">Nikah &amp; Housewarming Card</span>
                 <span class="gift-crest-line" aria-hidden="true"></span>
               </div>
-              <p class="gift-arabic" lang="ar" dir="rtl">بَارَكَ اللَّهُ لَكُمْ</p>
-              <p class="gift-blessing">&ldquo;May warmth, peace, and Barakah fill your home.&rdquo;</p>
+              <p class="gift-arabic" id="giftArabicLine" lang="ar" dir="rtl">بَارَكَ اللَّهُ لَكُمْ</p>
+              <p class="gift-blessing" id="giftBlessingSub">&ldquo;May warmth, peace, and Barakah fill your home.&rdquo;</p>
 
               <!-- Screen-only quick presets -->
               <div class="gift-presets" role="group" aria-label="Gift message presets">
@@ -2655,13 +2655,21 @@
 
       function updatePresetActive() {
         const currentMsg = $('giftMsg').value.trim();
+        let activeKey = 'nikah';
         document.querySelectorAll('.preset-btn').forEach((btn) => {
           const key = btn.getAttribute('data-preset');
           const matches = key === 'blank'
             ? (!currentMsg && !$('giftTo').value.trim() && !$('giftFrom').value.trim())
             : currentMsg === GIFT_PRESETS[key];
           btn.classList.toggle('is-active', matches);
+          if (matches) activeKey = key;
         });
+        const arEl = $('giftArabicLine');
+        if (arEl) {
+          arEl.textContent = activeKey === 'house'
+            ? 'مَا شَاءَ اللَّهُ · اللَّهُمَّ بَارِكْ'
+            : 'بَارَكَ اللَّهُ لَكُمْ';
+        }
       }
 
       /* ======================================================================
@@ -2677,7 +2685,7 @@
         const balanceDue = getBalanceDue(order);
         const qty = Math.max(1, Number(order.qty || 1));
 
-        document.title = `Order & Gift Slip ${order.id} — ${brand}`;
+        document.title = `Order & Gift Slip ${order.id} | ${brand}`;
         $('slipBrandName').textContent = brand;
         $('giftBrandFoot').textContent = `${brand} · Chennai`;
         $('slipOrderId').textContent = order.id;
@@ -2735,7 +2743,7 @@
           $('paidFullBox').hidden = false;
           $('balanceDueBox').hidden = true;
           $('paidFullTotal').textContent = `Total: ${formatMoney(totalAmt, currency)}`;
-          $('paidFullSub').textContent = 'Full payment received — nothing due on delivery. Thank you!';
+          $('paidFullSub').textContent = 'Full payment received. Nothing due on delivery. Thank you!';
         } else {
           $('paidFullBox').hidden = true;
           $('balanceDueBox').hidden = false;
@@ -2761,13 +2769,13 @@
               $('balanceQrMount').textContent = 'QR unavailable';
             }
           } else {
-            const acctNo = String(state.settings.duitnow_account || '5140 8421 9034');
+            const duitNote = String(state.settings.duitnow_note || 'Maybank / DuitNow QR available on WhatsApp').trim();
             const waMsg = `Assalamu Alaikum Salma! Sending remaining balance (${formatMoney(balanceDue, 'MYR')}) receipt for Order ${order.id}.`;
             const waUrl = `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent(waMsg)}`;
             $('balanceKicker').textContent = 'Balance on Delivery · DuitNow';
-            $('balanceInstr').textContent = `Transfer via DuitNow (Ref: ${order.id}) and scan to share receipt on WhatsApp.`;
-            $('balanceUpiLine').textContent = `DuitNow / Maybank: ${acctNo}`;
-            $('balanceQrCaption').textContent = 'WhatsApp Receipt';
+            $('balanceInstr').textContent = `Pay balance via DuitNow (Ref: ${order.id}), then scan the WhatsApp QR to share your receipt.`;
+            $('balanceUpiLine').textContent = duitNote;
+            $('balanceQrCaption').textContent = 'WhatsApp Receipt Only';
             try {
               $('balanceQrMount').innerHTML = renderQrSvg(waUrl, {
                 quietZone: 3,
@@ -2783,7 +2791,7 @@
 
         // Tailor hanging step hints to piece type & lighting
         $('step1Desc').textContent = parcel.isPair
-          ? 'Hold frames side-by-side (leave 5–7 cm gap) and pencil two level spots matching the rear keyholes.'
+          ? 'Hold frames side-by-side (leave 5 to 7 cm gap) and pencil two level spots matching the rear keyholes.'
           : 'Hold the frame flat on your wall and pencil two level spots matching the rear keyhole spacing.';
 
         if (!ledOn) {
@@ -2825,7 +2833,7 @@
         orders.forEach((o) => {
           const opt = document.createElement('option');
           opt.value = o.id;
-          opt.textContent = `${o.id} — ${o.customer_name || o.customer} (${o.stage || 'Order'})`;
+          opt.textContent = `${o.id} · ${o.customer_name || o.customer} (${o.stage || 'Order'})`;
           if (String(o.id) === String(activeId)) opt.selected = true;
           sel.appendChild(opt);
         });
@@ -2864,7 +2872,7 @@
             activeOrder = await fetchOrderFresh(requestedId);
             if (!activeOrder && state.orders.length) {
               activeOrder = state.orders[0];
-              $('fallbackNotice').textContent = `Order "${requestedId}" was not found — showing ${activeOrder.id}.`;
+              $('fallbackNotice').textContent = `Order "${requestedId}" was not found. Showing ${activeOrder.id}.`;
               $('fallbackNotice').hidden = false;
             }
           } else if (state.orders.length) {

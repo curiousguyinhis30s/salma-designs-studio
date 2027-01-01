@@ -37,20 +37,11 @@
     }
   };
 
-  const LEGACY_ANNOUNCEMENTS = new Set([
-    'Made in Chennai · Ships in 48 hrs · 50% UPI Advance',
-    'Starts at ₹499 · Most Frames Under ₹1,199 · Pay 50% UPI to Order'
-  ]);
-  const LEGACY_SUBLINES = new Set([
-    'Teak wood, acoustic felt & warm LED. Made in Chennai.',
-    'Starts at ₹499 · Made in Chennai · Home Delivery'
-  ]);
-
   const FALLBACK_SETTINGS = {
     brand_name: 'Salma Designs',
     hero_headline: 'Allah & Muhammad Wall Frames',
     hero_subline: 'Starts at ₹499 · Teak wood, dark felt & warm LED.',
-    announcement: 'Most Frames Under ₹1,199 · Free Chennai Delivery Over ₹1,499 · 50% UPI',
+    announcement: 'Most Frames Under ₹1,199 · Free Chennai Delivery · 50% UPI',
     whatsapp_number: '919840000000',
     instagram_handle: '@salmadesigns.chennai',
     facebook_page: 'SalmaDesignsChennai',
@@ -478,14 +469,14 @@
     door: { label: 'Main Door · 3 ft', rule: 'Main Door · 3 ft (90 cm)' }
   };
 
-  /* Bundle option metadata — sizes & prices are derived live from state.products */
+  /* Bundle option metadata: crisp non-truncating short titles */
   const BUNDLE_MAIN_OPTIONS = [
-    { slug: 'allah-muhammad-compact-999', shortTitle: 'Allah & Muhammad Compact' },
-    { slug: 'allah-muhammad-pair', shortTitle: 'Allah & Muhammad · Teak & Gold', image: '/images/allah-muhammad-night.jpg' },
-    { slug: 'allah-muhammad-white-black', shortTitle: 'Allah & Muhammad · White & Black' },
-    { slug: 'allah-muhammad-black-white', shortTitle: 'Allah & Muhammad · Black & White' },
-    { slug: 'allah-muhammad-arch-white', shortTitle: 'Allah & Muhammad · Arched' },
-    { slug: 'allah-muhammad-round-minimal', shortTitle: 'Allah & Muhammad · Round' }
+    { slug: 'allah-muhammad-compact-999', shortTitle: 'Compact Pair (8"×8")' },
+    { slug: 'allah-muhammad-pair', shortTitle: 'Teak & Gold Pair', image: '/images/allah-muhammad-night.jpg' },
+    { slug: 'allah-muhammad-white-black', shortTitle: 'White & Black Pair' },
+    { slug: 'allah-muhammad-black-white', shortTitle: 'Black & White Pair' },
+    { slug: 'allah-muhammad-arch-white', shortTitle: 'Arched Cream Pair' },
+    { slug: 'allah-muhammad-round-minimal', shortTitle: 'Round Frame Pair' }
   ];
 
   const BUNDLE_COMPANION_OPTIONS = [
@@ -749,7 +740,7 @@
     craftTab: 'front',
     nameplate: {
       shape: 'wood-star',
-      blessing: 'ما شاء الله',
+      blessing: 'مَا شَاءَ اللَّهُ',
       flatNo: 'B-402',
       familyName: 'BAITUL RAHMAN',
       subtitle: 'As Allah Wills · Bless This Home',
@@ -989,15 +980,8 @@
 
   function applySettings() {
     const s = state.settings;
-    const rawAnnouncement = String(s.announcement || '').trim();
-    const announcement = !rawAnnouncement || LEGACY_ANNOUNCEMENTS.has(rawAnnouncement)
-      ? FALLBACK_SETTINGS.announcement
-      : rawAnnouncement;
-
-    const rawSubline = String(s.hero_subline || '').trim();
-    const subline = !rawSubline || LEGACY_SUBLINES.has(rawSubline)
-      ? FALLBACK_SETTINGS.hero_subline
-      : rawSubline;
+    const announcement = String(s.announcement || '').trim() || FALLBACK_SETTINGS.announcement;
+    const subline = String(s.hero_subline || '').trim() || FALLBACK_SETTINGS.hero_subline;
 
     $('announcementBar').textContent = state.currency === 'MYR'
       ? 'Most Frames Under RM 119 · Direct KL Shipping · 50% DuitNow'
@@ -1010,11 +994,11 @@
 
     const specDelivery = $('heroSpecDelivery');
     if (specDelivery) {
-      specDelivery.textContent = state.currency === 'MYR' ? '3–5 Day KL & MY Delivery' : '48 hr Chennai Delivery';
+      specDelivery.textContent = state.currency === 'MYR' ? '3 to 5 Day KL & MY Delivery' : '48 hr Chennai Delivery';
     }
     const mobileDelivery = $('heroMobileDelivery');
     if (mobileDelivery) {
-      mobileDelivery.textContent = state.currency === 'MYR' ? '3–5 Day KL & MY Delivery' : '48 hr Chennai Delivery';
+      mobileDelivery.textContent = state.currency === 'MYR' ? '3 to 5 Day KL & MY Delivery' : '48 hr Chennai Delivery';
     }
     const mobileAdvance = $('heroMobileAdvance');
     if (mobileAdvance) {
@@ -1026,6 +1010,10 @@
         ? 'Live Door Plate Studio · From RM 79'
         : 'Live Door Plate Studio · From ₹799';
     }
+
+    document.querySelectorAll('.story-product-pill[data-story-inr]').forEach((el) => {
+      el.textContent = state.currency === 'MYR' ? el.dataset.storyMyr : el.dataset.storyInr;
+    });
 
     const underTab = $('tabUnder999');
     if (underTab) {
@@ -1230,20 +1218,34 @@
       `;
     }).join('');
 
-    grid.querySelectorAll('[data-open-id]').forEach((el) => {
+    grid.querySelectorAll('.product-card[data-product-id]').forEach((card) => {
       const openHandler = () => {
-        const prod = state.products.find((item) => String(item.id) === el.dataset.openId);
+        const prod = state.products.find((item) => String(item.id) === card.dataset.productId);
         if (prod) openDrawer(prod);
       };
-      el.addEventListener('click', openHandler);
-      if (el.getAttribute('role') === 'button') {
-        el.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openHandler();
-          }
-        });
-      }
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        openHandler();
+      });
+    });
+
+    grid.querySelectorAll('button[data-open-id]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const prod = state.products.find((item) => String(item.id) === btn.dataset.openId);
+        if (prod) openDrawer(prod);
+      });
+    });
+
+    grid.querySelectorAll('.product-media[data-open-id]').forEach((el) => {
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const prod = state.products.find((item) => String(item.id) === el.dataset.openId);
+          if (prod) openDrawer(prod);
+        }
+      });
     });
   }
 
@@ -1823,7 +1825,7 @@
       document.body.appendChild(link);
       link.click();
       link.remove();
-      showToast('Nameplate PNG saved — ready to share on WhatsApp!');
+      showToast('Nameplate PNG saved. Ready to share on WhatsApp!');
     } catch (_) {
       showToast('Could not export PNG in this browser.');
     } finally {
@@ -1920,7 +1922,7 @@
         currency: state.currency,
         customerName: contact.name,
         customerPhone: contact.phone,
-        itemsDetail: `Custom Nameplate (${shapeLabel}, ${currPrice.sizeInfo.label}, ${pal.label}, ${np.led ? 'Warm LED' : 'Without Light'}) — ${flatText} · ${familyText}`
+        itemsDetail: `Custom Nameplate (${shapeLabel}, ${currPrice.sizeInfo.label}, ${pal.label}, ${np.led ? 'Warm LED' : 'Without Light'}): ${flatText} · ${familyText}`
       });
     } catch (_) {
       fb.hidden = false;
@@ -2406,6 +2408,7 @@
     if (!strip) return;
 
     const pal = getActiveNameplatePalette();
+    const blessText = (state.nameplate.blessing || '').trim();
     const flatText = (state.nameplate.flatNo || '').trim() || 'B-402';
     const familyText = (state.nameplate.familyName || '').trim() || 'BAITUL RAHMAN';
     const customActive = state.wall.pieceKey === 'custom-nameplate';
@@ -2413,6 +2416,7 @@
     const customTileHtml = `
       <button type="button" class="wall-thumb-btn is-custom-np${customActive ? ' is-active' : ''}" data-piece="custom-nameplate">
         <span class="wall-thumb-custom-swatch" id="wallCustomNpSwatch" style="background:${escapeAttr(pal.bg)};color:${escapeAttr(pal.fg)};border-color:${escapeAttr(pal.border)};">
+          ${blessText ? `<em dir="rtl" lang="ar">${escapeHtml(blessText)}</em>` : ''}
           <small>${escapeHtml(flatText)}</small>
           <strong>${escapeHtml(familyText)}</strong>
         </span>
@@ -2923,7 +2927,7 @@
       state.wall.dx = 0;
       state.wall.dy = 0;
       renderWallStudio();
-      showToast('Room photo added — drag the frame to place it');
+      showToast('Room photo added. Drag the frame to place it.');
       e.target.value = '';
     });
 
@@ -3025,10 +3029,30 @@
      8. Slide-Over 100dvh Order Drawer
      ======================================================================== */
 
+  function inferProductDefaultFinish(product) {
+    const hay = `${product.slug || ''} ${product.title || product.name || ''} ${product.badge || ''}`.toLowerCase();
+    if (hay.includes('white-black') || hay.includes('white & black') || hay.includes('compact-white') || hay.includes('minimal-white') || hay.includes('triptych-white') || hay.includes('single-999')) {
+      return 'White & Black';
+    }
+    if (hay.includes('black-white') || hay.includes('black & white')) {
+      return 'Black & White';
+    }
+    if (hay.includes('black-gold') || hay.includes('black & gold')) {
+      return 'Matte Black';
+    }
+    if (hay.includes('arch-white') || hay.includes('arched cream') || hay.includes('compact-999')) {
+      return 'Cream & Wood';
+    }
+    if (hay.includes('round')) {
+      return 'Dark Walnut';
+    }
+    return 'Teak Wood & Gold';
+  }
+
   function openDrawer(product, preset = {}) {
     closeBagDrawer();
     state.drawer.product = product;
-    state.drawer.finish = preset.finish || 'Teak Wood & Gold';
+    state.drawer.finish = preset.finish || inferProductDefaultFinish(product);
     state.drawer.power = preset.power || 'nonled';
     state.drawer.night = typeof preset.night === 'boolean' ? preset.night : state.drawer.power !== 'nonled';
 
@@ -3201,7 +3225,7 @@
         currency: state.currency,
         customerName,
         customerPhone: phone,
-        itemsDetail: `${p.title || p.name} (${p.size || p.size_label || 'Standard'}, ${state.drawer.finish}, ${getPowerLabel(state.drawer.power)})${inscription ? ` — ${inscription}` : ''}`
+        itemsDetail: `${p.title || p.name} (${p.size || p.size_label || 'Standard'}, ${state.drawer.finish}, ${getPowerLabel(state.drawer.power)})${inscription ? `: ${inscription}` : ''}`
       });
     } catch (_) {
       fb.hidden = false;
@@ -3223,6 +3247,7 @@
       ($('bagDrawer') && $('bagDrawer').classList.contains('is-open')) ||
       ($('orderBookedModal') && $('orderBookedModal').classList.contains('is-open'));
     document.body.style.overflow = anyOpen ? 'hidden' : '';
+    document.body.classList.toggle('has-open-sheet', anyOpen);
   }
 
   function loadBagFromStorage() {
@@ -3615,11 +3640,11 @@
       'Assalamu Alaikum Salma Designs! Here is my Shopping Bag order:',
       ...state.bag.map((it, idx) => {
         const unit = state.currency === 'MYR' ? Number(it.unit_myr || 0) : Number(it.unit_inr || 0);
-        return `${idx + 1}. ${it.title} ×${it.qty} (${it.summary}) — ${formatMoney(unit * it.qty)}`;
+        return `${idx + 1}. ${it.title} ×${it.qty} (${it.summary}): ${formatMoney(unit * it.qty)}`;
       }),
       `• Subtotal: ${formatMoney(calc.subtotal)}`,
       calc.discount > 0 ? `• Multi-Frame Savings: -${formatMoney(calc.discount)}` : null,
-      calc.freeDelivery ? '• Delivery: Free Chennai Delivery ✓' : null,
+      calc.freeDelivery ? (state.currency === 'MYR' ? '• Delivery: Free KL / MY Delivery ✓' : '• Delivery: Free Chennai Delivery ✓') : null,
       `• Final Total: ${formatMoney(calc.finalTotal)} (${advLabel}: ${formatMoney(calc.advance)})`,
       customer ? `• Name: ${customer}` : null,
       `• Area / City: ${city}`
@@ -3941,7 +3966,8 @@
     renderBag();
 
     try {
-      const res = await fetch('/api/bootstrap');
+      let res = await fetch('/api/store/bootstrap');
+      if (!res.ok) res = await fetch('/api/bootstrap');
       if (res.ok) {
         const data = await res.json();
         if (data.settings) {

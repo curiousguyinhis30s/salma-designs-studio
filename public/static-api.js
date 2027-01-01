@@ -1315,7 +1315,9 @@
       finish: String(r.finish || 'Burmese Teak').trim() || 'Burmese Teak',
       flat_no: flatRaw === undefined ? 'B-402' : String(flatRaw || '').trim().slice(0, 32),
       family_name: famRaw === undefined ? 'BAITUL RAHMAN' : String(famRaw || '').trim().slice(0, 40),
-      blessing: blessRaw === undefined ? 'ما شاء الله' : String(blessRaw || '').trim().slice(0, 40)
+      blessing: blessRaw === undefined ? 'مَا شَاءَ اللَّهُ' : String(blessRaw || '').trim().slice(0, 40),
+      arabic_text: String(r.arabic_text || '').trim().slice(0, 48),
+      product_name: String(r.product_name || '').trim().slice(0, 80)
     };
   }
 
@@ -2382,7 +2384,7 @@
 
     parts.push('  <g id="03_INNER_CUT">');
     var hasCustomSvg = Boolean(String(params.custom_svg || '').trim());
-    var labels = ['اللَّه', 'مُحَمَّد'];
+    var labels = ['الله', 'محمد'];
 
     if (hasCustomSvg || tid === 'makkah_madinah_pair') {
       emitVectorArtwork();
@@ -2397,7 +2399,7 @@
         var acy = afb.y + afb.h * 0.44;
         var afsize = Math.min(afb.w * 0.46, afb.h * 0.34);
         parts.push(
-          '    <text x="' + tx(acx) + '" y="' + (parseFloat(ty(acy)) + afsize * 0.24).toFixed(2) + '" text-anchor="middle" direction="rtl" unicode-bidi="embed" font-family="Amiri, \'Traditional Arabic\', \'Geeza Pro\', serif" font-size="' + afsize.toFixed(1) + '" font-weight="700" fill="' + pal.art_fill + '" stroke="' + pal.art_stroke + '" stroke-width="0.4">' + labels[ai] + '</text>'
+          '    <text x="' + tx(acx) + '" y="' + (parseFloat(ty(acy)) + afsize * 0.24).toFixed(2) + '" text-anchor="middle" direction="rtl" unicode-bidi="embed" font-family="Amiri, \'Traditional Arabic\', \'Geeza Pro\', serif" font-size="' + afsize.toFixed(1) + '" font-weight="700" fill="' + pal.art_fill + '" stroke="' + pal.art_stroke + '" stroke-width="0.2">' + labels[ai] + '</text>'
         );
       }
     } else if (tid === 'allah_muhammad_round' && feltPanels.length >= 2) {
@@ -2407,7 +2409,7 @@
         var rfsize = rpm.r_felt * 0.72;
         parts.push('    <circle cx="' + tx(rpm.cx) + '" cy="' + ty(rpm.cy) + '" r="' + rRing.toFixed(2) + '" fill="none" stroke="' + pal.hairline + '" stroke-width="2.2" opacity="0.90"/>');
         parts.push(
-          '    <text x="' + tx(rpm.cx) + '" y="' + (parseFloat(ty(rpm.cy)) + rfsize * 0.25).toFixed(2) + '" text-anchor="middle" direction="rtl" unicode-bidi="embed" font-family="Amiri, \'Traditional Arabic\', \'Geeza Pro\', serif" font-size="' + rfsize.toFixed(1) + '" font-weight="700" fill="' + pal.art_fill + '" stroke="' + pal.art_stroke + '" stroke-width="0.4">' + labels[ri] + '</text>'
+          '    <text x="' + tx(rpm.cx) + '" y="' + (parseFloat(ty(rpm.cy)) + rfsize * 0.25).toFixed(2) + '" text-anchor="middle" direction="rtl" unicode-bidi="embed" font-family="Amiri, \'Traditional Arabic\', \'Geeza Pro\', serif" font-size="' + rfsize.toFixed(1) + '" font-weight="700" fill="' + pal.art_fill + '" stroke="' + pal.art_stroke + '" stroke-width="0.2">' + labels[ri] + '</text>'
         );
       }
     } else if (tid === 'allah_muhammad_pair' && feltPanels.length >= 2) {
@@ -2423,7 +2425,7 @@
         var pfsize = Math.min(pfb.w, pfb.h) * 0.46;
         parts.push('    <rect x="' + pbx.toFixed(2) + '" y="' + pby.toFixed(2) + '" width="' + pbw.toFixed(2) + '" height="' + pbh.toFixed(2) + '" fill="none" stroke="' + pal.hairline + '" stroke-width="2.4" opacity="0.92"/>');
         parts.push(
-          '    <text x="' + tx(pcx) + '" y="' + (parseFloat(ty(pcy)) + pfsize * 0.24).toFixed(2) + '" text-anchor="middle" direction="rtl" unicode-bidi="embed" font-family="Amiri, \'Traditional Arabic\', \'Geeza Pro\', serif" font-size="' + pfsize.toFixed(1) + '" font-weight="700" fill="' + pal.art_fill + '" stroke="' + pal.art_stroke + '" stroke-width="0.45">' + labels[pi] + '</text>'
+          '    <text x="' + tx(pcx) + '" y="' + (parseFloat(ty(pcy)) + pfsize * 0.24).toFixed(2) + '" text-anchor="middle" direction="rtl" unicode-bidi="embed" font-family="Amiri, \'Traditional Arabic\', \'Geeza Pro\', serif" font-size="' + pfsize.toFixed(1) + '" font-weight="700" fill="' + pal.art_fill + '" stroke="' + pal.art_stroke + '" stroke-width="0.2">' + labels[pi] + '</text>'
         );
       }
     } else if (tid === 'custom_nameplate' && feltPanels.length) {
@@ -2484,13 +2486,23 @@
       var sby = parseFloat(ty(sfb.y + sfb.h - sIns));
       var sbw = sfb.w - sIns * 2;
       var sbh = sfb.h - sIns * 2;
-      var arText = tid === 'bismillah_foyer' ? 'بِسْمِ اللَّهِ' : (tid === 'masyaallah_entrance' ? 'ما شاء الله' : 'اللَّه');
+      var arText = tid === 'bismillah_foyer' ? 'بسم الله' : (tid === 'masyaallah_entrance' ? 'ما شاء الله' : 'الله');
       var sfsize = tid === 'bismillah_foyer'
         ? Math.min(sfb.w * 0.26, sfb.h * 0.46)
         : (tid === 'masyaallah_entrance' ? Math.min(sfb.w * 0.24, sfb.h * 0.44) : Math.min(sfb.w, sfb.h) * 0.48);
+      var explicitAr = String(params.arabic_text || '').trim();
+      var pNameL = String(params.product_name || '').toLowerCase();
+      if (explicitAr) {
+        arText = explicitAr;
+        sfsize = Math.min(sfb.w * 0.22, sfb.h * 0.42);
+      } else if (tid === 'bismillah_foyer') {
+        if (pNameL.indexOf('alhamdulillah') >= 0) { arText = 'الحمد لله'; sfsize = Math.min(sfb.w * 0.24, sfb.h * 0.44); }
+        else if (pNameL.indexOf('subhanallah') >= 0 && pNameL.indexOf('3-pc') < 0) { arText = 'سبحان الله'; sfsize = Math.min(sfb.w * 0.22, sfb.h * 0.42); }
+        else if (pNameL.indexOf('allahu akbar') >= 0) { arText = 'الله أكبر'; sfsize = Math.min(sfb.w * 0.24, sfb.h * 0.44); }
+      }
       parts.push('    <rect x="' + sbx.toFixed(2) + '" y="' + sby.toFixed(2) + '" width="' + sbw.toFixed(2) + '" height="' + sbh.toFixed(2) + '" fill="none" stroke="' + pal.hairline + '" stroke-width="2.2" opacity="0.92"/>');
       parts.push(
-        '    <text x="' + tx(scx) + '" y="' + (parseFloat(ty(scy)) + sfsize * 0.24).toFixed(2) + '" text-anchor="middle" direction="rtl" unicode-bidi="embed" font-family="Amiri, \'Traditional Arabic\', \'Geeza Pro\', serif" font-size="' + sfsize.toFixed(1) + '" font-weight="700" fill="' + pal.art_fill + '" stroke="' + pal.art_stroke + '" stroke-width="0.45">' + arText + '</text>'
+        '    <text x="' + tx(scx) + '" y="' + (parseFloat(ty(scy)) + sfsize * 0.24).toFixed(2) + '" text-anchor="middle" direction="rtl" unicode-bidi="embed" font-family="Amiri, \'Traditional Arabic\', \'Geeza Pro\', serif" font-size="' + sfsize.toFixed(1) + '" font-weight="700" fill="' + pal.art_fill + '" stroke="' + pal.art_stroke + '" stroke-width="0.2">' + escapeXml(arText) + '</text>'
       );
     } else {
       emitVectorArtwork();
@@ -3518,20 +3530,29 @@
   // =========================================================================
   var memoryFallback = null;
 
+  function relDateIso(daysAhead) {
+    var d = new Date();
+    d.setDate(d.getDate() + (daysAhead || 0));
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var dd = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + dd;
+  }
+
   function buildSeedDb() {
     var now = nowIso();
     return {
-      version: 2,
+      version: 3,
       settings: {
         brand_name: 'Salma Designs',
         tagline: 'Allah & Muhammad Wall Frames',
         hero_headline: 'Allah & Muhammad Wall Frames',
-        hero_subline: 'Starts at ₹499 · Made in Chennai · Home Delivery',
+        hero_subline: 'Starts at ₹499 · Teak wood, dark felt & warm LED.',
         whatsapp: '919840000000',
         instagram: '@salmadesigns.chennai',
         facebook: 'SalmaDesignsChennai',
         currency: 'INR',
-        announcement: 'Starts at ₹499 · Most Frames Under ₹1,199 · Pay 50% UPI to Order',
+        announcement: 'Most Frames Under ₹1,199 · Free Chennai Delivery · 50% UPI',
         studio_pin: '1234',
         upi_id: 'salmadesigns@okhdfcbank',
         upi_name: 'Salma Designs Chennai',
@@ -3541,7 +3562,7 @@
       },
       products: [
         { id: 1, name: 'Allah & Muhammad · Compact Pair', slug: 'allah-muhammad-compact-999', template_id: 'allah_muhammad_pair', category: 'Pairs', size_label: '2× 8"×8"', w_mm: 203, h_mm: 203, price_inr: 999, price_led_inr: 1299, price_myr: 99, price_led_myr: 129, image_url: '/images/allah-muhammad-compact-999.jpg', badge: '₹999 Bestseller', description: 'Compact 2-piece Allah & Muhammad set sized for bedrooms, study walls, and gifting.', active: 1, sort_order: 1, created_at: now },
-        { id: 2, name: 'Allah & Muhammad · Teak & Gold', slug: 'allah-muhammad-pair', template_id: 'allah_muhammad_pair', category: 'Pairs', size_label: '2× 10"×10"', w_mm: 254, h_mm: 254, price_inr: 1099, price_led_inr: 1499, price_myr: 109, price_led_myr: 149, image_url: '/images/allah-muhammad-pair.jpg?v=3', badge: 'Most Loved', description: 'Matching fluted teak frames, dark charcoal felt, and mirror gold Square Kufic.', active: 1, sort_order: 2, created_at: now },
+        { id: 2, name: 'Allah & Muhammad · Teak & Gold', slug: 'allah-muhammad-pair', template_id: 'allah_muhammad_pair', category: 'Pairs', size_label: '2× 10"×10"', w_mm: 254, h_mm: 254, price_inr: 1099, price_led_inr: 1499, price_myr: 109, price_led_myr: 149, image_url: '/images/allah-muhammad-pair.jpg?v=3', badge: 'Most Loved', description: 'Matching fluted teak frames, dark charcoal felt, and classic mirror gold Arabic calligraphy.', active: 1, sort_order: 2, created_at: now },
         { id: 3, name: 'Allah & Muhammad · White & Black', slug: 'allah-muhammad-white-black', template_id: 'allah_muhammad_pair', category: 'Pairs', size_label: '2× 10"×10"', w_mm: 254, h_mm: 254, price_inr: 1099, price_led_inr: 1499, price_myr: 109, price_led_myr: 149, image_url: '/images/allah-muhammad-white-black.jpg', badge: 'White & Black', description: 'Clean white panels with raised matte-black Arabic lettering and slim black borders.', active: 1, sort_order: 3, created_at: now },
         { id: 4, name: 'Allah & Muhammad · Black & White', slug: 'allah-muhammad-black-white', template_id: 'allah_muhammad_pair', category: 'Pairs', size_label: '2× 10"×10"', w_mm: 254, h_mm: 254, price_inr: 1099, price_led_inr: 1499, price_myr: 109, price_led_myr: 149, image_url: '/images/allah-muhammad-black-white.jpg', badge: 'Black & White', description: 'Matte black fluted frames with crisp raised white Arabic and optional warm wall glow.', active: 1, sort_order: 4, created_at: now },
         { id: 5, name: 'Allah & Muhammad · Arched Cream', slug: 'allah-muhammad-arch-white', template_id: 'allah_muhammad_arch', category: 'Pairs', size_label: '2× 10"×14"', w_mm: 254, h_mm: 355, price_inr: 1199, price_led_inr: 1599, price_myr: 119, price_led_myr: 159, image_url: '/images/allah-muhammad-arch-white.jpg', badge: 'Arch Style', description: 'Tall arched light-oak frames with matte cream panels and soft gold calligraphy.', active: 1, sort_order: 5, created_at: now },
@@ -3558,7 +3579,7 @@
         { id: 16, name: 'MasyaAllah Flat Nameplate', slug: 'masyaallah-entrance-plaque', template_id: 'custom_nameplate', category: 'Plaques', size_label: '14"×8"', w_mm: 355, h_mm: 203, price_inr: 899, price_led_inr: 1199, price_myr: 89, price_led_myr: 119, image_url: '/images/entrance-nameplate-led.jpg?v=3', badge: 'Main Door', description: 'Custom flat number and family nameplate with fluted teak wood and optional cordless LED.', active: 1, sort_order: 16, created_at: now },
         { id: 17, name: 'Nikah & Eid Gift Stand', slug: 'nikah-eid-gift-stand', template_id: 'nikah_gift_stand', category: 'Gifts', size_label: '6"×6"', w_mm: 152, h_mm: 152, price_inr: 499, price_led_inr: 749, price_myr: 49, price_led_myr: 74, image_url: '/images/nikah-gift-stand.jpg?v=3', badge: '₹499 Gift', description: 'Compact tabletop keepsake on a tight-fit wood stand. Box-packed and ready to gift.', active: 1, sort_order: 17, created_at: now },
         { id: 18, name: 'SubhanAllah · Alhamdulillah · Allahu Akbar (3-Pc)', slug: 'zikr-3pc-triptych-white', template_id: 'bismillah_foyer', category: 'Frames', size_label: '3× 10"×14"', w_mm: 254, h_mm: 355, price_inr: 1999, price_led_inr: 2599, price_myr: 199, price_led_myr: 259, image_url: '/images/subhanallah-triptych-white.jpg', badge: '3-Piece Set', description: 'Matching 3-panel Zikr wall set in crisp white and matte black for living rooms and sofas.', active: 1, sort_order: 18, created_at: now },
-        { id: 19, name: 'Mihrab Prayer Corner Wall', slug: 'mihrab-wall-feature', template_id: 'bismillah_foyer', category: 'Walls', size_label: '24"×36"', w_mm: 610, h_mm: 914, price_inr: 4999, price_led_inr: 6499, price_myr: 499, price_led_myr: 649, image_url: '/images/mihrab-wall-concept.jpg', badge: 'Full Wall', description: 'Tall prayer corner centerpiece with fluted slats and warm 3000K backlit wall glow.', active: 1, sort_order: 19, created_at: now }
+        { id: 19, name: 'Mihrab Prayer Corner Wall', slug: 'mihrab-wall-feature', template_id: 'bismillah_foyer', category: 'Walls', size_label: '24"×36"', w_mm: 610, h_mm: 914, price_inr: 4999, price_led_inr: 6499, price_myr: 499, price_led_myr: 649, image_url: '/images/mihrab-wall-concept.jpg', badge: 'Full Wall', description: 'Tall prayer corner centerpiece with fluted slats and warm backlit wall glow.', active: 1, sort_order: 19, created_at: now }
       ],
       orders: [
         {
@@ -3566,9 +3587,9 @@
           product_id: 2, product_name: 'Allah & Muhammad · Teak & Gold', template_id: 'allah_muhammad_pair',
           w_mm: 254, h_mm: 254, qty: 1, led_enabled: 1, led_power: 'plug_in', currency: 'INR',
           total_amount: 1499, advance_paid: 750, stage: 'LED & Glue',
-          notes: '3000K warm COB halo, concealed plug wire down center. Deliver before Friday Maghrib.',
+          notes: 'Warm LED glow, concealed plug wire down center. Deliver before Friday Maghrib.',
           cad_params_json: JSON.stringify({ template_id: 'allah_muhammad_pair', w_mm: 254, h_mm: 254, include_led: true, led_power: 'plug_in' }),
-          due_date: '2026-04-14', created_at: now, updated_at: now
+          due_date: relDateIso(2), created_at: now, updated_at: now
         },
         {
           id: 'SLM-1002', customer_name: 'Mohammed Irfan', phone: '+91 98409 88721', city: 'Anna Nagar, Chennai',
@@ -3577,51 +3598,51 @@
           total_amount: 1199, advance_paid: 600, stage: 'Cutting',
           notes: 'Cordless USB-C battery pack for apartment door (no wall socket outside). Flat 4B.',
           cad_params_json: JSON.stringify({ template_id: 'custom_nameplate', w_mm: 355, h_mm: 203, include_led: true, led_power: 'cordless', flat_no: 'FLAT 4B', family_name: 'IRFAN FAMILY' }),
-          due_date: '2026-04-15', created_at: now, updated_at: now
+          due_date: relDateIso(3), created_at: now, updated_at: now
         },
         {
           id: 'SLM-1003', customer_name: 'Farhana Begum', phone: '+91 99402 51190', city: 'Adyar, Chennai',
           product_id: 17, product_name: 'Nikah & Eid Gift Stand', template_id: 'nikah_gift_stand',
           w_mm: 152, h_mm: 152, qty: 4, led_enabled: 0, led_power: 'plug_in', currency: 'INR',
           total_amount: 1996, advance_paid: 1000, stage: 'Advance Paid',
-          notes: "4 pieces for daughter's Nikah gift hamper. Include dogbone tight-fit walnut-stained bases.",
+          notes: "4 pieces for daughter's Nikah gift hamper. Include snug-fit walnut-stained wood bases.",
           cad_params_json: JSON.stringify({ template_id: 'nikah_gift_stand', w_mm: 152, h_mm: 152, qty: 4, include_led: false, dogbone: true }),
-          due_date: '2026-04-18', created_at: now, updated_at: now
+          due_date: relDateIso(5), created_at: now, updated_at: now
         },
         {
           id: 'SLM-1004', customer_name: 'Zainab Yusof', phone: '+60 12-389 4412', city: 'Kuala Lumpur, MY',
           product_id: 15, product_name: 'Bismillah Hall Frame', template_id: 'bismillah_foyer',
           w_mm: 406, h_mm: 203, qty: 1, led_enabled: 1, led_power: 'plug_in', currency: 'MYR',
           total_amount: 119, advance_paid: 0, stage: 'Proof Sent',
-          notes: 'Sent vector proof on WhatsApp for housewarming gift. Waiting 50% transfer.',
+          notes: 'Sent frame proof on WhatsApp for housewarming gift. Waiting 50% DuitNow transfer.',
           cad_params_json: JSON.stringify({ template_id: 'bismillah_foyer', w_mm: 406, h_mm: 203, include_led: true, led_power: 'plug_in' }),
-          due_date: '2026-04-20', created_at: now, updated_at: now
+          due_date: relDateIso(7), created_at: now, updated_at: now
         }
       ],
       inventory: [
         { id: 1, name: '18mm Green HDHMR (4×8 ft)', sku: 'HDHMR-18-48', category: 'Board', unit: 'sheet', qty: 6, reorder_level: 2, unit_cost_inr: 2400, unit_cost_myr: 145, supplier: 'Action TESA Chennai', updated_at: now },
         { id: 2, name: '9mm Charcoal PET Acoustic Felt', sku: 'FELT-09-CHR', category: 'Felt', unit: 'sheet', qty: 5, reorder_level: 2, unit_cost_inr: 1650, unit_cost_myr: 98, supplier: 'South India Acoustics', updated_at: now },
         { id: 3, name: '3mm Mirror Gold Cast Acrylic', sku: 'ACR-03-GLD', category: 'Acrylic', unit: 'sheet', qty: 4, reorder_level: 2, unit_cost_inr: 3100, unit_cost_myr: 185, supplier: 'Parrys Acrylic Mart', updated_at: now },
-        { id: 4, name: '3000K Dotless COB LED (5m roll)', sku: 'LED-COB-3000K', category: 'Lighting', unit: 'roll', qty: 8, reorder_level: 3, unit_cost_inr: 780, unit_cost_myr: 48, supplier: 'Richie St LED Hub', updated_at: now },
+        { id: 4, name: 'Warm LED Strip Roll (5m)', sku: 'LED-COB-3000K', category: 'Lighting', unit: 'roll', qty: 8, reorder_level: 3, unit_cost_inr: 780, unit_cost_myr: 48, supplier: 'Richie St LED Hub', updated_at: now },
         { id: 5, name: '12V Slim Plug-In Adapter', sku: 'PWR-12V-SLIM', category: 'Lighting', unit: 'pcs', qty: 14, reorder_level: 5, unit_cost_inr: 145, unit_cost_myr: 9, supplier: 'Richie St LED Hub', updated_at: now },
         { id: 6, name: 'Cordless USB-C Battery Pack', sku: 'PWR-USBC-BAT', category: 'Lighting', unit: 'pcs', qty: 6, reorder_level: 4, unit_cost_inr: 380, unit_cost_myr: 24, supplier: 'Mount Rd Electronics', updated_at: now }
       ],
       remnants: [
-        { id: 1, material: '18mm Green HDHMR', w_mm: 1200, h_mm: 480, thickness_mm: 18, source_order: 'SLM-0994', location: 'Rack A - Slot 1', notes: 'Clean strip — fits 6× Nikah Gift Stands', created_at: now },
-        { id: 2, material: '9mm Charcoal PET Felt', w_mm: 850, h_mm: 420, thickness_mm: 9, source_order: 'SLM-0997', location: 'Rack B - Flat', notes: 'Enough for 3× Bismillah Foyer centers', created_at: now },
+        { id: 1, material: '18mm Moisture-Proof Wood', w_mm: 1200, h_mm: 480, thickness_mm: 18, source_order: 'SLM-0994', location: 'Rack A - Slot 1', notes: 'Clean strip: fits 6× Nikah Gift Stands', created_at: now },
+        { id: 2, material: '9mm Dark Acoustic Felt', w_mm: 850, h_mm: 420, thickness_mm: 9, source_order: 'SLM-0997', location: 'Rack B - Flat', notes: 'Enough for 3× Bismillah Hall Frame centers', created_at: now },
         { id: 3, material: '3mm Mirror Gold Acrylic', w_mm: 610, h_mm: 340, thickness_mm: 3, source_order: 'SLM-0998', location: 'Acrylic Sleeve 2', notes: 'Protective film intact on mirror face', created_at: now }
       ],
       social_posts: [
-        { id: 1, title: 'Film-Peel ASMR: Allah & Muhammad Gold Mirror', platform: 'Instagram', post_type: 'Reel', hook: 'Wait for that protective film peel at 0:04.', caption: "Fresh off our Chennai CNC router. 3mm mirror gold cast acrylic, cut face-down so the finish stays scratch-free, dropped straight into fluted teak and charcoal acoustic felt. DM 'PAIR' for the 2× 12\"×12\" set.", hashtags: '#SalmaDesigns #IslamicWallArt #ChennaiHomes #AllahMuhammad #CNCWoodworking', status: 'Ready', scheduled_date: '2026-04-12', product_ref: 'Allah & Muhammad Pair', created_at: now },
-        { id: 2, title: 'Lights-Off Reveal: 3000K COB Halo Glow', platform: 'Instagram', post_type: 'Reel', hook: 'Daylight teak by morning. Warm mosque glow after Maghrib.', caption: 'Zero harsh LED dots. We route a hidden 10.5mm channel inside the 18mm HDHMR backer so warm 3000K light washes softly across your living room wall. Plug-in or cordless USB-C available.', hashtags: '#WarmLED #IslamicDecor #ChennaiInteriors #KualaLumpurHomes #HomeGlow', status: 'Ready', scheduled_date: '2026-04-14', product_ref: 'Allah & Muhammad Pair', created_at: now },
-        { id: 3, title: 'Nikah Gift at ₹499 That Stays on Their Desk', platform: 'Instagram', post_type: 'Carousel', hook: 'Skip the bouquet that fades by Monday.', caption: 'Our 6"×6" Nikah & Eid Gift Stand slots snugly into a solid wood base with an 8-point Rub el Hizb gold medallion. Packed in a clean gift box and ready to ship in 48 hours from Chennai.', hashtags: '#NikahGift #MuslimWeddingIndia #EidGift #IslamicGifts #ChennaiGift', status: 'Ready', scheduled_date: '2026-04-16', product_ref: 'Nikah & Eid Gift Stand', created_at: now },
-        { id: 4, title: 'Apartment Door Upgrade: Cordless MasyaAllah Plaque', platform: 'Facebook', post_type: 'Post', hook: 'No wall socket near your main door? We solved that.', caption: 'Our 14"×8" MasyaAllah Entrance Plaque now comes with a rechargeable USB-C battery pack hidden behind the fluted teak wood. Hang it on two screws, tap the side switch, and welcome guests with warm light.', hashtags: '#ChennaiApartments #EntranceNameplate #MasyaAllah #IndianHomes #DoorDecor', status: 'Ready', scheduled_date: '2026-04-18', product_ref: 'MasyaAllah Entrance Plaque', created_at: now },
-        { id: 5, title: 'Why We Mill a 1.0mm Alignment Pocket First', platform: 'Instagram', post_type: 'Reel', hook: 'Crooked calligraphy ruins good wood. Here is how we lock every stroke dead straight.', caption: 'Before a drop of glue touches the felt, our CNC mills a 1.0mm recessed alignment pocket plus a 3mm MDF stencil jig. Every Alif and Rub el Hizb star lands within 0.2mm tolerance.', hashtags: '#BehindTheScenes #WoodshopChennai #SquareKufic #IslamicCalligraphy #MakerLife', status: 'Ready', scheduled_date: '2026-04-20', product_ref: 'Allah & Muhammad Pair', created_at: now },
-        { id: 6, title: 'Bismillah Foyer Frame: First Thing Guests See', platform: 'Facebook', post_type: 'Post', hook: 'Start every step through your front door with Bismillah.', caption: '16"×8" horizontal plaque with fluted teak wings on both sides, dark acoustic felt in the center, and mirror gold Kufic geometry. Made to order in Chennai — 50% UPI advance, ships in 48 hrs.', hashtags: '#Bismillah #HousewarmingGift #NewHomeChennai #IslamicArt #FoyerDecor', status: 'Ready', scheduled_date: '2026-04-22', product_ref: 'Bismillah Foyer Frame', created_at: now },
-        { id: 7, title: 'Housewarming Gift Guide for Muslim Families', platform: 'Instagram', post_type: 'Carousel', hook: '3 pieces that actually belong in a modern living room.', caption: '1) Allah & Muhammad Compact Pair (₹999, or ₹1,299 with warm LED). 2) Bismillah Hall Frame (₹899). 3) Nikah & Eid Gift Stand (₹499). All cut in-house from 18mm green HDHMR and real cast mirror acrylic.', hashtags: '#HousewarmingIndia #MuslimHomes #ChennaiShopping #IslamicHomeDecor #KLInteriors', status: 'Ready', scheduled_date: '2026-04-24', product_ref: 'Bismillah Hall Frame', created_at: now },
-        { id: 8, title: 'Zero-Waste Woodshop: Turning Offcuts into Gift Stands', platform: 'Instagram', post_type: 'Reel', hook: 'Watch what happens to the leftover strip from a 4×8 HDHMR sheet.', caption: 'Instead of tossing good board, we nest 6"×6" Nikah Gift Stands into every remnant strip. Less scrap in the bin, sharper pricing for your family gifts.', hashtags: '#ZeroWasteWoodshop #CNCNesting #MadeInChennai #SmallBusinessIndia #Woodcraft', status: 'Ready', scheduled_date: '2026-04-26', product_ref: 'Nikah & Eid Gift Stand', created_at: now },
-        { id: 9, title: 'Prayer Corner Glow: 24×36 Mihrab Wall Feature', platform: 'Facebook', post_type: 'Post', hook: 'Turn one quiet wall at home into a calm prayer corner.', caption: 'Our custom 24"×36" Mihrab Wall Feature blends vertical fluted slats, sound-softening charcoal felt, and warm 3000K hidden backlighting. Message us your wall dimensions on WhatsApp for a free layout proof.', hashtags: '#PrayerCorner #MusallaAtHome #MihrabWall #IslamicArchitecture #ChennaiDesign', status: 'Ready', scheduled_date: '2026-04-28', product_ref: 'Mihrab Wall Feature', created_at: now },
-        { id: 10, title: 'Chennai to Kuala Lumpur: Safe Flat-Pack Unboxing', platform: 'Instagram', post_type: 'Reel', hook: 'Corner foam, double-wall carton, and protective film still on.', caption: 'Shipping mirror gold acrylic across cities takes real packing. Every Salma Designs frame leaves our bench double-boxed with keyholes pre-cut and wall anchors inside.', hashtags: '#Unboxing #SalmaDesigns #ChennaiToKL #IslamicWallArt #SafeDelivery', status: 'Ready', scheduled_date: '2026-04-30', product_ref: 'Allah & Muhammad Pair', created_at: now }
+        { id: 1, title: 'Protective Film Peel: Allah & Muhammad Gold Mirror', platform: 'Instagram', post_type: 'Reel', hook: 'Wait for that mirror gold reveal at 0:04.', caption: "Made fresh in our Royapettah workshop. Shiny mirror-gold Arabic letters set on soft dark felt inside warm teak wood frames. DM 'PAIR' for prices starting at ₹999.", hashtags: '#SalmaDesigns #IslamicWallArt #ChennaiHomes #AllahMuhammad #ChennaiDecor', status: 'Ready', scheduled_date: relDateIso(0), product_ref: 'Allah & Muhammad Pair', created_at: now },
+        { id: 2, title: 'Lights-Off Reveal: Warm Evening Wall Glow', platform: 'Instagram', post_type: 'Reel', hook: 'Warm teak wood by morning. Soft mosque-like glow after Maghrib.', caption: 'No harsh glare or messy wires. A hidden warm yellow LED strip washes softly behind the frame across your living hall wall. Available in plug-in or cordless rechargeable.', hashtags: '#WarmLED #IslamicDecor #ChennaiInteriors #KualaLumpurHomes #HomeGlow', status: 'Ready', scheduled_date: relDateIso(2), product_ref: 'Allah & Muhammad Pair', created_at: now },
+        { id: 3, title: 'Nikah Gift at ₹499 That Stays on Their Shelf', platform: 'Instagram', post_type: 'Carousel', hook: 'Skip the bouquet that fades by Monday.', caption: 'Our 6"×6" Nikah & Eid Gift Stand slots neatly into a solid wood base with gold Arabic calligraphy. Packed in a clean gift box and ready to ship in 48 hours from Chennai.', hashtags: '#NikahGift #MuslimWeddingIndia #EidGift #IslamicGifts #ChennaiGift', status: 'Ready', scheduled_date: relDateIso(4), product_ref: 'Nikah & Eid Gift Stand', created_at: now },
+        { id: 4, title: 'Apartment Door Upgrade: Cordless MasyaAllah Nameplate', platform: 'Facebook', post_type: 'Post', hook: 'No wall socket near your main door? We solved that.', caption: 'Our 14"×8" MasyaAllah Family Nameplate comes with a hidden rechargeable battery light. Hang it on two screws, tap the side switch, and welcome guests with warm light.', hashtags: '#ChennaiApartments #EntranceNameplate #MasyaAllah #IndianHomes #DoorDecor', status: 'Ready', scheduled_date: relDateIso(6), product_ref: 'MasyaAllah Entrance Plaque', created_at: now },
+        { id: 5, title: 'Hand-Checked Every Letter Before Packing', platform: 'Instagram', post_type: 'Reel', hook: 'Every Arabic letter and dot is checked by hand before it leaves our bench.', caption: 'We cut every frame right here in Chennai instead of dropshipping. Each Arabic letter sits neatly in a recessed guide so nothing ever looks crooked on your wall.', hashtags: '#BehindTheScenes #MadeInChennai #IslamicCalligraphy #ChennaiWorkshop #FamilyHome', status: 'Ready', scheduled_date: relDateIso(8), product_ref: 'Allah & Muhammad Pair', created_at: now },
+        { id: 6, title: 'Bismillah Doorway Frame: First Blessing Guests See', platform: 'Facebook', post_type: 'Post', hook: 'Start every step through your front door with Bismillah.', caption: 'Clean horizontal Bismillah frame with warm teak wood borders, dark felt center, and bright gold lettering. Made to order in Chennai with 50% UPI advance and 48 hr delivery.', hashtags: '#Bismillah #HousewarmingGift #NewHomeChennai #IslamicArt #FoyerDecor', status: 'Ready', scheduled_date: relDateIso(10), product_ref: 'Bismillah Foyer Frame', created_at: now },
+        { id: 7, title: 'Housewarming Gift Guide Under ₹1,199', platform: 'Instagram', post_type: 'Carousel', hook: '3 meaningful gifts that look right at home in any Chennai hall.', caption: '1) Allah & Muhammad Compact Pair (₹999, or ₹1,299 with warm LED). 2) Bismillah Hall Frame (₹899). 3) Nikah & Eid Gift Stand (₹499). Made in Chennai and safe foam-packed.', hashtags: '#HousewarmingIndia #MuslimHomes #ChennaiShopping #IslamicHomeDecor #KLInteriors', status: 'Ready', scheduled_date: relDateIso(12), product_ref: 'Bismillah Hall Frame', created_at: now },
+        { id: 8, title: 'Zero-Waste Workshop: Leftover Wood Into ₹499 Gifts', platform: 'Instagram', post_type: 'Reel', hook: 'Nothing goes to waste in our Chennai workshop.', caption: 'Instead of throwing away good teak wood strips from large hall frames, we turn every clean leftover piece into ₹499 Nikah & Eid Gift Stands. Honest craft and fair prices.', hashtags: '#ZeroWasteWorkshop #MadeInChennai #SmallBusinessIndia #Woodcraft #NikahGifts', status: 'Ready', scheduled_date: relDateIso(14), product_ref: 'Nikah & Eid Gift Stand', created_at: now },
+        { id: 9, title: 'Prayer Corner Glow: Full Mihrab Wall Frame', platform: 'Facebook', post_type: 'Post', hook: 'Turn one quiet wall at home into a peaceful prayer corner.', caption: 'Our tall 24"×36" Mihrab Wall Feature blends warm wood slats, soft dark felt, and gentle hidden warm lighting. Message us your wall size on WhatsApp for a free preview.', hashtags: '#PrayerCorner #MusallaAtHome #MihrabWall #IslamicDecor #ChennaiDesign', status: 'Ready', scheduled_date: relDateIso(16), product_ref: 'Mihrab Wall Feature', created_at: now },
+        { id: 10, title: 'Chennai to Kuala Lumpur: Safe Foam-Packed Delivery', platform: 'Instagram', post_type: 'Reel', hook: 'Corner foam, strong double box, and protective film still on.', caption: 'We pack every gold mirror frame like we are sending it to our own family. Thick foam corners, brass screws inside, and free replacement if anything gets damaged in transit.', hashtags: '#Unboxing #SalmaDesigns #ChennaiToKL #IslamicWallArt #SafeDelivery', status: 'Ready', scheduled_date: relDateIso(18), product_ref: 'Allah & Muhammad Pair', created_at: now }
       ]
     };
   }
@@ -3633,6 +3654,23 @@
         if (raw) {
           var parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object' && Array.isArray(parsed.products)) {
+            if ((parsed.version || 0) < 3) {
+              var fresh = buildSeedDb();
+              var staleMap = { '2026-04-14': 2, '2026-04-15': 3, '2026-04-18': 5, '2026-04-20': 7 };
+              (parsed.orders || []).forEach(function (ord) {
+                if (ord && staleMap[ord.due_date] != null) {
+                  ord.due_date = relDateIso(staleMap[ord.due_date]);
+                }
+              });
+              if (parsed.settings && parsed.settings.announcement === 'Starts at ₹499 · Most Frames Under ₹1,199 · Pay 50% UPI to Order') {
+                parsed.settings.announcement = fresh.settings.announcement;
+              }
+              if (parsed.settings && parsed.settings.hero_subline === 'Starts at ₹499 · Made in Chennai · Home Delivery') {
+                parsed.settings.hero_subline = fresh.settings.hero_subline;
+              }
+              parsed.version = 3;
+              saveDb(parsed);
+            }
             return parsed;
           }
         }
@@ -3763,6 +3801,11 @@
     var out = Object.assign({}, s);
     out.gemini_configured = Boolean(String(out.gemini_api_key || '').trim());
     out.gemini_api_key = '';
+    var rawPin = String(out.studio_pin || '1234').trim() || '1234';
+    out.studio_pin_is_default = (rawPin === '1234');
+    out.pin_is_custom = (rawPin !== '1234');
+    out.studio_pin_len = Math.max(4, Math.min(6, rawPin.length));
+    out.studio_pin = '';
     return out;
   }
 
@@ -4014,8 +4057,8 @@
       if (o.revision_reset) {
         alerts.push({
           severity: 'high', type: 'revision_reset',
-          title: oid + ' proof reset to Rev ' + (o.proof_revision || 2),
-          detail: o.customer_name + ' specs changed after approval — resend proof link before cutting.',
+          title: oid + ' proof updated (Rev ' + (o.proof_revision || 2) + ')',
+          detail: o.customer_name + ' specs changed after approval. Resend proof link before cutting.',
           order_id: oid, action_label: 'Resend Proof'
         });
       }
@@ -4028,33 +4071,34 @@
         if (daysLeft <= 2) {
           var lbl = daysLeft < 0 ? 'Overdue' : (daysLeft === 0 ? 'Due today' : ('Due in ' + daysLeft + 'd'));
           alerts.push({
-            severity: 'high', type: 'due_soon',
+            severity: daysLeft <= 0 ? 'high' : 'warn', type: 'due_soon',
             title: oid + ' · ' + lbl,
-            detail: o.customer_name + ' — ' + o.product_name + ' currently in ' + stage + '.',
+            detail: o.customer_name + ' · ' + o.product_name + ' (' + stage + ').',
             order_id: oid, action_label: 'Open Order'
           });
         }
       }
 
       if (stage === 'Inquiry' || stage === 'Proof Sent') {
+        var isMyr = String(o.currency || 'INR').toUpperCase() === 'MYR';
         alerts.push({
           severity: 'warn', type: 'awaiting_proof',
           title: oid + ' awaiting proof approval',
-          detail: o.customer_name + ' (' + o.city + ') — send proof & 50% UPI link.',
+          detail: o.customer_name + ' (' + o.city + '): send proof & ' + (isMyr ? '50% DuitNow link.' : '50% UPI link.'),
           order_id: oid, action_label: 'Send Proof'
         });
       } else if (stage === 'Advance Paid') {
         alerts.push({
           severity: 'info', type: 'ready_to_cut',
-          title: oid + ' paid — ready for CNC batch',
+          title: oid + ' paid · ready to cut',
           detail: (o.qty || 1) + '× ' + o.product_name + ' (' + o.finish + ').',
-          order_id: oid, action_label: 'Batch Nest'
+          order_id: oid, action_label: 'Open Cut File'
         });
       } else if (stage === 'LED & Glue' && Number(o.balance_due || 0) > 0) {
         var sym = String(o.currency || 'INR').toUpperCase() === 'MYR' ? 'RM ' : '₹';
         alerts.push({
           severity: 'warn', type: 'balance_pending',
-          title: oid + ' balance due before dispatch',
+          title: oid + ' balance due before delivery',
           detail: 'Collect ' + sym + Math.round(o.balance_due) + ' from ' + o.customer_name + ' before handover.',
           order_id: oid, action_label: 'Collect Balance'
         });
@@ -4076,8 +4120,8 @@
     if (!lastBackupAt) {
       alerts.push({
         severity: 'info', type: 'backup_needed',
-        title: 'No backup copy saved yet',
-        detail: 'Download a JSON snapshot to protect your orders and inventory.',
+        title: 'Save your first studio backup',
+        detail: 'Download a safe backup copy to keep your orders and stock protected.',
         action_label: 'Backup Now'
       });
     }
@@ -4316,6 +4360,16 @@
       };
     }
 
+    if (m === 'GET' && cleanPath === '/api/store/bootstrap') {
+      return {
+        status: 200,
+        json: {
+          settings: sanitizeSettings(getSettingsRaw(db)),
+          products: sortedProducts(db, true)
+        }
+      };
+    }
+
     if (m === 'GET' && cleanPath === '/api/bootstrap') {
       return {
         status: 200,
@@ -4365,8 +4419,9 @@
       if (clearGemini) db.settings.gemini_api_key = '';
       Object.keys(data).forEach(function (k) {
         var v = data[k];
-        if (!k || v === undefined || v === null || k === 'gemini_configured' || k === 'clear_gemini_api_key') return;
+        if (!k || v === undefined || v === null || k === 'gemini_configured' || k === 'clear_gemini_api_key' || k === 'studio_pin_is_default' || k === 'pin_is_custom' || k === 'studio_pin_len') return;
         if (k === 'gemini_api_key' && String(v).trim() === '' && !clearGemini) return;
+        if (k === 'studio_pin' && String(v).trim() === '') return;
         var canon = aliasMap[k] || k;
         db.settings[canon] = String(v);
         if (canon !== k) db.settings[k] = String(v);

@@ -99,32 +99,32 @@
 
   const HOOK_TEMPLATES = [
     {
-      title: 'Lights-Off 3000K Reveal',
+      title: 'Lights-Off Warm Glow Reveal',
       platform: 'IG Reel + FB Ad',
       hook: 'Wait until the room lights turn off on this Chennai teak pair.',
-      caption: 'Fluted Burmese teak, charcoal acoustic felt, and dotless 3000K warm LED. Cut on our CNC router in Chennai. Send your wall photo on WhatsApp for free sizing.',
+      caption: 'Handcrafted teak wood, soft dark felt, and warm yellow wall glow. Made in our Chennai workshop. Send your wall photo on WhatsApp for free size help.',
       hashtags: '#SalmaDesigns #ChennaiHomes #IslamicWallArt #TeakDecor #WarmLED'
     },
     {
       title: 'Nikah Gift Under ₹999',
       platform: 'IG Reel + Status',
       hook: 'A Nikah gift they keep on their shelf for ten years.',
-      caption: 'Mirror-gold cast acrylic on fluted wood with a solid slotted base. Custom couple names and date engraved cleanly. Starts at ₹499 with Chennai delivery.',
+      caption: 'Shiny mirror-gold Arabic calligraphy on fluted wood with a solid stand. Custom couple names and date added neatly. Starts at ₹499 with Chennai delivery.',
       hashtags: '#NikahGift #ChennaiWeddings #IslamicGifts #SalmaDesigns'
     },
     {
       title: 'Main Door Upgrade (Cordless)',
       platform: 'FB Click-to-WhatsApp',
-      hook: 'No socket near your flat door? Go cordless with warm 3000K light.',
-      caption: 'MasyaAllah entrance plaque in cast gold acrylic on moisture-safe HDHMR wood. Rechargeable USB-C battery pack hidden inside. DM your door photo for a free proof.',
+      hook: 'No socket near your flat door? Go cordless with soft warm light.',
+      caption: 'MasyaAllah family door nameplate in mirror gold on moisture-proof wood. Rechargeable USB-C battery hidden inside. DM your door photo for a free preview.',
       hashtags: '#ChennaiApartments #HousewarmingGift #NameplateChennai #OMR #AnnaNagar'
     },
     {
-      title: 'Film-Peel Gold Mirror ASMR',
+      title: 'Mirror Gold Peel Reveal',
       platform: 'IG Reel (12s)',
-      hook: 'Sound on: peeling fresh protective film off cast gold acrylic.',
-      caption: 'Zero laser burn edges. Cut face-down with an O-flute router bit and seated into a 0.4mm precision groove so every letter sits dead straight.',
-      hashtags: '#ASMRPeel #WoodworkingIndia #CNCChennai #SalmaDesigns'
+      hook: 'Sound on: peeling fresh protective film off shiny mirror-gold letters.',
+      caption: 'Clean scratch-free finish. Every Arabic letter and dot sits neatly in its recessed groove and is checked by hand before packing.',
+      hashtags: '#ASMRPeel #MadeInChennai #IslamicDecor #SalmaDesigns'
     }
   ];
 
@@ -198,7 +198,7 @@
     showToast._t = setTimeout(() => {
       el.classList.remove('show');
       el.classList.remove('is-emerald');
-    }, 2800);
+    }, 2200);
   }
 
   function escapeHtml(str) {
@@ -479,7 +479,7 @@
       if (errEl) errEl.textContent = '';
       unlockStudio(false);
     } else {
-      if (errEl) errEl.textContent = 'Incorrect PIN — please try again';
+      if (errEl) errEl.textContent = 'Incorrect PIN. Please try again.';
       renderPinDots(true);
       setTimeout(() => {
         state.pinBuffer = '';
@@ -493,7 +493,7 @@
     state.pinBuffer += String(digit);
     if ($('pinErrorMsg')) $('pinErrorMsg').textContent = '';
     renderPinDots(false);
-    const targetLen = Math.max(4, String(state.settings.studio_pin || '1234').length);
+    const targetLen = Math.max(4, Number(state.settings.studio_pin_len) || String(state.settings.studio_pin || '1234').length || 4);
     if (state.pinBuffer.length >= targetLen) {
       verifyStudioPin(state.pinBuffer);
     }
@@ -747,7 +747,7 @@
       {
         group: 'Quick Tasks',
         title: 'Apartment & Wedding Bulk Quote',
-        sub: 'Calculate discounts for 5+ flats or 25–100 Nikah gifts',
+        sub: 'Calculate discounts for 5+ flats or 25 to 100 Nikah gifts',
         badge: 'Quote',
         keywords: 'bulk quoter apartment wedding nikah group buy favors quote',
         run: () => openBulkQuoterModal()
@@ -951,7 +951,7 @@
     } catch (_) {
       // Ignore private browsing storage limits
     }
-    showToast('Guide hidden — open anytime with ? Easy Guide');
+    showToast('Guide hidden. Open anytime with ? Easy Guide.');
   }
 
   function showQuickGuide() {
@@ -1128,7 +1128,7 @@
     const row = $('radarAlertsRow');
     if (row) {
       if (!alerts.length) {
-        row.innerHTML = '<div class="radar-pill radar-pill-pass">✓ All caught up — customer approvals, payments &amp; workshop stock look great today.</div>';
+        row.innerHTML = '<div class="radar-pill radar-pill-pass">✓ All caught up: customer approvals, payments &amp; workshop stock look great today.</div>';
       } else {
         row.innerHTML = alerts.slice(0, 6).map((al, idx) => {
           const sevRaw = String(al.severity || al.level || 'warn').toLowerCase();
@@ -1272,8 +1272,8 @@
     }
     showToast(
       state.festiveRush
-        ? 'Eid / Festival Rush Mode ON — low-stock alerts doubled for busy weeks'
-        : 'Eid / Festival Rush Mode OFF — normal stock alerts active',
+        ? 'Eid / Festival Rush Mode ON: low-stock alerts doubled for busy weeks'
+        : 'Eid / Festival Rush Mode OFF: normal stock alerts active',
       state.festiveRush ? 'emerald' : ''
     );
   }
@@ -1408,14 +1408,14 @@
       ? `Apartment Neighbour Group Quote${q.community ? ` (${q.community})` : ''}`
       : `Wedding & Nikah Return Gift Quote${q.community ? ` (${q.community})` : ''}`;
     const msg =
-      `Assalamu Alaikum! ${header} — Salma Designs Chennai:\n` +
+      `Assalamu Alaikum! ${header} (Salma Designs Chennai):\n` +
       `• Frame: ${q.pieceLabel}\n` +
       `• Color: ${q.finish}${q.withLed ? ' + Warm LED Light' : ' (Classic without LED)'}\n` +
       `• Quantity: ${q.qty} pieces (${q.tierText})\n` +
       `• Special Price: ${formatMoney(q.unitInr, Math.round(q.unitInr / 10))} per piece\n` +
       `• Total Amount: ${formatMoney(q.totalInr, Math.round(q.totalInr / 10))}\n` +
       `• 50% UPI Advance to begin making: ${formatMoney(q.advanceInr, Math.round(q.advanceInr / 10))}\n` +
-      `• Delivery Time: ${q.fitsWeek ? 'Ready in 3–5 days' : 'Ready in 7–10 days'}\n` +
+      `• Delivery Time: ${q.fitsWeek ? 'Ready in 3 to 5 days' : 'Ready in 7 to 10 days'}\n` +
       `Reply here to book your group order & receive free digital proofs!`;
     copyToClipboard(msg, 'WhatsApp bulk quote copied!');
   }
@@ -1459,7 +1459,7 @@
     let avgOrderInr = 0;
     let proofApproved = 0;
     let totalOrders = orders.length;
-    let topName = '—';
+    let topName = 'None yet';
     let topMeta = '0 sold';
 
     if (a && typeof a === 'object') {
@@ -1472,7 +1472,7 @@
       totalOrders = Number(a.total_orders ?? orders.length);
       if (Array.isArray(a.top_products) && a.top_products.length) {
         const top = a.top_products[0];
-        topName = top.name || '—';
+        topName = top.name || 'None yet';
         topMeta = `${Number(top.count || 0)} sold`;
       }
     } else {
@@ -1658,20 +1658,29 @@
     return d ? `+${d}` : '+91 98400 00000';
   }
 
+  function getPublicShopUrl() {
+    const host = String(window.location.hostname || '').toLowerCase();
+    const proto = String(window.location.protocol || '').toLowerCase();
+    if (proto === 'file:' || host === 'localhost' || host === '127.0.0.1' || host === '::1') {
+      return 'https://salmadesigns.whynt.co';
+    }
+    return window.location.origin;
+  }
+
   function renderShopShareCard() {
-    const origin = window.location.origin;
+    const publicUrl = getPublicShopUrl();
     const urlText = $('shopLiveUrlText');
-    if (urlText) urlText.textContent = origin;
+    if (urlText) urlText.textContent = publicUrl;
 
     const shareWa = $('btnShareShopWa');
     if (shareWa) {
-      const msg = `Assalamu Alaikum! Browse all 19 Salma Designs Chennai frames (Allah & Muhammad pairs from ₹999, custom door nameplates & warm LED frames) here: ${origin}`;
+      const msg = `Assalamu Alaikum! Browse all 19 Salma Designs Chennai frames (Allah & Muhammad pairs from ₹999, custom door nameplates & warm LED frames) here: ${publicUrl}`;
       shareWa.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
     }
 
     const qrWrap = $('shopMiniQrWrap');
     if (qrWrap) {
-      qrWrap.innerHTML = buildQrSvg(`${origin}/`, '#171512', '#FFFFFF');
+      qrWrap.innerHTML = buildQrSvg(`${publicUrl}/`, '#171512', '#FFFFFF');
     }
   }
 
@@ -1687,7 +1696,7 @@
       canvas.height = H;
       const ctx = canvas.getContext('2d');
 
-      const origin = window.location.origin;
+      const origin = getPublicShopUrl();
       const qr = generateQrMatrix(`${origin}/`);
       const waPretty = formatDisplayWhatsapp(state.settings.whatsapp_number || state.settings.whatsapp || '919840000000');
       const igHandle = (state.settings.instagram_handle || state.settings.instagram || '@salmadesigns.chennai').trim() || '@salmadesigns.chennai';
@@ -1815,7 +1824,7 @@
       ctx.fillStyle = '#6A6258';
       ctx.font = '600 21px "Plus Jakarta Sans", -apple-system, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('18mm Wood · Mirror Gold Acrylic · Warm 3000K LED · Chennai', W / 2, cardY + cardSize + 234);
+      ctx.fillText('Handcrafted Wood · Mirror Gold Acrylic · Warm LED · Chennai', W / 2, cardY + cardSize + 234);
 
       // 5. Deep Espresso Footer Contact Band
       const footH = 190;
@@ -1841,7 +1850,7 @@
 
       ctx.textAlign = 'left';
       downloadCanvasPng(canvas, 'salma-shop-qr-standee.png');
-      showToast('Downloaded salma-shop-qr-standee.png — ready to print!', 'emerald');
+      showToast('Downloaded salma-shop-qr-standee.png. Ready to print!', 'emerald');
     } catch (err) {
       showToast(`QR Standee export failed: ${err.message}`);
     }
@@ -1863,8 +1872,8 @@
       {
         id: 'wall_photo',
         title: 'Ask for Wall Photo',
-        en: 'Send a quick photo of your wall or door — Salma will suggest the best size & color for free!',
-        tanglish: 'Unga wall illa main door oda oru chinna photo anuppunga — best size & color free ah suggest panren!'
+        en: 'Send a quick photo of your wall or door, and Salma will suggest the best size & color for free!',
+        tanglish: 'Unga wall illa main door oda oru chinna photo anuppunga, best size & color free ah suggest panren!'
       },
       {
         id: 'proof_upi',
@@ -1874,7 +1883,7 @@
       },
       {
         id: 'ready_balance',
-        title: 'Frame Ready — Pay Balance',
+        title: 'Frame Ready: Pay Balance',
         en: `Alhamdulillah, your frame is ready and tested! Here is your photo. Please send the remaining 50% balance (UPI: ${upiId}) so we can book Porter today.`,
         tanglish: `Alhamdulillah, unga frame super ah ready aayiduchu! Photo anuppirukken. Balance 50% UPI (${upiId}) pannunga, innaikke Porter book panniduvom.`
       },
@@ -2285,7 +2294,7 @@
       showToast(msg, 'emerald');
     } else {
       if (statusEl) {
-        statusEl.textContent = 'No recognizable fields found — try including phone, frame, or price.';
+        statusEl.textContent = 'No recognizable fields found. Try including phone, frame, or price.';
         statusEl.classList.remove('is-filled');
       }
       showToast('Could not detect order details in that text');
@@ -2543,6 +2552,7 @@
 
     state.cncOrderId = order.id;
     state.cncOrderCustomer = order.customer || order.customer_name || '';
+    state.cncOrderProductName = order.product_title || order.product_name || order.product || '';
     updateLinkedOrderBadge();
 
     $('cncTemplate').value = tid;
@@ -2604,7 +2614,8 @@
       mirror_acrylic: mirrorAcrylic,
       dogbone,
       finish: $('cncFinish').value,
-      custom_svg: state.customSvg || ''
+      custom_svg: state.customSvg || '',
+      product_name: state.cncOrderProductName || ''
     };
 
     if (templateId === 'custom_nameplate') {
@@ -3449,7 +3460,7 @@
     const rh = Math.round(Number(match.h_mm || 0));
     const saveInr = Math.round(Number(match.savings_inr ?? match.wood_savings_inr ?? match.saved_inr ?? 180));
     const saveMyr = match.savings_myr != null ? Math.round(Number(match.savings_myr)) : Math.round(saveInr / 10);
-    txt.textContent = `Uses Leftover Wood #${rid} (${rw}×${rh} mm) — Save ${formatMoney(saveInr, saveMyr)}!`;
+    txt.textContent = `Uses Leftover Wood #${rid} (${rw}×${rh} mm): Save ${formatMoney(saveInr, saveMyr)}!`;
     bar.classList.remove('hidden');
   }
 
@@ -3478,7 +3489,7 @@
       renderRemnants();
       renderOverview();
       refreshCncPreview();
-      showToast(`Used Leftover Wood #${rid} — wood cost saved!`, 'emerald');
+      showToast(`Used Leftover Wood #${rid}. Wood cost saved!`, 'emerald');
     } catch (err) {
       showToast(`Could not update leftover wood: ${err.message}`);
     }
@@ -3985,6 +3996,31 @@
     return m ? Number(m[1]) : 999;
   }
 
+  function drawClippedSplitImage(ctx, img, clipX, clipY, clipW, clipH, fullW, fullH, filterStr) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(clipX, clipY, clipW, clipH);
+    ctx.clip();
+    drawCoverImage(ctx, img, 0, 0, fullW, fullH, filterStr);
+    ctx.restore();
+  }
+
+  function syncVisualPriceForPhoto(photoPath) {
+    const cleanPath = String(photoPath || '').split('?')[0];
+    const matched = (state.products || []).find((p) => String(p.image_url || p.image || '').split('?')[0] === cleanPath);
+    const pillEl = $('visPricePill');
+    const specEl = $('visSpecNote');
+    if (matched && pillEl) {
+      const priceStr = state.currency === 'MYR'
+        ? `RM ${Math.round(Number(matched.price_myr || 99))}`
+        : `₹${Math.round(Number(matched.price_inr || 999)).toLocaleString('en-IN')}`;
+      pillEl.value = `${priceStr} · Made in Chennai`;
+    }
+    if (matched && specEl && (matched.size_label || matched.size)) {
+      specEl.value = `${matched.size_label || matched.size} · Handcrafted Wood`;
+    }
+  }
+
   async function renderVisualCanvas(forExport = false) {
     const canvas = $('visualCanvas');
     if (!canvas) return;
@@ -4002,9 +4038,9 @@
     const showSafe = !forExport && $('visSafeZone').checked;
 
     const headline = $('visHeadline').value.trim() || 'Warm Light. Sacred Wood.';
-    const pricePill = $('visPricePill').value.trim() || '₹999 · Made in Chennai';
+    const pricePill = $('visPricePill').value.trim() || '₹1,099 · Made in Chennai';
     const handle = $('visHandle').value.trim() || '@salmadesigns.chennai';
-    const specNote = $('visSpecNote').value.trim() || '12"×12" · Burmese Teak';
+    const specNote = $('visSpecNote').value.trim() || '10"×10" · Teak Wood';
 
     const selectedSrc = state.visCustomDataUrl || $('visPhoto').value;
     const baseFilter = `contrast(${contrast}%) saturate(${Math.round(100 + warmth * 0.25)}%) sepia(${Math.round(warmth * 0.16)}%)`;
@@ -4028,10 +4064,10 @@
 
         if (isTall) {
           const midY = Math.round(ch * 0.5);
-          drawCoverImage(ctx, imgDay, 0, 0, cw, midY, dayFilter);
-          drawCoverImage(ctx, imgNight, 0, midY, cw, ch - midY, nightFilter);
+          drawClippedSplitImage(ctx, imgDay, 0, 0, cw, midY, cw, ch, dayFilter);
+          drawClippedSplitImage(ctx, imgNight, 0, midY, cw, ch - midY, cw, ch, nightFilter);
 
-          // Warm 3000K night halo wash
+          // Warm evening halo wash
           if (warmth > 5) {
             const g = ctx.createRadialGradient(cw * 0.5, midY + (ch - midY) * 0.45, cw * 0.05, cw * 0.5, midY + (ch - midY) * 0.45, cw * 0.65);
             g.addColorStop(0, `rgba(255, 190, 92, ${warmth * 0.0028})`);
@@ -4045,11 +4081,12 @@
           ctx.fillRect(0, midY - 3, cw, 6);
 
           drawCornerPill(ctx, 'DAYLIGHT', 44, 52, 24, false, false);
-          drawCornerPill(ctx, '3000K LED', cw - 44, midY + 28, 24, true, true);
+          drawCornerPill(ctx, 'WARM LED', cw - 44, midY + 28, 24, true, true);
         } else {
           const midX = Math.round(cw * 0.5);
-          drawCoverImage(ctx, imgDay, 0, 0, midX, ch, dayFilter);
-          drawCoverImage(ctx, imgNight, midX, 0, cw - midX, ch, nightFilter);
+          // Clip left half (Daylight) & right half (Warm LED) over one unified full-canvas draw so both frames stay 100% intact
+          drawClippedSplitImage(ctx, imgDay, 0, 0, midX, ch, cw, ch, dayFilter);
+          drawClippedSplitImage(ctx, imgNight, midX, 0, cw - midX, ch, cw, ch, nightFilter);
 
           if (warmth > 5) {
             const g = ctx.createRadialGradient(midX + (cw - midX) * 0.5, ch * 0.45, cw * 0.04, midX + (cw - midX) * 0.5, ch * 0.45, cw * 0.45);
@@ -4069,7 +4106,7 @@
 
           const pillSize = cw > 1100 ? 18 : 20;
           drawCornerPill(ctx, 'DAYLIGHT', 34, 34, pillSize, false, false);
-          drawCornerPill(ctx, '3000K LED', cw - 34, 34, pillSize, true, true);
+          drawCornerPill(ctx, 'WARM LED', cw - 34, 34, pillSize, true, true);
         }
 
         // Bottom dark editorial gradient scrim
@@ -4247,7 +4284,7 @@
         ctx.textBaseline = 'middle';
         ctx.fillText('SALMA DESIGNS · CLIENT PROOF & QUOTE', pad, headerMid);
 
-        drawCornerPill(ctx, '3000K COB LED', cw - pad, headerMid - 20, Math.round(Math.min(cw, ch) * 0.018), true, true);
+        drawCornerPill(ctx, 'WARM LED', cw - pad, headerMid - 20, Math.round(Math.min(cw, ch) * 0.018), true, true);
         ctx.textBaseline = 'top';
 
         const contentY = Math.round(ch * 0.145);
@@ -4272,8 +4309,8 @@
 
           const specs = [
             ['SIZE & FINISH', specNote],
-            ['LIGHTING', 'Warm 3000K Dotless COB LED'],
-            ['TURNAROUND', '48 hrs Chennai CNC · Ready to Hang']
+            ['LIGHTING', 'Soft Warm Yellow LED (Plug-In or Cordless)'],
+            ['TURNAROUND', '48 hrs Chennai Workshop · Ready to Hang']
           ];
           specs.forEach(([k, v], i) => {
             const ry = contentY + 76 + i * 68;
@@ -4319,7 +4356,7 @@
           const colW = (cw - pad * 2 - 20) / 2;
           const cells = [
             ['DIMENSIONS & WOOD', specNote],
-            ['LIGHTING SPEC', '3000K Warm COB LED']
+            ['LIGHTING', 'Warm Yellow LED (Plug-In or Cordless)']
           ];
           cells.forEach(([k, v], i) => {
             const cx = pad + i * (colW + 20);
@@ -4471,7 +4508,7 @@
 
   const qrMatrixCache = {};
   function generateQrMatrix(text) {
-    const str = String(text || 'https://salmadesigns.in').slice(0, 180);
+    const str = String(text || 'https://salmadesigns.whynt.co').slice(0, 180);
     if (qrMatrixCache[str]) return qrMatrixCache[str];
     const bytes = typeof TextEncoder !== 'undefined'
       ? Array.from(new TextEncoder().encode(str))
@@ -4838,7 +4875,7 @@
           const kickerAlpha = Math.min(1, t / 0.18);
           ctx.save();
           ctx.globalAlpha = kickerAlpha;
-          drawCornerPill(ctx, glowT > 0.5 ? '3000K WARM LED · CHENNAI' : 'DAYLIGHT CRAFT · CHENNAI', cw / 2, 260, 24, glowT > 0.5, 'center');
+          drawCornerPill(ctx, glowT > 0.5 ? 'WARM LED GLOW · CHENNAI' : 'DAYLIGHT WOOD · CHENNAI', cw / 2, 260, 24, glowT > 0.5, 'center');
           ctx.restore();
 
           // Clean editorial headline slide-fade-in
@@ -5006,8 +5043,8 @@
     const dayFilter = `contrast(${opts.contrast}%) brightness(1.05) saturate(1.02)`;
     const nightFilter = `contrast(${Math.min(145, opts.contrast + 10)}%) brightness(${usePaired ? 1.0 : 0.76}) saturate(${Math.round(115 + opts.warmth * 0.3)}%) sepia(${Math.round(10 + opts.warmth * 0.22)}%)`;
 
-    drawCoverImage(ctx, imgDay, 0, 0, midX, ch, dayFilter);
-    drawCoverImage(ctx, imgNight, midX, 0, cw - midX, ch, nightFilter);
+    drawClippedSplitImage(ctx, imgDay, 0, 0, midX, ch, cw, ch, dayFilter);
+    drawClippedSplitImage(ctx, imgNight, midX, 0, cw - midX, ch, cw, ch, nightFilter);
 
     const g = ctx.createRadialGradient(midX + cw * 0.25, ch * 0.44, 40, midX + cw * 0.25, ch * 0.44, cw * 0.48);
     g.addColorStop(0, `rgba(255, 188, 88, ${Math.max(0.12, opts.warmth * 0.0032)})`);
@@ -5023,7 +5060,7 @@
     ctx.restore();
 
     drawCornerPill(ctx, 'DAYLIGHT', 40, 40, 20, false, 'left');
-    drawCornerPill(ctx, '3000K LED · 02/04', cw - 40, 40, 20, true, 'right');
+    drawCornerPill(ctx, 'WARM LED · 02/04', cw - 40, 40, 20, true, 'right');
 
     const scrimH = Math.round(ch * 0.34);
     const scrim = ctx.createLinearGradient(0, ch - scrimH, 0, ch);
@@ -5037,10 +5074,10 @@
     ctx.fillStyle = '#FAF6EE';
     ctx.font = '600 66px "Cormorant Garamond", Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Daylight Craft. 3000K Halo.', cw / 2, ch - 230);
+    ctx.fillText('Daylight Wood. Evening Glow.', cw / 2, ch - 230);
     ctx.textAlign = 'left';
 
-    drawBrassPricePill(ctx, 'Dotless Warm COB LED · Cordless Optional', cw / 2, ch - 134, 21, true);
+    drawBrassPricePill(ctx, 'Warm Yellow LED · Cordless Optional', cw / 2, ch - 134, 21, true);
 
     ctx.fillStyle = 'rgba(250, 246, 238, 0.78)';
     ctx.font = '500 19px "JetBrains Mono", monospace';
@@ -5162,7 +5199,7 @@
     const stepsY = topY + thumbSize + 38;
     const steps = [
       ['01', 'WhatsApp Your Wall Photo', 'Free sizing & colorway mockups on your exact wall'],
-      ['02', 'Approve Your Live Proof Link', 'Verify Arabic calligraphy, dimensions & 3000K finish'],
+      ['02', 'Approve Your Live Proof Link', 'Check Arabic calligraphy, size & finish before we start'],
       ['03', 'Pay 50% UPI Advance to Cut', 'CNC cut in Chennai · Ships in 48 hrs · Balance on delivery']
     ];
     steps.forEach(([num, title, desc], i) => {
@@ -5350,11 +5387,11 @@
       const res = await apiJson('/api/social', {
         method: 'POST',
         body: JSON.stringify({
-          title: `${headline} — ${tplLabel}`,
+          title: `${headline} (${tplLabel})`,
           platform: fmt.includes('Facebook') ? 'Facebook' : 'Instagram',
           post_type: fmt.includes('9:16') ? 'Reel' : 'Post',
           hook: headline,
-          caption: `${headline} (${price}). Fluted Burmese teak, charcoal acoustic felt, and warm 3000K COB LED cut in Chennai. DM your wall photo on WhatsApp for free sizing.`,
+          caption: `${headline} (${price}). Warm teak wood, soft dark felt, and gentle warm LED made in Chennai. Send your wall photo on WhatsApp for free size help.`,
           hashtags: '#SalmaDesigns #ChennaiHomes #IslamicWallArt #TeakDecor',
           status: 'Ready'
         })
@@ -5445,7 +5482,7 @@
     const newStudioPin = $('setStudioPin') ? $('setStudioPin').value.trim() : '';
     if (newStudioPin) {
       if (!/^\d{4,6}$/.test(newStudioPin)) {
-        showToast('Studio PIN must be 4–6 digits');
+        showToast('Studio PIN must be 4 to 6 digits');
         return;
       }
       payload.studio_pin = newStudioPin;
@@ -5562,7 +5599,7 @@
         $('prodPhotoFileName').textContent = `${file.name} (${compressed.width}×${compressed.height} · ${compressed.kb} KB)`;
       }
       if ($('prodPhotoFilePill')) $('prodPhotoFilePill').classList.remove('hidden');
-      showToast(`Phone photo ready (${compressed.kb} KB) — tap Save Frame!`, 'emerald');
+      showToast(`Phone photo ready (${compressed.kb} KB). Tap Save Frame!`, 'emerald');
     } catch (err) {
       showToast(`Photo upload failed: ${err.message}`);
     }
@@ -5857,7 +5894,7 @@
     } else if (stage === 'Advance Paid' || stage === 'Cutting') {
       body = `Assalamu Alaikum ${cust}! JazakAllah Khair for the advance. Your order ${order.id} (${prod}) is now scheduled on our Chennai CNC router.`;
     } else if (stage === 'LED & Glue') {
-      body = `Assalamu Alaikum ${cust}! Cutting is complete for order ${order.id}. We are bonding the cast gold acrylic and testing your warm 3000K LED halo now.`;
+      body = `Assalamu Alaikum ${cust}! Your frame for order ${order.id} is freshly cut. We are setting the mirror gold letters and testing your warm LED glow now.`;
     } else {
       body = `Assalamu Alaikum ${cust}! Your Salma Designs order ${order.id} (${prod}) is packed and out for delivery to ${order.area || 'Chennai'}. Balance due on delivery: ₹${(totalInr - adv).toLocaleString('en-IN')}.`;
     }
@@ -6000,10 +6037,59 @@
 
   function renderKanban() {
     const board = $('kanbanBoard');
-    board.innerHTML = STAGES.map((stage, stageIdx) => {
+    const isMobileView = window.innerWidth < 768;
+    if (!state.kanbanStageFilter) {
+      state.kanbanStageFilter = 'active';
+    }
+    const filterEl = $('kanbanStageFilter');
+    const activeTotal = state.orders.filter((o) => (o.stage || o.status || 'Inquiry') !== 'Dispatched').length;
+    if (filterEl) {
+      const pills = [
+        { key: 'all', label: 'All Stages', count: state.orders.length },
+        { key: 'active', label: 'Active Orders', count: activeTotal },
+        ...STAGES.map((st) => ({
+          key: st,
+          label: STAGE_LABELS[st] || st,
+          count: state.orders.filter((o) => (o.stage || o.status || 'Inquiry') === st).length
+        }))
+      ];
+      filterEl.innerHTML = pills.map((p) => `
+        <button type="button" class="stage-filter-pill${state.kanbanStageFilter === p.key ? ' is-active' : ''}" data-sf="${escapeAttr(p.key)}">
+          <span>${escapeHtml(p.label)}</span>
+          <span class="sf-cnt">${p.count}</span>
+        </button>
+      `).join('');
+      filterEl.querySelectorAll('[data-sf]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.kanbanStageFilter = btn.dataset.sf;
+          renderKanban();
+        });
+      });
+    }
+
+    const stagesToShow = STAGES.filter((stage) => {
+      if (state.kanbanStageFilter === 'all') return true;
+      if (state.kanbanStageFilter === 'active') {
+        const count = state.orders.filter((o) => (o.stage || o.status || 'Inquiry') === stage).length;
+        return stage !== 'Dispatched' && count > 0;
+      }
+      return state.kanbanStageFilter === stage;
+    });
+
+    const finalStages = stagesToShow.length ? stagesToShow : STAGES;
+    board.classList.toggle('is-filtered-mobile', isMobileView);
+    board.classList.toggle('is-single-col', !isMobileView && finalStages.length === 1);
+    board.classList.toggle('is-all-cols', !isMobileView && finalStages.length >= 5);
+
+    board.innerHTML = finalStages.map((stage) => {
+      const stageIdx = STAGES.indexOf(stage);
       const items = state.orders.filter((o) => (o.stage || o.status || 'Inquiry') === stage);
       const colInr = items.reduce((s, o) => s + Number(o.total_inr ?? o.price_inr ?? 0), 0);
       const colMyr = items.reduce((s, o) => s + Number(o.total_myr ?? Math.round((Number(o.total_inr ?? 0)) / 10)), 0);
+      const allMyrCol = items.length > 0 && items.every((o) => String(o.currency || '').toUpperCase() === 'MYR');
+      const colTotalDisplay = allMyrCol
+        ? `RM ${Math.round(items.reduce((s, o) => s + Number(o.total_amount ?? o.total_myr ?? 0), 0)).toLocaleString('en-MY')}`
+        : formatMoney(colInr, colMyr);
       const colLabel = STAGE_LABELS[stage] || stage;
       const primarySpec = getStagePrimaryAction(stage);
 
@@ -6013,6 +6099,10 @@
         const prod = o.product_title || o.product || 'Custom Frame';
         const inr = Number(o.total_inr ?? o.price_inr ?? 0);
         const myr = o.total_myr ?? Math.round(inr / 10);
+        const isMyrOrder = String(o.currency || '').toUpperCase() === 'MYR';
+        const displayPrice = isMyrOrder
+          ? `RM ${Math.round(Number(o.total_amount ?? myr)).toLocaleString('en-MY')}`
+          : formatMoney(inr, myr);
         const advPaid = Number(o.advance_paid || 0) > 0 || o.advance_paid === true;
         const balPaid = Number(o.balance_paid || 0) > 0 || o.balance_paid === true;
         const proofOk = Boolean(o.proof_approved);
@@ -6039,7 +6129,7 @@
                 <div class="kanban-prod-title">${escapeHtml(prod)}</div>
                 <div class="kanban-meta">${escapeHtml(o.finish || 'Teak Wood')}${o.size ? ` · <span class="mono">${escapeHtml(o.size)}</span>` : ''}</div>
               </div>
-              <div class="kanban-price mono">${formatMoney(inr, myr)}</div>
+              <div class="kanban-price mono">${displayPrice}</div>
             </div>
 
             <div class="check-pills-row">
@@ -6100,7 +6190,7 @@
               <span>${escapeHtml(colLabel)}</span>
               <span class="count-chip mono">${items.length}</span>
             </div>
-            <span class="kanban-col-sub mono">${formatMoney(colInr, colMyr)}</span>
+            <span class="kanban-col-sub mono">${colTotalDisplay}</span>
           </div>
           ${cardsHtml || '<div class="kanban-empty">No orders here</div>'}
         </div>
@@ -6118,7 +6208,7 @@
           window.open(buildOrderWhatsApp(order), '_blank', 'noopener');
           const promptBar = board.querySelector(`[data-proof-prompt="${CSS.escape(String(order.id))}"]`);
           if (promptBar) promptBar.classList.remove('hidden');
-          showToast('WhatsApp opened — tap "Move to Proof Sent →" once sent!');
+          showToast('WhatsApp opened. Tap "Move to Proof Sent" once sent!');
         } else if (action === 'mark_advance') {
           await updateOrder(order, { advance_paid: true, stage: 'Advance Paid', status: 'Advance Paid' });
         } else if (action === 'open_cnc') {
@@ -6967,6 +7057,7 @@
     ['visPhoto', 'visFormat', 'visHeadline', 'visPricePill', 'visHandle', 'visSpecNote', 'visSafeZone', 'visQrSticker'].forEach((id) => {
       if (!$(id)) return;
       const onVisChange = () => {
+        if (id === 'visPhoto') syncVisualPriceForPhoto($('visPhoto').value);
         if (state.visCarouselSlide > 0) {
           inspectCarouselSlide(state.visCarouselSlide);
           scheduleCarouselThumbnails();
@@ -7113,7 +7204,7 @@
 
     if ($('btnCopyShopLink')) {
       $('btnCopyShopLink').addEventListener('click', () => {
-        copyToClipboard(window.location.origin, 'Website link copied! Paste in WhatsApp or Instagram.');
+        copyToClipboard(getPublicShopUrl(), 'Website link copied! Paste in WhatsApp or Instagram.');
       });
     }
     if ($('btnDownloadShopQr')) $('btnDownloadShopQr').addEventListener('click', downloadShopQrStandeePng);
@@ -7208,12 +7299,27 @@
     updateRailCounters();
     updatePinUiStatus();
 
+    // Honest static demo indicator when running on GitHub Pages / ?static=1
+    if (window.SALMA_STATIC_MODE) {
+      const railStatus = $('studioRailLiveStatus');
+      if (railStatus) railStatus.textContent = 'Chennai Shop · Browser Demo';
+      const siteBadge = $('websiteLiveBadge');
+      if (siteBadge) {
+        siteBadge.textContent = 'Saved on This Device';
+        siteBadge.className = 'status-pill status-brass';
+      }
+    }
+
     const hashTab = window.location.hash.replace('#', '');
     switchTab(TAB_META[hashTab] ? hashTab : 'overview');
 
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
+    if (document.fonts) {
+      Promise.allSettled([
+        document.fonts.load('700 48px Amiri'),
+        document.fonts.ready
+      ]).then(() => {
         if (state.tab === 'visuals') renderVisualCanvas(false);
+        if (state.tab === 'cnc' && state.cncData) renderCncViewport();
       });
     }
   }

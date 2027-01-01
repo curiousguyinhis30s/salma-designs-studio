@@ -4,8 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="whynt.co">
+  <meta name="description" content="Private workshop manager for Salma Designs Chennai orders, CNC cut files, Instagram posts, and storefront updates. Built by whynt.co.">
+  <meta property="og:title" content="Salma Studio: Chennai Workshop Manager">
+  <meta property="og:image" content="https://salmadesigns.whynt.co/images/allah-muhammad-night.jpg">
   <meta name="theme-color" content="#11100E">
-  <title>Salma Studio — Orders, Cut Files, Insta Posts &amp; Website</title>
+  <title>Salma Studio: Orders, Cut Files, Insta Posts &amp; Website</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311100E'/%3E%3Cpath d='M7 26V14.5a9 9 0 0 1 18 0V26' fill='none' stroke='%23C69749' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M11.6 26V16.2a4.4 4.4 0 0 1 8.8 0V26' fill='none' stroke='%23F4EFE6' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M16 5.5v3.1' fill='none' stroke='%23DDB164' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,7 +75,7 @@
             <span class="rail-brand-title">Salma Studio</span>
             <span class="rail-status">
               <span class="live-dot" aria-hidden="true"></span>
-              <span>Chennai Shop · Live</span>
+              <span id="studioRailLiveStatus">Chennai Shop · Live</span>
             </span>
           </span>
         </a>
@@ -225,7 +229,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
               <path d="M12 5v14M5 12h14"/>
             </svg>
-            <span>New Order</span>
+            <span class="new-order-label">New Order</span>
           </button>
         </div>
       </header>
@@ -258,7 +262,7 @@
             <div class="demo-setup-banner hidden" id="demoSetupBanner" role="status">
               <div class="demo-setup-copy">
                 <span class="status-pill status-warn">Quick Setup</span>
-                <strong>Quick Setup: Put Salma's real WhatsApp &amp; UPI ID in My Website &rarr;</strong>
+                <strong>Add Salma's real WhatsApp number and UPI ID in My Website.</strong>
               </div>
               <button type="button" class="btn btn-obsidian btn-sm" id="btnDemoSetupJump">Set Up Now &rarr;</button>
             </div>
@@ -275,28 +279,28 @@
                 <button type="button" class="guide-step-card" data-guide-action="new-order">
                   <span class="guide-step-num">1</span>
                   <div class="guide-step-body">
-                    <strong>1. Take Order</strong>
+                    <strong>Take Order</strong>
                     <p>WhatsApp inquiry? Tap <b>+ New Order</b> and send their <b>Proof &amp; UPI Link</b>.</p>
                   </div>
                 </button>
                 <button type="button" class="guide-step-card" data-guide-action="jump-cnc">
                   <span class="guide-step-num">2</span>
                   <div class="guide-step-body">
-                    <strong>2. Cut on CNC</strong>
+                    <strong>Cut on CNC</strong>
                     <p>Once 50% advance is paid, tap <b>Open Cut File</b> and download the <b>.DXF</b>.</p>
                   </div>
                 </button>
                 <button type="button" class="guide-step-card" data-guide-action="jump-orders">
                   <span class="guide-step-num">3</span>
                   <div class="guide-step-body">
-                    <strong>3. Pack &amp; Collect</strong>
+                    <strong>Pack &amp; Collect</strong>
                     <p>Frame ready? Print the <b>Gift Slip</b> and collect the <b>Balance UPI</b>.</p>
                   </div>
                 </button>
                 <button type="button" class="guide-step-card" data-guide-action="jump-visuals">
                   <span class="guide-step-num">4</span>
                   <div class="guide-step-body">
-                    <strong>4. Post Daily</strong>
+                    <strong>Post Daily</strong>
                     <p>Open <b>Make Insta Post</b> to save a ready photo or 6-sec Reel.</p>
                   </div>
                 </button>
@@ -432,7 +436,7 @@
               <span class="pnl-sep" aria-hidden="true"></span>
               <div class="pnl-meta-item pnl-meta-bestseller">
                 <span class="pnl-meta-label">Top Frame</span>
-                <strong id="pnlTopBestseller">—</strong>
+                <strong id="pnlTopBestseller">None yet</strong>
                 <span class="count-chip mono" id="pnlTopBestsellerMeta">0 sold</span>
               </div>
             </div>
@@ -479,14 +483,14 @@
               </div>
               <p class="module-sub">Pick a design, choose size and color, and download the file for your CNC machine.</p>
             </div>
-            <div class="module-actions">
+            <div class="module-actions cnc-head-actions">
               <div class="segmented-pill cnc-skill-switch" id="cncSkillSwitch" role="group" aria-label="Simple or Pro CNC mode">
                 <button type="button" data-cnc-ui="simple" class="active">Simple Mode</button>
                 <button type="button" data-cnc-ui="pro">Pro CNC Tools</button>
               </div>
-              <button type="button" id="btnHeadExportDxf" class="btn btn-outline">Download Cut File (.DXF)</button>
+              <button type="button" id="btnHeadExportDxf" class="btn btn-outline cnc-pro-only">Download Cut File (.DXF)</button>
               <button type="button" id="btnHeadExportGcode" class="btn btn-outline cnc-pro-only">Download G-Code (.NC)</button>
-              <button type="button" id="btnHeadExportPack" class="btn btn-brass">Download Cut Pack (.ZIP)</button>
+              <button type="button" id="btnHeadExportPack" class="btn btn-brass cnc-pro-only">Download Cut Pack (.ZIP)</button>
             </div>
           </div>
 
@@ -497,7 +501,7 @@
               <div class="deck-group">
                 <div class="step-heading">
                   <span class="step-badge">1</span>
-                  <span>1. Pick Design</span>
+                  <span>Pick Design</span>
                 </div>
                 <div class="form-field">
                   <label for="cncTemplate">Choose Frame Style</label>
@@ -545,7 +549,7 @@
               <div class="deck-group">
                 <div class="step-heading">
                   <span class="step-badge">2</span>
-                  <span>2. Pick Size &amp; Color</span>
+                  <span>Pick Size &amp; Color</span>
                 </div>
 
                 <div class="form-field">
@@ -600,7 +604,7 @@
               <div class="deck-group">
                 <div class="step-heading">
                   <span class="step-badge">3</span>
-                  <span>3. Download for Machine</span>
+                  <span>Download for Machine</span>
                 </div>
                 <div class="simple-download-stack">
                   <button type="button" id="btnSimpleExportDxf" class="btn btn-obsidian btn-block btn-lg-touch">Download Cut File (.DXF)</button>
@@ -811,7 +815,7 @@
               <div class="remnant-match-banner hidden" id="cncRemnantMatchBar" role="status">
                 <div class="remnant-match-copy">
                   <span class="status-pill status-pass">Uses Leftover Wood</span>
-                  <strong id="cncRemnantMatchText">Uses Leftover Wood #1 — Save ₹260!</strong>
+                  <strong id="cncRemnantMatchText">Uses Leftover Wood #1: Save ₹260!</strong>
                 </div>
                 <button type="button" class="btn btn-obsidian btn-xs" id="btnConsumeRemnant">Use This Piece</button>
               </div>
@@ -865,7 +869,7 @@
               <h1 class="module-title">Make Insta Post</h1>
               <p class="module-sub">Pick a frame photo, choose a post style, and save ready images or 6-sec Reels.</p>
             </div>
-            <div class="module-actions">
+            <div class="module-actions vis-head-actions">
               <button type="button" id="btnExportPngTop" class="btn btn-obsidian">Save Image (PNG)</button>
               <button type="button" id="btnExportCarouselTop" class="btn btn-outline">Save 4-Slide Carousel</button>
               <button type="button" id="btnExportReelTop" class="btn btn-outline">Make 6-Sec Reel Video</button>
@@ -880,7 +884,7 @@
               <div class="deck-group">
                 <div class="step-heading">
                   <span class="step-badge">1</span>
-                  <span>1. Pick Frame Photo</span>
+                  <span>Pick Frame Photo</span>
                 </div>
                 <div class="form-field">
                   <label for="visPhoto">Choose From Your 19+ Frame Photos</label>
@@ -936,7 +940,7 @@
               <div class="deck-group">
                 <div class="step-heading">
                   <span class="step-badge">2</span>
-                  <span>2. Pick Post Style</span>
+                  <span>Pick Post Style</span>
                 </div>
                 <div class="template-cards" id="visTemplateCards" role="radiogroup" aria-label="Post styles">
                   <button type="button" class="tpl-card active" data-tpl="day_night_split">
@@ -1009,7 +1013,7 @@
               <div class="deck-group">
                 <div class="step-heading">
                   <span class="step-badge">3</span>
-                  <span>3. Edit Text &amp; Save</span>
+                  <span>Edit Text &amp; Save</span>
                 </div>
                 <div class="form-field">
                   <label for="visHeadline">Main Text on Photo</label>
@@ -1017,7 +1021,7 @@
                 </div>
                 <div class="form-field">
                   <label for="visPricePill">Price Badge</label>
-                  <input type="text" id="visPricePill" class="field-input" value="₹999 · Made in Chennai">
+                  <input type="text" id="visPricePill" class="field-input" value="₹1,099 · Made in Chennai">
                 </div>
                 <div class="field-row-2">
                   <div class="form-field">
@@ -1135,7 +1139,7 @@
               <div class="surface-card">
                 <div class="card-head">
                   <h2 class="card-title">1. Shop Contact, UPI &amp; Top Heading</h2>
-                  <span class="status-pill status-pass">Live on Site</span>
+                  <span class="status-pill status-pass" id="websiteLiveBadge">Live on Site</span>
                 </div>
                 <form id="settingsForm" class="cms-form">
                   <div class="form-field">
@@ -1223,7 +1227,7 @@
                       <label for="setGeminiKey">AI Room Photo Key (Optional)</label>
                       <span class="status-pill status-pass hidden" id="geminiStatusPill">Ready &#10003;</span>
                     </div>
-                    <input type="password" id="setGeminiKey" class="field-input mono" autocomplete="off" placeholder="Optional — leave blank if not using AI rooms">
+                    <input type="password" id="setGeminiKey" class="field-input mono" autocomplete="off" placeholder="Optional: leave blank if not using AI rooms">
                     <span class="field-hint">Only needed for "Make New Room Background" in Make Insta Post.</span>
                   </div>
 
@@ -1331,6 +1335,8 @@
             <span class="orders-view-note" id="ordersRepeatSummary">0 repeat buyers tracked</span>
           </div>
 
+          <div class="kanban-stage-filter" id="kanbanStageFilter" role="group" aria-label="Filter order stages"></div>
+
           <div class="kanban-scroll" id="ordersKanbanWrap">
             <div class="kanban-board" id="kanbanBoard"></div>
           </div>
@@ -1383,7 +1389,7 @@
           <div class="module-head">
             <div>
               <h1 class="module-title">Daily Instagram &amp; Facebook Post Ideas</h1>
-              <p class="module-sub">Ready captions to copy and post — tap once, paste on Instagram or WhatsApp.</p>
+              <p class="module-sub">Ready captions to copy and post. Tap once, paste on Instagram or WhatsApp.</p>
             </div>
             <div class="segmented-pill social-filter" id="socialPlatformFilter" role="tablist" aria-label="Filter by app">
               <button type="button" data-platform="All" class="active">All</button>
@@ -1424,7 +1430,7 @@
       <span>Insta</span>
     </button>
     <button type="button" class="dock-item" data-tab="website">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17"/><path d="M12 3a13.5 13.5 0 0 1 0 18 13.5 13.5 0 0 1 0-18Z"/></svg>
       <span>Website</span>
     </button>
     <button type="button" class="dock-item" data-tab="orders">
@@ -1550,7 +1556,7 @@
               id="ordWaPaste"
               class="field-textarea"
               rows="3"
-              placeholder="Paste any WhatsApp order message here — name, phone, area, frame, price will fill automatically!"
+              placeholder="Paste any WhatsApp order message here: name, phone, area, frame, and price will fill automatically!"
             ></textarea>
             <div class="wa-paste-foot">
               <span class="wa-paste-status" id="waPasteStatus">Fills phone, price, area, frame, color &amp; text</span>
@@ -1745,13 +1751,13 @@
       <div class="modal-head">
         <div class="card-head-left">
           <span class="status-pill status-warn">Quick Check</span>
-          <h2 class="modal-title" id="proofGateTitle">Wait — customer hasn't approved spelling yet!</h2>
+          <h2 class="modal-title" id="proofGateTitle">Wait: customer hasn't approved spelling yet!</h2>
         </div>
         <button type="button" class="modal-close" id="closeProofGateModal" aria-label="Close">&times;</button>
       </div>
       <div class="gate-summary-box" id="proofGateSummary">
         <strong class="mono" id="proofGateOrderId">SLM-1001</strong>
-        <p id="proofGateBody">Wait — customer hasn't approved spelling yet! Send their Proof Link on WhatsApp before cutting wood.</p>
+        <p id="proofGateBody">Wait: customer hasn't approved spelling yet. Send their Proof Link on WhatsApp before cutting wood.</p>
       </div>
       <div class="gate-actions-stack">
         <button type="button" class="btn btn-brass btn-block" id="btnProofGateCopy">Copy Proof Link</button>
@@ -1770,7 +1776,7 @@
       <div class="modal-head">
         <div class="card-head-left">
           <span class="status-pill status-danger">Payment Check</span>
-          <h2 class="modal-title" id="balanceGateTitle">Wait — balance is still unpaid!</h2>
+          <h2 class="modal-title" id="balanceGateTitle">Wait: balance is still unpaid!</h2>
         </div>
         <button type="button" class="modal-close" id="closeBalanceGateModal" aria-label="Close">&times;</button>
       </div>
@@ -1789,7 +1795,7 @@
           <button type="button" class="btn btn-outline btn-block" id="btnBalGateCopyUpi">Copy Balance UPI Link</button>
           <a href="/slip" target="_blank" rel="noopener" class="btn btn-outline btn-block" id="btnBalGateOpenSlip">Gift Slip &#8599;</a>
         </div>
-        <button type="button" class="btn btn-whatsapp btn-block" id="btnBalGateMarkPaid">Got Full Payment — Mark Sent!</button>
+        <button type="button" class="btn btn-whatsapp btn-block" id="btnBalGateMarkPaid">Got Full Payment: Mark Sent!</button>
         <div class="deck-divider"></div>
         <div class="form-field">
           <label for="balGateOverrideReason">Or send as Cash on Delivery / Trusted Customer</label>

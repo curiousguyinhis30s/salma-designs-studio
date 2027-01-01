@@ -186,6 +186,9 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
         if p == "/api/bootstrap":
             self._send_json(db.get_bootstrap(self.db_path))
             return
+        if p == "/api/store/bootstrap":
+            self._send_json(db.get_store_bootstrap(self.db_path))
+            return
         if p == "/api/analytics":
             self._send_json(db.get_analytics(self.db_path))
             return
@@ -226,19 +229,6 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
             return
         if p == "/api/settings":
             self._send_json(db.get_public_settings(self.db_path))
-            return
-        if p == "/api/auth/verify":
-            settings = db.get_settings(self.db_path)
-            expected_pin = str(settings.get("studio_pin") or "1234").strip()
-            given_pin = str(body.get("pin") or "").strip()
-            if hmac.compare_digest(given_pin, expected_pin):
-                self._send_json({"ok": True})
-            else:
-                self._send_json({"ok": False, "error": "Wrong Studio PIN"}, HTTPStatus.UNAUTHORIZED)
-            return
-        if p == "/api/backup/restore":
-            res = db.restore_json_snapshot(body, self.db_path)
-            self._send_json(res)
             return
         if p == "/api/products":
             self._send_json(db.list_products(self.db_path))

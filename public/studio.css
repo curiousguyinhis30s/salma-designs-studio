@@ -2866,26 +2866,113 @@ select.field-select::-ms-expand {
    ========================================================================== */
 .studio-toast {
   position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 95;
-  padding: 10px 16px;
+  top: 66px;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  z-index: 140;
+  padding: 9px 16px;
   border-radius: var(--radius-pill);
-  background: #171512;
+  background: rgba(23, 21, 18, 0.94);
   color: #FAF6EE;
-  border: 1px solid rgba(198, 151, 73, 0.35);
-  font-size: 13px;
-  font-weight: 500;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(198, 151, 73, 0.42);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
   opacity: 0;
-  transform: translateY(10px);
+  transform: translate(-50%, -10px);
   pointer-events: none;
-  transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+  max-width: calc(100vw - 28px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 180ms var(--ease), transform 180ms var(--ease);
 }
 
 .studio-toast.show {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate(-50%, 0);
+}
+
+@media (min-width: 768px) {
+  #btnTopLock {
+    display: none;
+  }
+}
+
+.kanban-stage-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 2px 10px;
+  margin-bottom: 6px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.kanban-stage-filter::-webkit-scrollbar {
+  display: none;
+}
+
+.stage-filter-pill {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+}
+
+.stage-filter-pill.is-active {
+  background: #171512;
+  color: #FAF6EE;
+  border-color: #171512;
+}
+
+.stage-filter-pill .sf-cnt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(198, 151, 73, 0.18);
+  color: inherit;
+}
+
+.kanban-board.is-filtered-mobile {
+  grid-template-columns: 1fr;
+  min-width: 0;
+}
+
+.kanban-board.is-single-col {
+  grid-template-columns: minmax(0, 560px);
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .kanban-board {
+    grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
+    min-width: 0;
+    gap: 12px;
+  }
+
+  .kanban-board.is-all-cols {
+    grid-template-columns: repeat(6, minmax(240px, 1fr));
+    min-width: 1480px;
+  }
+
+  .kanban-col {
+    padding: 12px 10px 18px;
+  }
 }
 
 .mobile-dock {
@@ -3113,9 +3200,10 @@ select.field-select::-ms-expand {
   }
 
   .studio-toast {
-    left: 14px;
-    right: 14px;
-    bottom: calc(78px + env(safe-area-inset-bottom));
+    top: 62px;
+    left: 50%;
+    right: auto;
+    bottom: auto;
     text-align: center;
   }
 }
@@ -4583,32 +4671,100 @@ body.is-pin-locked {
   }
 
   .os-topbar {
-    height: auto;
-    min-height: 56px;
-    padding: 8px 12px;
-    flex-wrap: wrap;
-    row-gap: 8px;
+    height: 54px;
+    min-height: 54px;
+    padding: 0 10px;
+    flex-wrap: nowrap;
+    gap: 6px;
   }
 
   .topbar-left {
     flex: 1 1 auto;
+    min-width: 0;
+    gap: 7px;
+  }
+
+  .crumb-current {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .topbar-right {
-    width: 100%;
-    justify-content: space-between;
-    gap: 6px;
-    flex-wrap: wrap;
+    width: auto;
+    flex: 0 0 auto;
+    justify-content: flex-end;
+    gap: 5px;
+    flex-wrap: nowrap;
+  }
+
+  .currency-toggle {
+    display: none;
   }
 
   .btn-easy-guide {
-    min-height: 44px;
-    padding: 0 11px 0 8px;
+    min-height: 38px;
+    min-width: 38px;
+    padding: 0 8px;
+    font-size: 11.5px;
+    gap: 0;
+  }
+
+  .btn-easy-guide > span:last-child {
+    display: none;
+  }
+
+  .btn-icon-lock {
+    min-height: 38px;
+    min-width: 38px;
+    padding: 0 9px;
+  }
+
+  #btnTopNewOrder {
+    min-height: 38px;
+    padding: 0 10px;
     font-size: 12px;
   }
 
   .lock-text-label {
     display: none;
+  }
+
+  .cnc-canvas-col,
+  .visual-stage-col {
+    order: -1;
+  }
+
+  .cad-stage {
+    min-height: 230px;
+    padding: 10px;
+  }
+
+  .visual-checkerboard {
+    min-height: 240px;
+    padding: 10px;
+  }
+
+  .vis-head-actions {
+    display: none;
+  }
+
+  .field-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  #tab-orders #btnOrdersNew {
+    display: none;
+  }
+
+  .kanban-scroll {
+    overflow-x: visible;
+  }
+
+  .kanban-board {
+    grid-template-columns: 1fr;
+    min-width: 0;
   }
 
   .guide-modal-step {

@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Your Custom Frame Proof &amp; 50% UPI QR — Salma Designs</title>
+  <title>Your Custom Frame Proof &amp; 50% UPI QR | Salma Designs</title>
   <meta name="description" content="Check your Arabic calligraphy, size &amp; finish, then scan the 50% UPI QR to start Chennai cutting.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#FBF9F5">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316120F'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%23B88A44' stroke-opacity='0.6' stroke-width='1.2'/%3E%3Cpath d='M7 26V14.5C7 9.8 10.9 6.2 16 4.8C21.1 6.2 25 9.8 25 14.5V26' fill='none' stroke='%23FAF6EE' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M11.5 26V15.8C11.5 13 13.4 11 16 10.1C18.6 11 20.5 13 20.5 15.8V26' fill='none' stroke='%23DFBA72' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='16' y1='10.1' x2='16' y2='26' stroke='%23DFBA72' stroke-width='1.2' stroke-opacity='0.75'/%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Salma Designs">
-  <meta property="og:title" content="Your Custom Frame Proof &amp; 50% UPI QR — Salma Designs">
+  <meta property="og:title" content="Your Custom Frame Proof &amp; 50% UPI QR | Salma Designs">
   <meta property="og:description" content="Check your Arabic calligraphy, size &amp; finish, then scan the 50% UPI QR to start Chennai cutting.">
   <meta property="og:image" content="https://salmadesigns.whynt.co/images/allah-muhammad-night.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Your Custom Frame Proof &amp; 50% UPI QR — Salma Designs">
+  <meta name="twitter:title" content="Your Custom Frame Proof &amp; 50% UPI QR | Salma Designs">
   <meta name="twitter:description" content="Check your Arabic calligraphy, size &amp; finish, then scan the 50% UPI QR to start Chennai cutting.">
   <meta name="twitter:image" content="https://salmadesigns.whynt.co/images/allah-muhammad-night.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1678,8 +1678,8 @@
         </span>
       </a>
 
-      <div class="trust-pills">
-        <span class="order-pill" id="topOrderId">SLM-—</span>
+      <div class="trust-pills" id="topTrustPills" hidden>
+        <span class="order-pill" id="topOrderId"></span>
         <span class="status-pill is-pending" id="topStatusBadge">
           <span class="status-dot" aria-hidden="true"></span>
           <span id="topStatusText">Awaiting Approval</span>
@@ -1743,7 +1743,7 @@
           </li>
           <li class="t-step" data-stage-idx="3">
             <span class="t-node" aria-hidden="true">4</span>
-            <span class="t-label">4. CNC Cutting</span>
+            <span class="t-label">4. Wood &amp; Letter Cutting</span>
           </li>
           <li class="t-step" data-stage-idx="4">
             <span class="t-node" aria-hidden="true">5</span>
@@ -1783,7 +1783,7 @@
       <section class="proof-intro">
         <p class="intro-greeting" id="introGreeting">Assalamu Alaikum</p>
         <h1 class="intro-title" id="introTitle">Check your frame proof</h1>
-        <p class="intro-sub" id="introSub">Verify details below so we start Chennai CNC cutting.</p>
+        <p class="intro-sub" id="introSub">Check the details below so we can start crafting your frame in Chennai.</p>
         <div class="proof-meta-row">
           <span class="rev-badge" id="proofRevBadge">Proof Rev 1</span>
           <span class="lock-badge" id="specLockedBadge" hidden>Spec Locked &#10003;</span>
@@ -1799,7 +1799,7 @@
             </svg>
           </span>
           <div>
-            <h2 class="receipt-headline">✓ Proof Approved — Your piece is now queued for Chennai CNC cutting!</h2>
+            <h2 class="receipt-headline">✓ Proof Approved: Your frame is now queued in our Chennai workshop!</h2>
             <p class="receipt-sub" id="receiptSub">We have locked your specs on our workshop board. Tap below to drop Salma a quick WhatsApp confirmation.</p>
           </div>
         </div>
@@ -2006,7 +2006,7 @@
                       <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                   </span>
-                  <span class="check-text">I checked the Arabic calligraphy &amp; spelling — looks right.</span>
+                  <span class="check-text">I checked the Arabic calligraphy &amp; spelling, and it looks right.</span>
                 </label>
 
                 <label class="check-item" data-check-row="1">
@@ -2909,7 +2909,7 @@
         if (!approved) {
           approveBtn.disabled = !allTicked || state.submitting;
           if (allTicked) {
-            approveHint.textContent = 'All 3 checked — tap below to lock your proof for cutting';
+            approveHint.textContent = 'All 3 checked. Tap below to lock your proof for workshop crafting.';
             approveHint.classList.add('is-ready');
           } else {
             approveHint.textContent = 'Check all 3 boxes above to unlock approval';
@@ -2922,21 +2922,21 @@
         {
           key: 'Inquiry',
           label: '1. Inquiry',
-          liveMsg: 'Order inquiry logged — Salma is preparing your frame proof and dimensions.',
+          liveMsg: 'Order inquiry logged. Salma is preparing your frame proof and dimensions.',
         },
         {
           key: 'Proof Sent',
           label: '2. Proof Sent',
-          liveMsg: 'Your frame proof is ready below — check Arabic spelling, size & finish, then approve.',
+          liveMsg: 'Your frame proof is ready below. Check Arabic spelling, size & finish, then approve.',
         },
         {
           key: 'Advance Paid',
           label: '3. Advance Paid',
-          liveMsg: 'Proof approved & 50% advance confirmed — queued next on our Chennai CNC router.',
+          liveMsg: 'Proof approved & 50% advance confirmed. Queued next in our Chennai workshop.',
         },
         {
           key: 'Cutting',
-          label: '4. CNC Cutting',
+          label: '4. Wood & Letter Cutting',
           liveMsg: 'Your 18mm HDHMR frame, charcoal felt & mirror gold acrylic are being CNC cut now.',
         },
         {
@@ -2947,7 +2947,7 @@
         {
           key: 'Dispatched',
           label: '6. Dispatched',
-          liveMsg: 'Packed in double-wall carton with corner foam and handed to courier — track below.',
+          liveMsg: 'Packed in double-wall carton with corner foam and handed to courier. Track below.',
         },
       ];
 
@@ -3070,7 +3070,7 @@
         const brand = String(state.settings.brand_name || 'Salma Designs');
         $('brandName').textContent = brand;
         $('footerBrand').textContent = `${brand} · Chennai`;
-        document.title = `Order ${order.id} Portal — ${brand}`;
+        document.title = `Order ${order.id} Portal | ${brand}`;
 
         const approved = isOrderApproved(order);
         const locked = isProofLocked(order, cad);
@@ -3090,6 +3090,7 @@
         renderTrackingBanner(order, cad);
 
         // Top Trust Bar
+        if ($('topTrustPills')) $('topTrustPills').hidden = false;
         $('topOrderId').textContent = order.id;
         const badge = $('topStatusBadge');
         badge.hidden = false;
@@ -3112,7 +3113,7 @@
           ? `Order ${order.id} is in ${order.stage}. Settle the remaining balance below for dispatch.`
           : (approved
             ? `Order ${order.id} is confirmed on our Chennai production board.`
-            : 'Verify details below so we start Chennai CNC cutting.');
+            : 'Check the details below so we can start crafting your frame in Chennai.');
 
         // Visual Proof Images
         const dayImg = $('proofImgDay');
@@ -3286,9 +3287,9 @@
             } else if (stageIdx === 4) {
               recHeadlineEl.textContent = '✓ Proof Approved — Your piece is in LED assembly & final check!';
             } else if (stageIdx === 3) {
-              recHeadlineEl.textContent = '✓ Proof Approved — Your piece is on our Chennai CNC router!';
+              recHeadlineEl.textContent = '✓ Proof Approved: Your frame is being crafted in Chennai!';
             } else {
-              recHeadlineEl.textContent = '✓ Proof Approved — Your piece is now queued for Chennai CNC cutting!';
+              recHeadlineEl.textContent = '✓ Proof Approved: Your frame is now queued in our Chennai workshop!';
             }
           }
           $('recOrderId').textContent = order.id;
@@ -3482,7 +3483,8 @@
         const prefill = (opts && opts.prefill) || '';
 
         applyBrandFromSettings();
-        $('topOrderId').textContent = 'SLM-—';
+        if ($('topTrustPills')) $('topTrustPills').hidden = true;
+        $('topOrderId').textContent = '';
         $('topStatusBadge').hidden = true;
         $('loadingState').hidden = true;
         $('proofApp').hidden = true;

@@ -147,18 +147,22 @@ def init_db(db_path: Optional[str] = None) -> str:
             )
 
             now = _now_iso()
+            today_d = datetime.date.today()
+
+            def _rel_date(days: int) -> str:
+                return (today_d + datetime.timedelta(days=days)).isoformat()
 
             # 1) Seed settings (insert missing keys only)
             default_settings = {
                 "brand_name": "Salma Designs",
                 "tagline": "Allah & Muhammad Wall Frames",
                 "hero_headline": "Allah & Muhammad Wall Frames",
-                "hero_subline": "Starts at ₹499 · Made in Chennai · Home Delivery",
+                "hero_subline": "Starts at ₹499 · Teak wood, dark felt & warm LED.",
                 "whatsapp": "919840000000",
                 "instagram": "@salmadesigns.chennai",
                 "facebook": "SalmaDesignsChennai",
                 "currency": "INR",
-                "announcement": "Starts at ₹499 · Most Frames Under ₹1,199 · Pay 50% UPI to Order",
+                "announcement": "Most Frames Under ₹1,199 · Free Chennai Delivery · 50% UPI",
                 "studio_pin": "1234",
                 "upi_id": "salmadesigns@okhdfcbank",
                 "upi_name": "Salma Designs Chennai",
@@ -206,7 +210,7 @@ def init_db(db_path: Optional[str] = None) -> str:
                         149,
                         "/images/allah-muhammad-pair.jpg?v=3",
                         "Most Loved",
-                        "Matching fluted teak frames, dark charcoal felt, and mirror gold Square Kufic.",
+                        "Matching fluted teak frames, dark charcoal felt, and classic mirror gold Arabic calligraphy.",
                         1,
                         2,
                         now,
@@ -579,9 +583,9 @@ def init_db(db_path: Optional[str] = None) -> str:
                         1499,
                         750,
                         "LED & Glue",
-                        "3000K warm COB halo, concealed plug wire down center. Deliver before Friday Maghrib.",
+                        "Warm LED glow, concealed plug wire down center. Deliver before Friday Maghrib.",
                         json.dumps({"template_id": "allah_muhammad_pair", "w_mm": 254, "h_mm": 254, "include_led": True, "led_power": "plug_in"}),
-                        "2026-04-14",
+                        _rel_date(2),
                         now,
                         now,
                     ),
@@ -604,7 +608,7 @@ def init_db(db_path: Optional[str] = None) -> str:
                         "Cutting",
                         "Cordless USB-C battery pack for apartment door (no wall socket outside). Flat 4B.",
                         json.dumps({"template_id": "custom_nameplate", "w_mm": 355, "h_mm": 203, "include_led": True, "led_power": "cordless", "flat_no": "FLAT 4B", "family_name": "IRFAN FAMILY"}),
-                        "2026-04-15",
+                        _rel_date(3),
                         now,
                         now,
                     ),
@@ -625,9 +629,9 @@ def init_db(db_path: Optional[str] = None) -> str:
                         1996,
                         1000,
                         "Advance Paid",
-                        "4 pieces for daughter's Nikah gift hamper. Include dogbone tight-fit walnut-stained bases.",
+                        "4 pieces for daughter's Nikah gift hamper. Include snug-fit walnut-stained wood bases.",
                         json.dumps({"template_id": "nikah_gift_stand", "w_mm": 152, "h_mm": 152, "qty": 4, "include_led": False, "dogbone": True}),
-                        "2026-04-18",
+                        _rel_date(5),
                         now,
                         now,
                     ),
@@ -648,9 +652,9 @@ def init_db(db_path: Optional[str] = None) -> str:
                         119,
                         0,
                         "Proof Sent",
-                        "Sent vector proof on WhatsApp for housewarming gift. Waiting 50% transfer.",
+                        "Sent frame proof on WhatsApp for housewarming gift. Waiting 50% DuitNow transfer.",
                         json.dumps({"template_id": "bismillah_foyer", "w_mm": 406, "h_mm": 203, "include_led": True, "led_power": "plug_in"}),
-                        "2026-04-20",
+                        _rel_date(7),
                         now,
                         now,
                     ),
@@ -690,8 +694,8 @@ def init_db(db_path: Optional[str] = None) -> str:
             # 5) Seed 3 saved usable remnants if empty
             if conn.execute("SELECT COUNT(*) FROM remnants").fetchone()[0] == 0:
                 seed_remnants = [
-                    ("18mm Green HDHMR", 1200, 480, 18, "SLM-0994", "Rack A - Slot 1", "Clean strip — fits 6× Nikah Gift Stands", now),
-                    ("9mm Charcoal PET Felt", 850, 420, 9, "SLM-0997", "Rack B - Flat", "Enough for 3× Bismillah Foyer centers", now),
+                    ("18mm Moisture-Proof Wood", 1200, 480, 18, "SLM-0994", "Rack A - Slot 1", "Clean strip: fits 6× Nikah Gift Stands", now),
+                    ("9mm Dark Acoustic Felt", 850, 420, 9, "SLM-0997", "Rack B - Flat", "Enough for 3× Bismillah Hall Frame centers", now),
                     ("3mm Mirror Gold Acrylic", 610, 340, 3, "SLM-0998", "Acrylic Sleeve 2", "Protective film intact on mirror face", now),
                 ]
                 conn.executemany(
@@ -703,126 +707,126 @@ def init_db(db_path: Optional[str] = None) -> str:
                     seed_remnants,
                 )
 
-            # 6) Seed 10 ready-to-post IG + FB launch posts/Reels (ZERO banned AI clichés)
+            # 6) Seed 10 ready-to-post IG + FB launch posts/Reels (warm everyday Indian English, zero jargon/cliches)
             if conn.execute("SELECT COUNT(*) FROM social_posts").fetchone()[0] == 0:
                 seed_social = [
                     (
-                        "Film-Peel ASMR: Allah & Muhammad Gold Mirror",
+                        "Protective Film Peel: Allah & Muhammad Gold Mirror",
                         "Instagram",
                         "Reel",
-                        "Wait for that protective film peel at 0:04.",
-                        "Fresh off our Chennai CNC router. 3mm mirror gold cast acrylic, cut face-down so the finish stays scratch-free, dropped straight into fluted teak and charcoal acoustic felt. DM 'PAIR' for the 2× 12\"×12\" set.",
-                        "#SalmaDesigns #IslamicWallArt #ChennaiHomes #AllahMuhammad #CNCWoodworking",
+                        "Wait for that mirror gold reveal at 0:04.",
+                        "Made fresh in our Royapettah workshop. Shiny mirror-gold Arabic letters set on soft dark felt inside warm teak wood frames. DM 'PAIR' for prices starting at ₹999.",
+                        "#SalmaDesigns #IslamicWallArt #ChennaiHomes #AllahMuhammad #ChennaiDecor",
                         "Ready",
-                        "2026-04-12",
+                        _rel_date(0),
                         "Allah & Muhammad Pair",
                         now,
                     ),
                     (
-                        "Lights-Off Reveal: 3000K COB Halo Glow",
+                        "Lights-Off Reveal: Warm Evening Wall Glow",
                         "Instagram",
                         "Reel",
-                        "Daylight teak by morning. Warm mosque glow after Maghrib.",
-                        "Zero harsh LED dots. We route a hidden 10.5mm channel inside the 18mm HDHMR backer so warm 3000K light washes softly across your living room wall. Plug-in or cordless USB-C available.",
+                        "Warm teak wood by morning. Soft mosque-like glow after Maghrib.",
+                        "No harsh glare or messy wires. A hidden warm yellow LED strip washes softly behind the frame across your living hall wall. Available in plug-in or cordless rechargeable.",
                         "#WarmLED #IslamicDecor #ChennaiInteriors #KualaLumpurHomes #HomeGlow",
                         "Ready",
-                        "2026-04-14",
+                        _rel_date(2),
                         "Allah & Muhammad Pair",
                         now,
                     ),
                     (
-                        "Nikah Gift at ₹499 That Stays on Their Desk",
+                        "Nikah Gift at ₹499 That Stays on Their Shelf",
                         "Instagram",
                         "Carousel",
                         "Skip the bouquet that fades by Monday.",
-                        "Our 6\"×6\" Nikah & Eid Gift Stand slots snugly into a solid wood base with an 8-point Rub el Hizb gold medallion. Packed in a clean gift box and ready to ship in 48 hours from Chennai.",
+                        "Our 6\"×6\" Nikah & Eid Gift Stand slots neatly into a solid wood base with gold Arabic calligraphy. Packed in a clean gift box and ready to ship in 48 hours from Chennai.",
                         "#NikahGift #MuslimWeddingIndia #EidGift #IslamicGifts #ChennaiGift",
                         "Ready",
-                        "2026-04-16",
+                        _rel_date(4),
                         "Nikah & Eid Gift Stand",
                         now,
                     ),
                     (
-                        "Apartment Door Upgrade: Cordless MasyaAllah Plaque",
+                        "Apartment Door Upgrade: Cordless MasyaAllah Nameplate",
                         "Facebook",
                         "Post",
                         "No wall socket near your main door? We solved that.",
-                        "Our 14\"×8\" MasyaAllah Entrance Plaque now comes with a rechargeable USB-C battery pack hidden behind the fluted teak wood. Hang it on two screws, tap the side switch, and welcome guests with warm light.",
+                        "Our 14\"×8\" MasyaAllah Family Nameplate comes with a hidden rechargeable battery light. Hang it on two screws, tap the side switch, and welcome guests with warm light.",
                         "#ChennaiApartments #EntranceNameplate #MasyaAllah #IndianHomes #DoorDecor",
                         "Ready",
-                        "2026-04-18",
+                        _rel_date(6),
                         "MasyaAllah Entrance Plaque",
                         now,
                     ),
                     (
-                        "Why We Mill a 1.0mm Alignment Pocket First",
+                        "Hand-Checked Every Letter Before Packing",
                         "Instagram",
                         "Reel",
-                        "Crooked calligraphy ruins good wood. Here is how we lock every stroke dead straight.",
-                        "Before a drop of glue touches the felt, our CNC mills a 1.0mm recessed alignment pocket plus a 3mm MDF stencil jig. Every Alif and Rub el Hizb star lands within 0.2mm tolerance.",
-                        "#BehindTheScenes #WoodshopChennai #SquareKufic #IslamicCalligraphy #MakerLife",
+                        "Every Arabic letter and dot is checked by hand before it leaves our bench.",
+                        "We cut every frame right here in Chennai instead of dropshipping. Each Arabic letter sits neatly in a recessed guide so nothing ever looks crooked on your wall.",
+                        "#BehindTheScenes #MadeInChennai #IslamicCalligraphy #ChennaiWorkshop #FamilyHome",
                         "Ready",
-                        "2026-04-20",
+                        _rel_date(8),
                         "Allah & Muhammad Pair",
                         now,
                     ),
                     (
-                        "Bismillah Foyer Frame: First Thing Guests See",
+                        "Bismillah Doorway Frame: First Blessing Guests See",
                         "Facebook",
                         "Post",
                         "Start every step through your front door with Bismillah.",
-                        "16\"×8\" horizontal plaque with fluted teak wings on both sides, dark acoustic felt in the center, and mirror gold Kufic geometry. Made to order in Chennai — 50% UPI advance, ships in 48 hrs.",
+                        "Clean horizontal Bismillah frame with warm teak wood borders, dark felt center, and bright gold lettering. Made to order in Chennai with 50% UPI advance and 48 hr delivery.",
                         "#Bismillah #HousewarmingGift #NewHomeChennai #IslamicArt #FoyerDecor",
                         "Ready",
-                        "2026-04-22",
+                        _rel_date(10),
                         "Bismillah Foyer Frame",
                         now,
                     ),
                     (
-                        "Housewarming Gift Guide for Muslim Families",
+                        "Housewarming Gift Guide Under ₹1,199",
                         "Instagram",
                         "Carousel",
-                        "3 pieces that actually belong in a modern living room.",
-                        "1) Allah & Muhammad Compact Pair (₹999, or ₹1,299 with warm LED). 2) Bismillah Hall Frame (₹899). 3) Nikah & Eid Gift Stand (₹499). All cut in-house from 18mm green HDHMR and real cast mirror acrylic.",
+                        "3 meaningful gifts that look right at home in any Chennai hall.",
+                        "1) Allah & Muhammad Compact Pair (₹999, or ₹1,299 with warm LED). 2) Bismillah Hall Frame (₹899). 3) Nikah & Eid Gift Stand (₹499). Made in Chennai and safe foam-packed.",
                         "#HousewarmingIndia #MuslimHomes #ChennaiShopping #IslamicHomeDecor #KLInteriors",
                         "Ready",
-                        "2026-04-24",
+                        _rel_date(12),
                         "Bismillah Hall Frame",
                         now,
                     ),
                     (
-                        "Zero-Waste Woodshop: Turning Offcuts into Gift Stands",
+                        "Zero-Waste Workshop: Leftover Wood Into ₹499 Gifts",
                         "Instagram",
                         "Reel",
-                        "Watch what happens to the leftover strip from a 4×8 HDHMR sheet.",
-                        "Instead of tossing good board, we nest 6\"×6\" Nikah Gift Stands into every remnant strip. Less scrap in the bin, sharper pricing for your family gifts.",
-                        "#ZeroWasteWoodshop #CNCNesting #MadeInChennai #SmallBusinessIndia #Woodcraft",
+                        "Nothing goes to waste in our Chennai workshop.",
+                        "Instead of throwing away good teak wood strips from large hall frames, we turn every clean leftover piece into ₹499 Nikah & Eid Gift Stands. Honest craft and fair prices.",
+                        "#ZeroWasteWorkshop #MadeInChennai #SmallBusinessIndia #Woodcraft #NikahGifts",
                         "Ready",
-                        "2026-04-26",
+                        _rel_date(14),
                         "Nikah & Eid Gift Stand",
                         now,
                     ),
                     (
-                        "Prayer Corner Glow: 24×36 Mihrab Wall Feature",
+                        "Prayer Corner Glow: Full Mihrab Wall Frame",
                         "Facebook",
                         "Post",
-                        "Turn one quiet wall at home into a calm prayer corner.",
-                        "Our custom 24\"×36\" Mihrab Wall Feature blends vertical fluted slats, sound-softening charcoal felt, and warm 3000K hidden backlighting. Message us your wall dimensions on WhatsApp for a free layout proof.",
-                        "#PrayerCorner #MusallaAtHome #MihrabWall #IslamicArchitecture #ChennaiDesign",
+                        "Turn one quiet wall at home into a peaceful prayer corner.",
+                        "Our tall 24\"×36\" Mihrab Wall Feature blends warm wood slats, soft dark felt, and gentle hidden warm lighting. Message us your wall size on WhatsApp for a free preview.",
+                        "#PrayerCorner #MusallaAtHome #MihrabWall #IslamicDecor #ChennaiDesign",
                         "Ready",
-                        "2026-04-28",
+                        _rel_date(16),
                         "Mihrab Wall Feature",
                         now,
                     ),
                     (
-                        "Chennai to Kuala Lumpur: Safe Flat-Pack Unboxing",
+                        "Chennai to Kuala Lumpur: Safe Foam-Packed Delivery",
                         "Instagram",
                         "Reel",
-                        "Corner foam, double-wall carton, and protective film still on.",
-                        "Shipping mirror gold acrylic across cities takes real packing. Every Salma Designs frame leaves our bench double-boxed with keyholes pre-cut and wall anchors inside.",
+                        "Corner foam, strong double box, and protective film still on.",
+                        "We pack every gold mirror frame like we are sending it to our own family. Thick foam corners, brass screws inside, and free replacement if anything gets damaged in transit.",
                         "#Unboxing #SalmaDesigns #ChennaiToKL #IslamicWallArt #SafeDelivery",
                         "Ready",
-                        "2026-04-30",
+                        _rel_date(18),
                         "Allah & Muhammad Pair",
                         now,
                     ),
@@ -976,12 +980,17 @@ def get_settings(db_path: Optional[str] = None) -> Dict[str, Any]:
 
 
 def sanitize_settings(settings: Dict[str, Any]) -> Dict[str, Any]:
-    """Return a public-safe settings copy that masks gemini_api_key and exposes gemini_configured."""
+    """Return a public-safe settings copy that masks gemini_api_key and never exposes plaintext studio_pin."""
     out = dict(settings)
     raw_key = str(out.get("gemini_api_key") or "").strip()
     env_key = str(os.environ.get("GEMINI_API_KEY") or "").strip()
     out["gemini_configured"] = bool(raw_key or env_key)
     out["gemini_api_key"] = ""
+    raw_pin = str(out.get("studio_pin") or "1234").strip() or "1234"
+    out["studio_pin_is_default"] = (raw_pin == "1234")
+    out["pin_is_custom"] = (raw_pin != "1234")
+    out["studio_pin_len"] = max(4, min(6, len(raw_pin)))
+    out["studio_pin"] = ""
     return out
 
 
@@ -1007,10 +1016,19 @@ def update_settings(updates: Dict[str, Any], db_path: Optional[str] = None) -> D
                     "ON CONFLICT(key) DO UPDATE SET value = ''"
                 )
             for k, v in updates.items():
-                if not k or v is None or k in ("gemini_configured", "clear_gemini_api_key"):
+                if not k or v is None or k in (
+                    "gemini_configured",
+                    "clear_gemini_api_key",
+                    "studio_pin_is_default",
+                    "pin_is_custom",
+                    "studio_pin_len",
+                ):
                     continue
                 if k == "gemini_api_key" and str(v).strip() == "" and not clear_gemini:
                     # Do not wipe an existing saved API key when a masked form submits blank
+                    continue
+                if k == "studio_pin" and str(v).strip() == "":
+                    # Never wipe an existing PIN when a masked form submits blank
                     continue
                 canon = alias_map.get(k, k)
                 conn.execute(
@@ -1757,8 +1775,8 @@ def get_radar(db_path: Optional[str] = None) -> Dict[str, Any]:
             alerts.append({
                 "severity": "high",
                 "type": "revision_reset",
-                "title": f"{oid} proof reset to Rev {o.get('proof_revision', 2)}",
-                "detail": f"{o.get('customer_name')} specs changed after approval — resend proof link before cutting.",
+                "title": f"{oid} proof updated (Rev {o.get('proof_revision', 2)})",
+                "detail": f"{o.get('customer_name')} specs changed after approval. Resend proof link before cutting.",
                 "order_id": oid,
                 "action_label": "Resend Proof",
             })
@@ -1771,10 +1789,10 @@ def get_radar(db_path: Optional[str] = None) -> Dict[str, Any]:
                 if days_left <= 2:
                     lbl = "Overdue" if days_left < 0 else ("Due today" if days_left == 0 else f"Due in {days_left}d")
                     alerts.append({
-                        "severity": "high",
+                        "severity": "high" if days_left <= 0 else "warn",
                         "type": "due_soon",
                         "title": f"{oid} · {lbl}",
-                        "detail": f"{o.get('customer_name')} — {o.get('product_name')} currently in {stage}.",
+                        "detail": f"{o.get('customer_name')} · {o.get('product_name')} ({stage}).",
                         "order_id": oid,
                         "action_label": "Open Order",
                     })
@@ -1782,11 +1800,13 @@ def get_radar(db_path: Optional[str] = None) -> Dict[str, Any]:
                 pass
 
         if stage in ("Inquiry", "Proof Sent"):
+            is_myr = str(o.get("currency") or "INR").upper() == "MYR"
+            pay_label = "50% DuitNow link" if is_myr else "50% UPI link"
             alerts.append({
                 "severity": "warn",
                 "type": "awaiting_proof",
                 "title": f"{oid} awaiting proof approval",
-                "detail": f"{o.get('customer_name')} ({o.get('city')}) — send proof & 50% UPI link.",
+                "detail": f"{o.get('customer_name')} ({o.get('city')}): send proof & {pay_label}.",
                 "order_id": oid,
                 "action_label": "Send Proof",
             })
@@ -1794,17 +1814,17 @@ def get_radar(db_path: Optional[str] = None) -> Dict[str, Any]:
             alerts.append({
                 "severity": "info",
                 "type": "ready_to_cut",
-                "title": f"{oid} paid — ready for CNC batch",
+                "title": f"{oid} paid · ready to cut",
                 "detail": f"{o.get('qty', 1)}× {o.get('product_name')} ({o.get('finish')}).",
                 "order_id": oid,
-                "action_label": "Batch Nest",
+                "action_label": "Open Cut File",
             })
         elif stage == "LED & Glue" and float(o.get("balance_due") or 0) > 0:
             curr_sym = "RM " if str(o.get("currency") or "INR").upper() == "MYR" else "₹"
             alerts.append({
                 "severity": "warn",
                 "type": "balance_pending",
-                "title": f"{oid} balance due before dispatch",
+                "title": f"{oid} balance due before delivery",
                 "detail": f"Collect {curr_sym}{o['balance_due']:.0f} from {o.get('customer_name')} before handover.",
                 "order_id": oid,
                 "action_label": "Collect Balance",
@@ -1824,8 +1844,8 @@ def get_radar(db_path: Optional[str] = None) -> Dict[str, Any]:
         alerts.append({
             "severity": "info",
             "type": "backup_needed",
-            "title": "No SQLite backup taken yet",
-            "detail": "Download a hot backup snapshot to protect your orders and inventory.",
+            "title": "Save your first studio backup",
+            "detail": "Download a safe backup file to keep your orders and stock protected.",
             "action_label": "Backup Now",
         })
 
@@ -1869,7 +1889,7 @@ def export_meta_catalog_csv(db_path: Optional[str] = None, base_url: str = "http
         slug = str(p.get("slug") or f"product-{p['id']}")
         pid_str = f"SLM-{p['id']}-{slug}"[:64]
         title = str(p.get("name") or "Islamic Wall Frame")
-        desc = str(p.get("description") or f"{title} ({p.get('size_label', '')}) — Made in Chennai.")
+        desc = str(p.get("description") or f"{title} ({p.get('size_label', '')}) · Made in Chennai.")
         price_inr = float(p.get("price_inr") or 1499.0)
         img = str(p.get("image_url") or "/images/allah-muhammad-pair.jpg")
         img_link = img if img.startswith("http") else f"{root}{img if img.startswith('/') else '/' + img}"
@@ -2419,6 +2439,14 @@ def delete_social_post(sid: int, db_path: Optional[str] = None) -> bool:
 # ---------------------------------------------------------------------------
 # Bootstrap Snapshot
 # ---------------------------------------------------------------------------
+
+def get_store_bootstrap(db_path: Optional[str] = None) -> Dict[str, Any]:
+    """Public storefront bootstrap: settings + active products only (zero customer PII)."""
+    return {
+        "settings": get_public_settings(db_path),
+        "products": list_products(db_path, active_only=True),
+    }
+
 
 def get_bootstrap(db_path: Optional[str] = None) -> Dict[str, Any]:
     return {

@@ -51,8 +51,13 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 86px;
   -webkit-text-size-adjust: 100%;
   background: var(--bg-cream);
+}
+
+section[id] {
+  scroll-margin-top: 86px;
 }
 
 body {
@@ -1653,7 +1658,9 @@ input:focus-visible {
 
 .np-pill[dir="rtl"] {
   font-family: var(--font-arabic);
-  font-size: 18px;
+  font-size: 20px;
+  line-height: 1.45;
+  padding: 4px 10px;
 }
 
 .np-pill.is-active {
@@ -1749,12 +1756,28 @@ input:focus-visible {
 }
 
 .np-wheel-wrap input[type="color"] {
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   border: 0;
   padding: 0;
   background: none;
   cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.np-wheel-wrap input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.np-wheel-wrap input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 50%;
+}
+
+.np-wheel-wrap input[type="color"]::-moz-color-swatch {
+  border: none;
+  border-radius: 50%;
 }
 
 .np-picker-copy {
@@ -2866,19 +2889,27 @@ input:focus-visible {
   min-width: 0;
 }
 
+.wall-thumb-block {
+  position: relative;
+}
+
 .wall-thumb-strip {
   display: flex;
   gap: 9px;
   overflow-x: auto;
-  padding: 2px 2px 8px;
+  padding: 2px 24px 8px 2px;
   scrollbar-width: thin;
   -webkit-overflow-scrolling: touch;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
 }
 
 .wall-thumb-btn {
   flex: 0 0 98px;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
   gap: 5px;
   padding: 5px;
   border-radius: 12px;
@@ -2901,16 +2932,18 @@ input:focus-visible {
 
 .wall-thumb-btn img {
   width: 100%;
+  height: 70px;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 8px;
   background: var(--bg-card);
+  flex-shrink: 0;
 }
 
-.wall-thumb-btn span {
+.wall-thumb-btn > span:last-child {
   font-size: 11px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.22;
   color: var(--ink);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -2925,17 +2958,30 @@ input:focus-visible {
 
 .wall-thumb-custom-swatch {
   width: 100%;
+  height: 70px;
   aspect-ratio: 4 / 3;
   border-radius: 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 1px;
   padding: 4px;
   border: 1.5px solid rgba(184, 138, 68, 0.7);
   text-align: center;
   overflow: hidden;
+  flex-shrink: 0;
+}
+
+.wall-thumb-custom-swatch em {
+  font-family: var(--font-arabic);
+  font-style: normal;
+  font-size: 10px;
+  line-height: 1.15;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .wall-thumb-custom-swatch small {
@@ -3125,16 +3171,17 @@ input:focus-visible {
   background: var(--bg-card);
 }
 
-/* Brass Range Slider */
+/* Brass Range Slider — generous 36px touch track with crisp 4px visual bar */
 .brass-range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 4px;
+  height: 36px;
   border-radius: var(--radius-pill);
-  background: rgba(27, 23, 20, 0.14);
+  background: linear-gradient(transparent 16px, rgba(27, 23, 20, 0.14) 16px, rgba(27, 23, 20, 0.14) 20px, transparent 20px);
   outline: none;
-  margin: 8px 0 4px;
+  margin: 0;
+  cursor: pointer;
 }
 
 .brass-range::-webkit-slider-thumb {
@@ -3584,6 +3631,13 @@ input:focus-visible {
   display: grid;
   grid-template-columns: 0.92fr 1.04fr 1.04fr;
   gap: 8px;
+  transition: transform 220ms var(--ease-smooth), opacity 200ms ease;
+}
+
+body.has-open-sheet .mobile-thumb-bar {
+  transform: translateY(110%);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .mobile-thumb-bar .btn {
@@ -3630,15 +3684,21 @@ input:focus-visible {
   height: 100dvh;
   background: var(--bg-cream);
   border-left: 1px solid var(--hairline);
-  box-shadow: -24px 0 64px rgba(18, 13, 9, 0.24);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
-  transition: transform 360ms var(--ease-smooth);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 360ms var(--ease-smooth), visibility 0s linear 360ms, box-shadow 240ms ease;
 }
 
 .config-drawer.is-open {
   transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  box-shadow: -24px 0 64px rgba(18, 13, 9, 0.24);
+  transition: transform 360ms var(--ease-smooth), visibility 0s linear 0s, box-shadow 240ms ease;
 }
 
 .drawer-header {
@@ -4166,13 +4226,13 @@ input:focus-visible {
 }
 
 .bag-item-remove {
-  width: 28px;
-  height: 28px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   color: var(--ink-muted);
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1;
   flex-shrink: 0;
   transition: background 160ms ease, color 160ms ease;
@@ -4869,15 +4929,20 @@ input:focus-visible {
   }
 
   .header-bag-btn {
-    min-height: 36px;
-    padding: 0 8px;
-    gap: 4px;
-    font-size: 11px;
+    display: none;
   }
 
-  .header-bag-btn svg {
-    width: 13px;
-    height: 13px;
+  .announcement-bar {
+    font-size: 9.5px;
+    letter-spacing: 0.01em;
+    padding: 7px 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  html {
+    scroll-padding-bottom: 84px;
   }
 
   .hero-actions .btn {

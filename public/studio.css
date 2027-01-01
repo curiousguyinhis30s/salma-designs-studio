@@ -4630,3 +4630,556 @@ body.is-pin-locked {
     grid-column: auto;
   }
 }
+
+/* ==========================================================================
+   TRACK 2 DAILY TOOLS — WA SMART PASTE, QUICK REPLIES, SHOP QR STANDEE & CUSTOMERS
+   ========================================================================== */
+
+/* Textarea matching custom .field-input craft */
+.field-textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-card);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  resize: vertical;
+  box-shadow: 0 1px 2px rgba(20, 17, 14, 0.03);
+  transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+
+.field-textarea:hover {
+  border-color: rgba(26, 23, 20, 0.28);
+}
+
+.field-textarea:focus {
+  outline: none;
+  border-color: var(--brass);
+  box-shadow: 0 0 0 3px var(--brass-ring);
+}
+
+/* 1. WhatsApp Smart-Paste Order Importer inside #orderModal */
+.wa-paste-box {
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(198, 151, 73, 0.42);
+  background: linear-gradient(180deg, #FFFDF8 0%, #FBF4E6 100%);
+  overflow: hidden;
+}
+
+.wa-paste-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.wa-paste-summary::-webkit-details-marker {
+  display: none;
+}
+
+.wa-paste-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wa-paste-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--whatsapp);
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.wa-paste-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.wa-paste-chevron {
+  color: var(--brass-deep);
+  font-size: 13px;
+  transition: transform 180ms var(--ease);
+}
+
+.wa-paste-box[open] .wa-paste-chevron {
+  transform: rotate(180deg);
+}
+
+.wa-paste-body {
+  padding: 0 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wa-paste-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wa-paste-status {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.wa-paste-status.is-filled {
+  color: var(--pass);
+  font-weight: 700;
+}
+
+.is-autofilled {
+  border-color: var(--pass) !important;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.2) !important;
+  background-color: #F4FDF7 !important;
+}
+
+/* 2. Tanglish + English WhatsApp Quick-Reply Center (#waRepliesModal) */
+.modal-sheet-wa {
+  max-width: 720px;
+}
+
+.wa-replies-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.wa-lang-switch {
+  border-color: rgba(18, 140, 74, 0.28);
+  background: #EFF8F3;
+}
+
+.wa-lang-switch button.active {
+  background: var(--whatsapp);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(18, 140, 74, 0.28);
+}
+
+.wa-target-select-wrap {
+  min-width: 220px;
+  flex: 0 1 270px;
+}
+
+.wa-replies-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+.wa-replies-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wa-reply-card {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.wa-reply-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wa-reply-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: #171512;
+  color: #F2D296;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.wa-reply-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.wa-reply-bubble {
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid rgba(18, 140, 74, 0.2);
+  border-left: 3px solid var(--whatsapp);
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink);
+  word-break: break-word;
+  flex: 1;
+}
+
+.wa-reply-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+/* 3. Share Your Shop Link & Printable Counter QR Standee (#shopShareCard) */
+.shop-share-card {
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, #FFFDF8 0%, #FAF3E3 100%);
+  border-color: rgba(198, 151, 73, 0.36);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 156px;
+  align-items: center;
+  gap: 18px;
+}
+
+.shop-share-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.shop-share-sub {
+  margin: -2px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.shop-url-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  border: 1px solid rgba(26, 23, 20, 0.14);
+  min-width: 0;
+}
+
+.shop-url-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  flex-shrink: 0;
+}
+
+.shop-url-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shop-share-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.shop-share-qr-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.shop-mini-qr-frame {
+  width: 138px;
+  height: 138px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(198, 151, 73, 0.55);
+  box-shadow: 0 8px 22px -12px rgba(20, 17, 14, 0.22);
+  display: grid;
+  place-items: center;
+}
+
+.shop-mini-qr-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.shop-mini-qr-caption {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brass-deep);
+  text-align: center;
+}
+
+/* 4. Customer List & Repeat-Buyer Tracker inside #tab-orders */
+.orders-view-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.orders-view-switch {
+  border-color: rgba(198, 151, 73, 0.35);
+  background: #F4EFE6;
+}
+
+.orders-view-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  min-height: 34px;
+}
+
+.orders-view-switch button.active {
+  background: #171512;
+  color: #F2D296;
+}
+
+.view-count-chip {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(198, 151, 73, 0.22);
+  color: inherit;
+}
+
+.orders-view-note {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.customer-list-panel {
+  margin-bottom: 18px;
+}
+
+.customer-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.customer-search-wrap {
+  min-width: 220px;
+  flex: 0 1 300px;
+}
+
+.customer-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.customer-card {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+
+.customer-card.is-repeat {
+  background: linear-gradient(180deg, #FFFDF8 0%, #FAF4E6 100%);
+  border-color: rgba(198, 151, 73, 0.48);
+}
+
+.customer-card-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.customer-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border-hairline);
+  flex-shrink: 0;
+  background: var(--bg-subtle);
+}
+
+.customer-identity {
+  min-width: 0;
+  flex: 1;
+}
+
+.customer-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.customer-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.repeat-buyer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #E2BA6F 0%, #C69749 100%);
+  color: #17130D;
+  border: 1px solid #AF7F32;
+}
+
+.customer-meta {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.customer-stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.customer-stat-cell {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-hairline);
+}
+
+.customer-stat-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+}
+
+.customer-stat-val {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.customer-last-frame {
+  font-size: 12px;
+  color: var(--ink-2);
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(23, 21, 18, 0.035);
+}
+
+.customer-last-frame strong {
+  color: var(--ink);
+}
+
+/* Responsive Track 2 Breakpoints */
+@media (max-width: 1180px) {
+  .customer-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .shop-share-card {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .shop-share-qr-panel {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+
+  .shop-mini-qr-frame {
+    width: 108px;
+    height: 108px;
+    flex-shrink: 0;
+  }
+
+  .shop-share-actions .btn {
+    width: 100%;
+  }
+
+  .wa-replies-grid,
+  .customer-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wa-target-select-wrap,
+  .customer-search-wrap {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .wa-reply-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .wa-paste-foot .btn {
+    width: 100%;
+  }
+
+  .orders-view-switch button {
+    min-height: 44px;
+  }
+}

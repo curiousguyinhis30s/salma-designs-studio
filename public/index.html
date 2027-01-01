@@ -47,6 +47,13 @@
           <button type="button" data-currency="INR" class="is-active" aria-pressed="true">INR ₹</button>
           <button type="button" data-currency="MYR" aria-pressed="false">MYR RM</button>
         </div>
+        <button type="button" id="headerBagBtn" class="header-bag-btn" aria-label="Open shopping bag">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 8h12l-1 12H7L6 8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span>Bag (<span id="headerBagCount">0</span>)</span>
+        </button>
         <a href="#" id="headerWaBtn" class="header-wa-btn" target="_blank" rel="noopener">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M20.5 11.8a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.2-4.3a8.5 8.5 0 1 1 15.8-4.4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
@@ -353,13 +360,18 @@
               </div>
 
               <div class="np-stage-actions-row">
-                <button type="button" class="np-download-btn" id="btnNpDownloadPng">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M4 18.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <span>Download Preview PNG</span>
-                </button>
-                <span class="np-stage-hint">Share PNG in your family WhatsApp group</span>
+                <div class="np-stage-btns">
+                  <button type="button" class="np-download-btn" id="btnNpDownloadPng">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M4 18.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Download Preview PNG</span>
+                  </button>
+                  <button type="button" class="np-door-btn" id="btnNpTryOnDoor">
+                    <span>Try on Real Door &rarr;</span>
+                  </button>
+                </div>
+                <span class="np-stage-hint">Share PNG or preview on a real door</span>
               </div>
             </div>
           </div>
@@ -544,9 +556,12 @@
 
             <div id="npFeedback" class="cfg-feedback" hidden></div>
 
-            <div class="np-cta-row">
-              <a href="#" id="btnNpWhatsApp" class="btn btn-pine" target="_blank" rel="noopener">Order on WhatsApp</a>
-              <button type="button" id="btnNpSave" class="btn btn-espresso">Book Order (50% UPI)</button>
+            <div class="np-cta-stack">
+              <div class="np-cta-row">
+                <button type="button" id="btnNpAddBag" class="btn btn-outline-espresso">+ Add to Bag</button>
+                <a href="#" id="btnNpWhatsApp" class="btn btn-pine" target="_blank" rel="noopener">Order on WhatsApp</a>
+              </div>
+              <button type="button" id="btnNpSave" class="btn btn-espresso btn-block">Book Order (50% UPI)</button>
             </div>
           </div>
         </div>
@@ -687,7 +702,10 @@
                 <div id="bundleFeedback" class="cfg-feedback" hidden></div>
 
                 <div class="bundle-cta-stack">
-                  <a href="#" id="btnBundleWhatsApp" class="btn btn-pine btn-block" target="_blank" rel="noopener">Order Combo on WhatsApp</a>
+                  <div class="bundle-cta-pair">
+                    <button type="button" id="btnBundleAddBag" class="btn btn-outline-espresso">+ Add to Bag</button>
+                    <a href="#" id="btnBundleWhatsApp" class="btn btn-pine" target="_blank" rel="noopener">Order on WhatsApp</a>
+                  </div>
                   <button type="button" id="btnBundleLock" class="btn btn-espresso btn-block">Book Combo (50% UPI)</button>
                 </div>
               </div>
@@ -697,24 +715,24 @@
       </div>
     </section>
 
-    <!-- UPGRADED "See It On Your Wall" Room Preview Studio -->
+    <!-- UPGRADED "See It On Your Wall" Real-Room Photo Preview 2.0 -->
     <section class="wall-section" id="wall-preview">
       <div class="container">
         <div class="wall-head">
           <div>
             <p class="eyebrow">
               <span class="eyebrow-rule" aria-hidden="true"></span>
-              <span>Room Preview</span>
+              <span>Real-Room Preview</span>
             </p>
             <h2 class="section-title">See It On Your Wall</h2>
           </div>
-          <p class="wall-intro">Pick your wall paint, upload your room photo, and save a picture.</p>
+          <p class="wall-intro">Try any frame or your custom nameplate in a real room, painted wall, or your own photo.</p>
         </div>
 
         <div class="wall-studio-card">
           <div class="wall-canvas-wrap">
-            <div class="wall-canvas is-halo-on" id="wallCanvas" style="--wall-color: #F4EFE6; --piece-scale: 56%;">
-              <img src="" alt="" class="wall-user-bg" id="wallUserBg" hidden>
+            <div class="wall-canvas is-halo-on is-photo-scene" id="wallCanvas" data-scene="living" style="--wall-color: #F4EFE6; --piece-scale: 48%; --anchor-x: 50%; --anchor-y: 34%;">
+              <img src="/images/room-blank-living.jpg" alt="Sunlit living room wall above a cream sofa" class="wall-user-bg" id="wallUserBg">
               <div class="wall-sunlight" aria-hidden="true"></div>
               <div class="wall-ambient-dim" aria-hidden="true"></div>
               <div class="wall-baseboard" aria-hidden="true"></div>
@@ -732,7 +750,7 @@
                   </div>
                 </div>
 
-                <!-- Clean floating frame preview for all designs -->
+                <!-- Clean floating frame preview for catalog designs -->
                 <div class="wall-single-unit" id="wallSingleUnit">
                   <div class="wall-halo" aria-hidden="true"></div>
                   <div class="wall-piece-frame">
@@ -744,14 +762,47 @@
                     >
                   </div>
                 </div>
+
+                <!-- Live Mirror of Buyer's Custom Family Nameplate -->
+                <div class="wall-nameplate-unit" id="wallNameplateUnit" data-shape="wood-star" data-font="bold-clean" hidden>
+                  <div class="wall-halo wall-np-halo" aria-hidden="true"></div>
+                  <div class="wall-np-mirror" id="wallNpPlaque" role="img" aria-label="Your custom family nameplate on wall">
+                    <div class="np-fluted-band" aria-hidden="true">
+                      <span class="np-star-crest">
+                        <svg viewBox="0 0 48 48" width="28" height="28" fill="none">
+                          <rect x="11" y="11" width="26" height="26" stroke="currentColor" stroke-width="1.8"/>
+                          <rect x="11" y="11" width="26" height="26" stroke="currentColor" stroke-width="1.8" transform="rotate(45 24 24)"/>
+                          <circle cx="24" cy="24" r="3.4" fill="currentColor"/>
+                        </svg>
+                      </span>
+                    </div>
+                    <div class="np-face">
+                      <div class="np-inner-border" aria-hidden="true"></div>
+                      <div class="np-blessing" id="wallNpBlessing" dir="rtl" lang="ar">ما شاء الله</div>
+                      <div class="np-rule" id="wallNpRule" aria-hidden="true"></div>
+                      <div class="np-flat" id="wallNpFlat">B-402</div>
+                      <div class="np-family" id="wallNpFamily">BAITUL RAHMAN</div>
+                      <div class="np-subtitle" id="wallNpSubtitle">As Allah Wills · Bless This Home</div>
+                    </div>
+                  </div>
+                  <div class="np-hanging-lower wall-np-lower" id="wallNpLower" hidden>
+                    <div class="np-chains" aria-hidden="true">
+                      <span class="np-chain-link"></span>
+                      <span class="np-chain-link"></span>
+                    </div>
+                    <div class="np-lower-bar">
+                      <span class="np-lower-flat" id="wallNpLowerFlat">B-402</span>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <div class="wall-stage-meta">
-                <span class="stage-readout" id="wallReadout">Compact ₹999 Pair · Medium · Warm LED ON</span>
+                <span class="stage-readout" id="wallReadout">Living Room · Compact ₹999 Pair · Warm LED ON</span>
                 <button type="button" class="reset-photo-btn" id="btnResetWallPhoto" hidden>Clear Photo</button>
               </div>
 
-              <!-- Realistic Furniture Scale Silhouettes -->
+              <!-- Realistic Furniture Scale Silhouettes (Painted Wall mode) -->
               <div class="wall-room-ref" id="wallRoomRef" data-ref="sofa" aria-hidden="true">
                 <!-- Sofa · 7 ft -->
                 <svg class="room-svg room-svg-sofa" viewBox="0 0 380 94" fill="none">
@@ -800,39 +851,53 @@
               </div>
             </div>
 
-            <!-- Visual Photo Thumbnail Strip for Top 14 Designs -->
+            <!-- Visual Photo Thumbnail Strip for Designs + Custom Nameplate -->
             <div class="wall-thumb-block">
               <div class="ctrl-label-row">
-                <span class="ctrl-label">Tap Any Design to Try On Wall</span>
+                <span class="ctrl-label">Tap Any Design or Your Custom Nameplate</span>
                 <span class="ctrl-value" id="wallPickedName">Compact ₹999 Pair</span>
               </div>
-              <div class="wall-thumb-strip" id="wallPiecePicker" role="group" aria-label="Choose a frame design to preview on wall">
-                <!-- Populated by store.js with real photos -->
+              <div class="wall-thumb-strip" id="wallPiecePicker" role="group" aria-label="Choose a frame design or your custom nameplate to preview on wall">
+                <!-- Populated by store.js with real photos + custom nameplate -->
               </div>
             </div>
           </div>
 
           <div class="wall-controls">
-            <!-- Furniture Scale -->
+            <!-- Real Room Scene Backdrops -->
             <div class="ctrl-block">
               <div class="ctrl-label-row">
-                <span class="ctrl-label">Room View</span>
-                <span class="ctrl-value" id="wallRoomRefLabel">Sofa · 7 ft</span>
+                <span class="ctrl-label">Real Room Backdrop</span>
+                <span class="ctrl-value" id="wallSceneLabel">Living Room</span>
               </div>
-              <div class="room-ref-pills" id="wallRoomRefGroup" role="group" aria-label="Furniture scale">
-                <button type="button" class="room-ref-pill is-active" data-ref="sofa">Sofa · 7 ft</button>
-                <button type="button" class="room-ref-pill" data-ref="console">Hall Table · 4 ft</button>
-                <button type="button" class="room-ref-pill" data-ref="door">Main Door · 3 ft</button>
+              <div class="wall-scene-grid" id="wallSceneGroup" role="group" aria-label="Room scene backdrop">
+                <button type="button" class="wall-scene-pill is-active" data-scene="living">Living Room</button>
+                <button type="button" class="wall-scene-pill" data-scene="door">Main Door</button>
+                <button type="button" class="wall-scene-pill" data-scene="painted">Painted Wall</button>
+                <button type="button" class="wall-scene-pill" data-scene="upload" id="btnSceneUpload">Upload Your Room</button>
               </div>
+              <input type="file" id="wallUploadInput" accept="image/*" hidden>
             </div>
 
-            <!-- Wall Paint Color + Upload Room Photo -->
-            <div class="ctrl-block">
-              <div class="ctrl-label-row">
-                <span class="ctrl-label">Wall Paint Color</span>
-                <span class="ctrl-value" id="wallToneName">Cream Wall</span>
+            <!-- Painted Wall Controls (shown when Painted Wall is active) -->
+            <div class="wall-painted-panel" id="wallPaintedPanel" hidden>
+              <div class="ctrl-block">
+                <div class="ctrl-label-row">
+                  <span class="ctrl-label">Furniture Scale</span>
+                  <span class="ctrl-value" id="wallRoomRefLabel">Sofa · 7 ft</span>
+                </div>
+                <div class="room-ref-pills" id="wallRoomRefGroup" role="group" aria-label="Furniture scale">
+                  <button type="button" class="room-ref-pill is-active" data-ref="sofa">Sofa · 7 ft</button>
+                  <button type="button" class="room-ref-pill" data-ref="console">Hall Table · 4 ft</button>
+                  <button type="button" class="room-ref-pill" data-ref="door">Main Door · 3 ft</button>
+                </div>
               </div>
-              <div class="wall-tone-row">
+
+              <div class="ctrl-block">
+                <div class="ctrl-label-row">
+                  <span class="ctrl-label">Wall Paint Color</span>
+                  <span class="ctrl-value" id="wallToneName">Cream Wall</span>
+                </div>
                 <div class="tone-swatches" role="group" aria-label="Wall paint colors">
                   <button type="button" class="tone-swatch is-active" data-tone="#F4EFE6" data-name="Cream Wall" aria-label="Cream Wall" title="Cream Wall" style="--swatch: #F4EFE6;"></button>
                   <button type="button" class="tone-swatch" data-tone="#E2D4BE" data-name="Beige Wall" aria-label="Beige Wall" title="Beige Wall" style="--swatch: #E2D4BE;"></button>
@@ -840,16 +905,18 @@
                   <button type="button" class="tone-swatch" data-tone="#CFD9CC" data-name="Mint Green" aria-label="Mint Green" title="Mint Green" style="--swatch: #CFD9CC;"></button>
                   <button type="button" class="tone-swatch" data-tone="#2B2520" data-name="Dark Wall" aria-label="Dark Wall" title="Dark Wall" style="--swatch: #2B2520;"></button>
                 </div>
-
-                <label class="upload-wall-btn" for="wallUploadInput">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M4 17v1.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                  </svg>
-                  <span>Upload Your Room Photo</span>
-                  <input type="file" id="wallUploadInput" accept="image/*" hidden>
-                </label>
               </div>
+            </div>
+
+            <!-- Upload Helper Row (shown when Upload Your Room is active) -->
+            <div class="wall-upload-row" id="wallUploadRow" hidden>
+              <label class="upload-wall-btn" for="wallUploadInput">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4 17v1.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <span>Choose Another Room Photo</span>
+              </label>
             </div>
 
             <!-- Size Slider -->
@@ -982,6 +1049,48 @@
         </div>
       </div>
     </section>
+    <!-- Human Founder Section: Made by Salma in Chennai -->
+    <section class="workshop-section" id="workshop-story">
+      <div class="container workshop-grid">
+        <figure class="workshop-media">
+          <div class="workshop-frame">
+            <img
+              src="/images/salma-workshop-chennai.jpg"
+              alt="Salma Designs Chennai workshop bench with fluted teak wood, dark felt, mirror gold acrylic letters, brass caliper, and corner-foam shipping box"
+              width="1152"
+              height="864"
+              loading="lazy"
+            >
+          </div>
+        </figure>
+
+        <div class="workshop-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            <span>Our Chennai Workshop</span>
+          </p>
+          <h2 class="section-title">Made by Salma in Chennai</h2>
+          <p class="workshop-text">
+            Every frame is CNC-cut right here in our Chennai workshop—never dropshipped. We check every Arabic letter and dot by hand, test the warm light, and pack it in corner foam before sending.
+          </p>
+
+          <ul class="workshop-chips" aria-label="Workshop guarantees">
+            <li>Chennai Pickup or Porter</li>
+            <li>50% UPI to Start</li>
+            <li>Direct WhatsApp with Salma</li>
+          </ul>
+
+          <div class="workshop-cta">
+            <a href="#" id="workshopWaBtn" class="btn btn-pine" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20.5 11.8a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.2-4.3a8.5 8.5 0 1 1 15.8-4.4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              </svg>
+              <span>Chat with Salma on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Quiet Storefront Footer (Salma Login lives cleanly here) -->
@@ -1001,8 +1110,11 @@
 
   <!-- Sticky Mobile Thumb Bar (< 768px) -->
   <div class="mobile-thumb-bar">
-    <a href="#collection" class="btn btn-outline-espresso">See Designs</a>
-    <a href="#" id="mobileWaBtn" class="btn btn-pine" target="_blank" rel="noopener">WhatsApp Us</a>
+    <a href="#collection" class="btn btn-outline-espresso">Designs</a>
+    <button type="button" id="mobileBagBtn" class="btn btn-espresso mobile-bag-btn" aria-label="Open shopping bag">
+      <span>Bag (<span id="mobileBagCount">0</span>)</span>
+    </button>
+    <a href="#" id="mobileWaBtn" class="btn btn-pine" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 
   <!-- Slide-Over 100dvh Order Drawer -->
@@ -1132,11 +1244,145 @@
     </div>
 
     <!-- Safe-Area Sticky Footer -->
-    <div class="drawer-footer">
-      <a href="#" id="btnOrderWa" class="btn btn-pine btn-block" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <div class="drawer-footer drawer-footer-stacked">
+      <div class="drawer-footer-pair">
+        <button type="button" id="btnDrawerAddBag" class="btn btn-outline-espresso">+ Add to Bag</button>
+        <a href="#" id="btnOrderWa" class="btn btn-pine" target="_blank" rel="noopener">Order on WhatsApp</a>
+      </div>
       <button type="button" id="btnSaveRequest" class="btn btn-espresso btn-block">Book Order (50% UPI)</button>
     </div>
   </aside>
+
+  <!-- Slide-Over 100dvh Multi-Item Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="bagBackdrop" aria-hidden="true"></div>
+  <aside class="config-drawer bag-drawer" id="bagDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bagDrawerTitle">
+    <div class="drawer-header">
+      <div class="drawer-head-text">
+        <h2 class="drawer-title" id="bagDrawerTitle">Your Bag</h2>
+        <div class="drawer-size" id="bagHeaderMeta">0 items · Add 2+ frames to save ₹200</div>
+      </div>
+      <button type="button" class="drawer-close" id="bagClose" aria-label="Close shopping bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Free Chennai Delivery Progress Bar + Auto Multi-Frame Nudge -->
+    <div class="bag-progress-band" id="bagProgressBand">
+      <div class="bag-progress-head">
+        <span id="bagDeliveryText">Add ₹1,499 more for Free Chennai Delivery</span>
+        <span class="bag-progress-pct" id="bagDeliveryPct">0%</span>
+      </div>
+      <div class="bag-progress-track" aria-hidden="true">
+        <div class="bag-progress-fill" id="bagDeliveryFill" style="width: 0%;"></div>
+      </div>
+      <div class="bag-savings-banner" id="bagSavingsBanner">
+        Add 2+ frames to get -₹200 Multi-Frame Savings automatically
+      </div>
+    </div>
+
+    <!-- Scrollable Bag Items + Customer Form -->
+    <div class="drawer-scroll bag-scroll" id="bagScroll">
+      <div class="bag-empty" id="bagEmpty">
+        <p class="bag-empty-title">Your bag is empty</p>
+        <p class="bag-empty-sub">Pick any frame, combo, or custom door nameplate to start.</p>
+        <button type="button" id="btnBagBrowse" class="btn btn-espresso">See Wall Frames</button>
+      </div>
+
+      <div class="bag-items" id="bagItems" hidden></div>
+
+      <div class="bag-checkout-form" id="bagCheckoutForm" hidden>
+        <div class="cfg-section cfg-form-grid">
+          <div class="field-group">
+            <label class="cfg-label" for="bagCustomer">Your Name</label>
+            <input type="text" id="bagCustomer" class="field-input" placeholder="e.g. Ayesha">
+          </div>
+          <div class="field-group">
+            <label class="cfg-label" for="bagArea">Area / City</label>
+            <input type="text" id="bagArea" class="field-input" placeholder="e.g. Anna Nagar, Chennai">
+          </div>
+        </div>
+
+        <div class="cfg-section">
+          <label class="cfg-label" for="bagPhone">WhatsApp Number</label>
+          <input type="tel" id="bagPhone" class="field-input" placeholder="+91 98400 00000">
+        </div>
+
+        <div class="summary-card bag-summary-card">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="bagSubtotal">₹0</strong>
+          </div>
+          <div class="summary-row is-saving" id="bagDiscountRow" hidden>
+            <span>Multi-Frame Savings</span>
+            <strong id="bagDiscount">-₹200</strong>
+          </div>
+          <div class="summary-row">
+            <span>Chennai Delivery</span>
+            <strong id="bagDeliveryStatus">Standard</strong>
+          </div>
+          <div class="summary-row is-bundle-final">
+            <span>Final Total</span>
+            <strong id="bagFinalTotal">₹0</strong>
+          </div>
+          <div class="summary-row is-accent">
+            <span id="bagAdvanceLabel">50% UPI Advance</span>
+            <strong id="bagAdvance">₹0</strong>
+          </div>
+        </div>
+
+        <div id="bagFeedback" class="cfg-feedback" hidden></div>
+      </div>
+    </div>
+
+    <!-- Safe-Area Bag Footer -->
+    <div class="drawer-footer bag-footer" id="bagFooter" hidden>
+      <button type="button" id="btnBagBook" class="btn btn-espresso btn-block">Book Bag &amp; Pay 50% UPI &rarr;</button>
+      <a href="#" id="btnBagWhatsApp" class="btn btn-pine btn-block" target="_blank" rel="noopener">Send Bag on WhatsApp</a>
+    </div>
+  </aside>
+
+  <!-- Instant Self-Serve Order Confirmation Sheet -> Live UPI QR -->
+  <div class="modal-backdrop" id="orderBookedBackdrop" aria-hidden="true"></div>
+  <div class="booked-modal" id="orderBookedModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bookedTitle">
+    <button type="button" class="booked-close-x" id="bookedCloseX" aria-label="Close confirmation">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="booked-check" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+        <path d="M5 12.5L9.8 17.3L19.5 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <h2 class="booked-title" id="bookedTitle">Order #SLM-0001 Booked!</h2>
+    <p class="booked-sub">Scan the live UPI QR on the next screen to start workshop cutting.</p>
+
+    <div class="booked-summary-box">
+      <div class="booked-item-line" id="bookedSummary">Allah &amp; Muhammad Compact Pair</div>
+      <div class="summary-row">
+        <span>Total Price</span>
+        <strong id="bookedTotal">₹999</strong>
+      </div>
+      <div class="summary-row is-accent">
+        <span id="bookedAdvanceLabel">50% Advance</span>
+        <strong id="bookedAdvance">₹500</strong>
+      </div>
+    </div>
+
+    <div class="booked-actions">
+      <a href="/proof" id="btnBookedPayUpi" class="btn btn-pine btn-block booked-primary-btn">
+        Pay 50% UPI Advance Now (Scan QR) &rarr;
+      </a>
+      <a href="#" id="btnBookedWhatsApp" class="btn btn-outline-espresso btn-block" target="_blank" rel="noopener">
+        Send Order on WhatsApp
+      </a>
+      <button type="button" id="btnBookedClose" class="booked-continue-btn">Continue Browsing</button>
+    </div>
+  </div>
 
   <div class="toast" id="storeToast" role="status" aria-live="polite"></div>
   <script src="/store.js" defer></script>

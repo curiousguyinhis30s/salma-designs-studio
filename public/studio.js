@@ -142,6 +142,9 @@
     remnants: [],
     social_posts: [],
     socialFilter: 'All',
+    ordersView: 'board',
+    customerSearch: '',
+    waReplyLang: 'en',
     pinBuffer: '',
     cncProMode: false,
     cncOrderId: null,
@@ -599,6 +602,7 @@
     renderOverview();
     renderCmsProducts();
     renderKanban();
+    renderCustomerList();
     if (state.cncData) renderCncBom(state.cncData.bom);
   }
 
@@ -646,6 +650,33 @@
     const topOrder = state.orders.find((o) => (o.stage || o.status) !== 'Dispatched') || state.orders[0];
 
     items.push(
+      {
+        group: 'Quick Tasks',
+        title: 'Open WhatsApp Quick Replies (English & Tanglish)',
+        sub: '6 instant Chennai replies with your live website & UPI ID',
+        badge: 'Replies',
+        keywords: 'whatsapp replies tanglish english copy price list proof balance',
+        run: () => openWaRepliesModal()
+      },
+      {
+        group: 'Quick Tasks',
+        title: 'Download Shop QR Standee (PNG)',
+        sub: 'Printable A5/A4 counter QR poster for pop-ups & shop desk',
+        badge: 'QR PNG',
+        keywords: 'qr standee poster print counter shop link share png',
+        run: () => downloadShopQrStandeePng()
+      },
+      {
+        group: 'Quick Tasks',
+        title: 'Open Customer List & Repeat Buyers',
+        sub: 'See every customer, total spent & repeat buyer offers',
+        badge: 'Buyers',
+        keywords: 'customer list repeat buyers history whatsapp offer',
+        run: () => {
+          switchTab('orders');
+          setOrdersView('customers');
+        }
+      },
       {
         group: 'Quick Tasks',
         title: 'Take a New Customer Order',
@@ -1568,6 +1599,822 @@
 
     updateRailCounters();
     renderBulkQuoter();
+    renderShopShareCard();
+  }
+
+  /* ------------------------------------------------------------------------
+     TRACK 2 TOOLS:
+     A. SHARE SHOP LINK & PRINTABLE COUNTER QR STANDEE (#shopShareCard)
+     B. TANGLISH + ENGLISH WHATSAPP QUICK-REPLY CENTER (#waRepliesModal)
+     C. WHATSAPP SMART-PASTE ORDER IMPORTER (#ordWaPaste)
+     D. CUSTOMER LIST & REPEAT-BUYER TRACKER (#customerListPanel)
+     ------------------------------------------------------------------------ */
+  function buildQrSvg(text, darkColor = '#171512', bgColor = '#FFFFFF') {
+    const qr = generateQrMatrix(text);
+    const n = qr.size;
+    const quiet = 2;
+    const total = n + quiet * 2;
+    let d = '';
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (qr.modules[r][c] === 1) {
+          d += `M${c + quiet},${r + quiet}h1v1h-1z`;
+        }
+      }
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" role="img" aria-label="Scannable QR code for Salma Designs shop"><rect width="${total}" height="${total}" fill="${bgColor}"/><path d="${d}" fill="${darkColor}"/></svg>`;
+  }
+
+  function formatDisplayWhatsapp(rawNum) {
+    const d = cleanPhone(rawNum || '919840000000');
+    if (d.startsWith('91') && d.length === 12) {
+      return `+91 ${d.slice(2, 7)} ${d.slice(7)}`;
+    }
+    if (d.startsWith('60') && d.length >= 11) {
+      return `+60 ${d.slice(2, 4)}-${d.slice(4, 8)} ${d.slice(8)}`;
+    }
+    return d ? `+${d}` : '+91 98400 00000';
+  }
+
+  function renderShopShareCard() {
+    const origin = window.location.origin;
+    const urlText = $('shopLiveUrlText');
+    if (urlText) urlText.textContent = origin;
+
+    const shareWa = $('btnShareShopWa');
+    if (shareWa) {
+      const msg = `Assalamu Alaikum! Browse all 19 Salma Designs Chennai frames (Allah & Muhammad pairs from ₹999, custom door nameplates & warm LED frames) here: ${origin}`;
+      shareWa.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+
+    const qrWrap = $('shopMiniQrWrap');
+    if (qrWrap) {
+      qrWrap.innerHTML = buildQrSvg(`${origin}/`, '#171512', '#FFFFFF');
+    }
+  }
+
+  async function downloadShopQrStandeePng() {
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      const W = 1080;
+      const H = 1520;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      const origin = window.location.origin;
+      const qr = generateQrMatrix(`${origin}/`);
+      const waPretty = formatDisplayWhatsapp(state.settings.whatsapp_number || state.settings.whatsapp || '919840000000');
+      const igHandle = (state.settings.instagram_handle || state.settings.instagram || '@salmadesigns.chennai').trim() || '@salmadesigns.chennai';
+
+      // 1. Warm Cream Paper Background
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#FCF8F0');
+      bgGrad.addColorStop(1, '#F5ECE0');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Double brushed-brass poster border
+      ctx.strokeStyle = '#C69749';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+      ctx.strokeStyle = 'rgba(198, 151, 73, 0.38)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+
+      // 2. Deep Espresso Top Arch Header
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(44, 44);
+      ctx.lineTo(W - 44, 44);
+      ctx.lineTo(W - 44, 330);
+      ctx.quadraticCurveTo(W / 2, 448, 44, 330);
+      ctx.closePath();
+      const archGrad = ctx.createLinearGradient(0, 44, 0, 420);
+      archGrad.addColorStop(0, '#1B1713');
+      archGrad.addColorStop(1, '#110E0B');
+      ctx.fillStyle = archGrad;
+      ctx.fill();
+      ctx.strokeStyle = '#C69749';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.restore();
+
+      // Subtle inner gold mihrab arch motif in header
+      ctx.save();
+      ctx.strokeStyle = 'rgba(223, 183, 107, 0.38)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 42, 134);
+      ctx.lineTo(W / 2 - 42, 104);
+      ctx.arc(W / 2, 104, 42, Math.PI, 0, false);
+      ctx.lineTo(W / 2 + 42, 134);
+      ctx.stroke();
+      ctx.strokeStyle = '#DFB76B';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 22, 134);
+      ctx.lineTo(W / 2 - 22, 108);
+      ctx.arc(W / 2, 108, 22, Math.PI, 0, false);
+      ctx.lineTo(W / 2 + 22, 134);
+      ctx.stroke();
+      ctx.restore();
+
+      // Brand title
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#FAF6EE';
+      ctx.font = '600 66px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('Salma Designs · Chennai', W / 2, 152);
+
+      // Gold hairline rule
+      ctx.fillStyle = '#DFB76B';
+      ctx.fillRect(W / 2 - 110, 232, 220, 3);
+
+      // Subtitle ribbon
+      ctx.fillStyle = '#F2D296';
+      ctx.font = '600 26px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.fillText('Allah & Muhammad Wall Frames · Starts at ₹499', W / 2, 254);
+
+      // 3. Center Elevated Scannable QR Plaque
+      const cardSize = 576;
+      const cardX = Math.round((W - cardSize) / 2);
+      const cardY = 442;
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(20, 15, 10, 0.16)';
+      ctx.shadowBlur = 44;
+      ctx.shadowOffsetY = 18;
+      drawRoundedRect(ctx, cardX, cardY, cardSize, cardSize, 32);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.restore();
+
+      drawRoundedRect(ctx, cardX, cardY, cardSize, cardSize, 32);
+      ctx.strokeStyle = '#C69749';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // High-contrast integer-snapped QR modules with clean quiet zone
+      const qrPad = 48;
+      const avail = cardSize - qrPad * 2;
+      const modPx = Math.floor(avail / qr.size);
+      const drawnSize = modPx * qr.size;
+      const qrOriginX = cardX + Math.floor((cardSize - drawnSize) / 2);
+      const qrOriginY = cardY + Math.floor((cardSize - drawnSize) / 2);
+
+      ctx.fillStyle = '#14110E';
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.modules[r][c] === 1) {
+            ctx.fillRect(qrOriginX + c * modPx, qrOriginY + r * modPx, modPx, modPx);
+          }
+        }
+      }
+
+      // 4. Crisp Callout Below QR
+      drawBrassPricePill(ctx, 'POINT PHONE CAMERA HERE', W / 2, cardY + cardSize + 34, 21, true);
+
+      ctx.fillStyle = '#171512';
+      ctx.font = '600 44px "Cormorant Garamond", Georgia, serif';
+      drawWrappedText(
+        ctx,
+        'Scan to See All 19 Designs & Make Your Custom Door Nameplate',
+        W / 2,
+        cardY + cardSize + 106,
+        W - 180,
+        52,
+        'center'
+      );
+
+      ctx.fillStyle = '#6A6258';
+      ctx.font = '600 21px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('18mm Wood · Mirror Gold Acrylic · Warm 3000K LED · Chennai', W / 2, cardY + cardSize + 234);
+
+      // 5. Deep Espresso Footer Contact Band
+      const footH = 190;
+      const footY = H - 44 - footH;
+      drawRoundedRect(ctx, 68, footY, W - 136, footH, 22);
+      ctx.fillStyle = '#171512';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(223, 183, 107, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#C69749';
+      ctx.font = '600 18px "JetBrains Mono", monospace';
+      ctx.fillText('WHATSAPP ORDERS & FREE WALL SIZING', W / 2, footY + 26);
+
+      ctx.fillStyle = '#FAF6EE';
+      ctx.font = '700 34px "JetBrains Mono", monospace';
+      ctx.fillText(`${waPretty}   ·   ${igHandle}`, W / 2, footY + 66, W - 190);
+
+      ctx.fillStyle = '#B8AFA3';
+      ctx.font = '500 21px "JetBrains Mono", monospace';
+      ctx.fillText(origin, W / 2, footY + 126, W - 190);
+
+      ctx.textAlign = 'left';
+      downloadCanvasPng(canvas, 'salma-shop-qr-standee.png');
+      showToast('Downloaded salma-shop-qr-standee.png — ready to print!', 'emerald');
+    } catch (err) {
+      showToast(`QR Standee export failed: ${err.message}`);
+    }
+  }
+
+  /* --- B. Tanglish + English WhatsApp Quick-Reply Center --- */
+  function getWaReplyTemplates() {
+    const origin = window.location.origin;
+    const upiId = (state.settings.upi_id || 'salmadesigns@okhdfcbank').trim();
+    const waPretty = formatDisplayWhatsapp(state.settings.whatsapp_number || state.settings.whatsapp || '919840000000');
+
+    return [
+      {
+        id: 'welcome',
+        title: 'Price List & Welcome',
+        en: `Assalamu Alaikum! Welcome to Salma Designs Chennai. Frames start at ₹499 (Allah & Muhammad pairs from ₹999). See all 19 designs here: ${origin}`,
+        tanglish: `Assalamu Alaikum! Salma Designs Chennai la irundhu. Frames ₹499 la start aagudhu (Allah & Muhammad pair ₹999). Ella 19 designs inga paarunga: ${origin}`
+      },
+      {
+        id: 'wall_photo',
+        title: 'Ask for Wall Photo',
+        en: 'Send a quick photo of your wall or door — Salma will suggest the best size & color for free!',
+        tanglish: 'Unga wall illa main door oda oru chinna photo anuppunga — best size & color free ah suggest panren!'
+      },
+      {
+        id: 'proof_upi',
+        title: 'Send Proof & 50% UPI',
+        en: `Your design preview is ready! Please check the Arabic spelling & scan the 50% UPI QR (${upiId}) to start cutting: ${origin}/proof`,
+        tanglish: `Unga frame design ready aayiduchu! Arabic spelling check pannitu, 50% UPI QR (${upiId}) scan panni confirm pannunga: ${origin}/proof`
+      },
+      {
+        id: 'ready_balance',
+        title: 'Frame Ready — Pay Balance',
+        en: `Alhamdulillah, your frame is ready and tested! Here is your photo. Please send the remaining 50% balance (UPI: ${upiId}) so we can book Porter today.`,
+        tanglish: `Alhamdulillah, unga frame super ah ready aayiduchu! Photo anuppirukken. Balance 50% UPI (${upiId}) pannunga, innaikke Porter book panniduvom.`
+      },
+      {
+        id: 'dispatched',
+        title: 'Dispatched + 360° Unboxing Tip',
+        en: 'Your Salma Designs frame is on the way! Tip: please take a quick 360° video while opening the sealed box for our free breakage guarantee.',
+        tanglish: 'Unga frame dispatch aayiduchu! Box open pannumbodhu oru chinna video eduthukkonga — damage irundha free replacement kuduppom.'
+      },
+      {
+        id: 'review_gift',
+        title: 'Thank You + ₹250 Review Gift',
+        en: `Hope your family loves it! Share a 10-second evening LED video on WhatsApp (${waPretty}) and get ₹250 off your next frame or Nikah gift.`,
+        tanglish: `Frame unga veetla super ah irukkum nu nenaikiren! Evening light pottu oru 10-sec video WhatsApp (${waPretty}) la anuppunga — next order ku ₹250 OFF!`
+      }
+    ];
+  }
+
+  function populateWaReplyCustomers() {
+    const sel = $('waReplyCustomerSelect');
+    if (!sel) return;
+    const prevVal = sel.value;
+    const seen = new Set();
+    const opts = ['<option value="">Any Customer (Pick in WhatsApp)</option>'];
+    (state.orders || []).forEach((o) => {
+      const digits = cleanPhone(o.phone);
+      if (!digits || digits.length < 7 || seen.has(digits)) return;
+      seen.add(digits);
+      const cust = o.customer || o.customer_name || 'Customer';
+      opts.push(`<option value="${escapeAttr(digits)}">${escapeHtml(cust)} · ${escapeHtml(o.phone)}</option>`);
+    });
+    sel.innerHTML = opts.join('');
+    if (prevVal && Array.from(sel.options).some((o) => o.value === prevVal)) {
+      sel.value = prevVal;
+    }
+  }
+
+  function renderWaRepliesList() {
+    const list = $('waRepliesList');
+    if (!list) return;
+    const lang = state.waReplyLang === 'tanglish' ? 'tanglish' : 'en';
+    const targetPhone = $('waReplyCustomerSelect') ? cleanPhone($('waReplyCustomerSelect').value) : '';
+    const origin = window.location.origin;
+    const upiId = (state.settings.upi_id || 'salmadesigns@okhdfcbank').trim();
+    const waPretty = formatDisplayWhatsapp(state.settings.whatsapp_number || state.settings.whatsapp || '919840000000');
+
+    const metaBar = $('waRepliesMetaBar');
+    if (metaBar) {
+      metaBar.innerHTML = `
+        <span><strong>Shop:</strong> <span class="mono">${escapeHtml(origin)}</span></span>
+        <span>·</span>
+        <span><strong>UPI:</strong> <span class="mono">${escapeHtml(upiId)}</span></span>
+        <span>·</span>
+        <span><strong>WhatsApp:</strong> <span class="mono">${escapeHtml(waPretty)}</span></span>
+      `;
+    }
+
+    const items = getWaReplyTemplates();
+    list.innerHTML = items.map((item, idx) => {
+      const text = item[lang];
+      const waHref = targetPhone
+        ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      return `
+        <article class="wa-reply-card">
+          <div class="wa-reply-head">
+            <span class="wa-reply-num">${idx + 1}</span>
+            <span class="wa-reply-title">${escapeHtml(item.title)}</span>
+          </div>
+          <div class="wa-reply-bubble">${escapeHtml(text)}</div>
+          <div class="wa-reply-actions">
+            <button type="button" class="btn btn-outline btn-sm" data-wa-reply-copy="${idx}">Copy Message</button>
+            <a href="${escapeAttr(waHref)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">Open WhatsApp</a>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    list.querySelectorAll('[data-wa-reply-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const it = items[Number(btn.dataset.waReplyCopy)];
+        if (!it) return;
+        copyToClipboard(it[lang], `Copied "${it.title}" reply!`);
+      });
+    });
+  }
+
+  function openWaRepliesModal() {
+    populateWaReplyCustomers();
+    renderWaRepliesList();
+    if ($('waRepliesModal')) $('waRepliesModal').classList.add('open');
+  }
+
+  /* --- C. WhatsApp Smart-Paste Order Importer --- */
+  const KNOWN_AREAS = [
+    'Anna Nagar', 'Besant Nagar', 'Kuala Lumpur', 'Petaling Jaya', 'Subang Jaya',
+    'Johor Bahru', 'Mont Kiara', 'Shah Alam', 'Sholinganallur', 'Thiruvanmiyur',
+    'Thoraipakkam', 'Nungambakkam', 'Kodambakkam', 'Royapettah', 'Vadapalani',
+    'Velachery', 'Triplicane', 'Mogappair', 'Chromepet', 'Pallavaram',
+    'Damansara', 'Tambaram', 'Perambur', 'Alwarpet', 'Mylapore', 'Kilpauk',
+    'T. Nagar', 'T Nagar', 'Chennai', 'Adyar', 'Porur', 'Guindy', 'Egmore',
+    'Bangsar', 'Selangor', 'Penang', 'Ampang', 'Cheras', 'Malaysia',
+    'Bengaluru', 'Bangalore', 'Hyderabad', 'Coimbatore', 'Madurai', 'Trichy',
+    'Mumbai', 'Delhi', 'OMR', 'ECR'
+  ];
+
+  function toCleanTitleCase(str) {
+    return String(str || '')
+      .trim()
+      .replace(/\s+/g, ' ')
+      .split(' ')
+      .map((w) => (w.length > 1 && w === w.toUpperCase() ? w : (w.charAt(0).toUpperCase() + w.slice(1))))
+      .join(' ');
+  }
+
+  function parseWhatsAppOrderText(rawText) {
+    const text = String(rawText || '').trim();
+    const out = {
+      phone: '',
+      price_inr: null,
+      currency: 'INR',
+      customer: '',
+      area: '',
+      product_id: '',
+      product_title: '',
+      size: '',
+      finish: '',
+      lighting: '',
+      lighting_explicit: false,
+      inscription: ''
+    };
+    if (!text) return out;
+
+    // 1. Phone (10-13 digit Indian/Malaysian numbers)
+    const phonePatterns = [
+      /\+91[\s\-]?[6-9]\d{4}[\s\-]?\d{5}\b/,
+      /\+60[\s\-]?1\d[\s\-]?\d{3,4}[\s\-]?\d{4}\b/,
+      /\b91[\s\-]?[6-9]\d{9}\b/,
+      /\b60[\s\-]?1\d{8,9}\b/,
+      /\b01\d[\s\-]?\d{3,4}[\s\-]?\d{4}\b/,
+      /\b[6-9]\d{4}[\s\-]?\d{5}\b/,
+      /\+?\d[\d\s\-]{8,14}\d/
+    ];
+    let matchedPhoneRaw = '';
+    for (let i = 0; i < phonePatterns.length; i++) {
+      const m = text.match(phonePatterns[i]);
+      if (m) {
+        const digits = m[0].replace(/[^\d]/g, '');
+        if (digits.length >= 10 && digits.length <= 13) {
+          matchedPhoneRaw = m[0].trim();
+          out.phone = matchedPhoneRaw.replace(/\s+/g, ' ');
+          break;
+        }
+      }
+    }
+
+    // Remove matched phone so its digits never pollute price extraction
+    const textNoPhone = matchedPhoneRaw ? text.replace(matchedPhoneRaw, ' ') : text;
+
+    // 2. Price (₹1,499, Rs 999, RM 129, Total: ₹1,199)
+    const pricePatterns = [
+      { re: /(?:total|price|amount|quote|cost|rate|budget)\s*[:=\-]?\s*(RM|MYR)\s*([\d,]+(?:\.\d{1,2})?)/i, cur: 'MYR', idx: 2 },
+      { re: /(?:total|price|amount|quote|cost|rate|budget)\s*[:=\-]?\s*(?:₹|Rs\.?|INR)?\s*([\d,]+(?:\.\d{1,2})?)/i, cur: 'INR', idx: 1 },
+      { re: /(RM|MYR)\s*([\d,]+(?:\.\d{1,2})?)/i, cur: 'MYR', idx: 2 },
+      { re: /(?:₹|Rs\.?|INR)\s*([\d,]+(?:\.\d{1,2})?)/i, cur: 'INR', idx: 1 },
+      { re: /\b([\d,]+(?:\.\d{1,2})?)\s*(RM|MYR)\b/i, cur: 'MYR', idx: 1 },
+      { re: /\b([\d,]+(?:\.\d{1,2})?)\s*(?:₹|Rs\.?|INR)\b/i, cur: 'INR', idx: 1 }
+    ];
+    for (let i = 0; i < pricePatterns.length; i++) {
+      const spec = pricePatterns[i];
+      const m = textNoPhone.match(spec.re);
+      if (m) {
+        const num = Number(String(m[spec.idx] || '').replace(/,/g, ''));
+        if (Number.isFinite(num) && ((spec.cur === 'MYR' && num >= 15 && num <= 50000) || (spec.cur === 'INR' && num >= 100 && num <= 500000))) {
+          out.currency = spec.cur;
+          out.price_inr = spec.cur === 'MYR' ? Math.round(num * 10) : Math.round(num);
+          break;
+        }
+      }
+    }
+
+    // 3. Customer Name
+    const nameLabeled = text.match(/(?:^|[\n,|•])\s*(?:customer\s*name|customer|name|buyer|client)\s*[:\-]\s*([^\n,|•]+)/i);
+    const nameIntro = text.match(/(?:\bI['’]?m|\bI am|\bthis is|\bmy name is|\bmyself)\s+([A-Za-z][A-Za-z.'’]*(?:\s+[A-Za-z][A-Za-z.'’]*){0,2})/i);
+    const nameFrom = text.match(/(?:^|[,!\n])\s*(?:(?:hi|hello|hey|salam|assalamu\s*alaikum)\s+(?:salma(?:\s+designs)?|sister|team)[,!.\s]+)?([A-Za-z][A-Za-z.'’]*(?:\s+[A-Za-z][A-Za-z.'’]*)?)\s+from\b/i);
+    let rawName = nameLabeled ? nameLabeled[1] : (nameIntro ? nameIntro[1] : (nameFrom ? nameFrom[1] : ''));
+    if (rawName) {
+      rawName = rawName
+        .replace(/^(?:hi|hello|hey|salam|assalamu\s*alaikum|salma)\s+/i, '')
+        .split(/\b(?:from|in|at|near|phone|mobile|whatsapp|contact|area|city|ordering|looking|want|need|here)\b|[.!?;\-\d+]/i)[0]
+        .trim();
+      if (rawName.length >= 2 && rawName.length <= 42 && !/^(salma|hi|hello|want|need|order)$/i.test(rawName)) {
+        out.customer = toCleanTitleCase(rawName);
+      }
+    }
+
+    // 4. Area / City
+    const areaLabeled = text.match(/(?:^|[\n,|•])\s*(?:delivery\s*area|area|city|location|address|place)\s*[:\-]\s*([^\n|•]+)/i);
+    if (areaLabeled && areaLabeled[1]) {
+      const cleanedArea = areaLabeled[1].split(/\b(?:phone|frame|piece|price|total|finish|led|flat|family)\b/i)[0].replace(/[.,;\s]+$/, '').trim();
+      if (cleanedArea.length >= 2) out.area = cleanedArea;
+    }
+    if (!out.area) {
+      const lower = text.toLowerCase();
+      for (let i = 0; i < KNOWN_AREAS.length; i++) {
+        const candidate = KNOWN_AREAS[i];
+        const escaped = candidate.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, 'i').test(lower)) {
+          out.area = candidate;
+          break;
+        }
+      }
+    }
+    if (!out.area) {
+      const prepArea = text.match(/(?:\bfrom|\bin|\bdeliver(?:y)?\s+to)\s+([A-Z][a-zA-Z.]+(?:\s+[A-Z][a-zA-Z.]+){0,2})/);
+      const nonAreaWords = /^(white|black|teak|walnut|ivory|cream|oak|emerald|navy|gold|warm|led|cordless|classic|india|salma)$/i;
+      if (prepArea && prepArea[1] && !nonAreaWords.test(prepArea[1].trim())) {
+        out.area = prepArea[1].trim();
+      }
+    }
+
+    // 5. Finish (detected first so colorway boosts product disambiguation)
+    if (/\bwhite\s*(?:&|and|\/|\+|\s)\s*black\b/i.test(text)) out.finish = 'White & Black';
+    else if (/\bblack\s*(?:&|and|\/|\+|\s)\s*white\b/i.test(text)) out.finish = 'Black & White';
+    else if (/\b(?:burmese\s*)?teak\b/i.test(text)) out.finish = 'Burmese Teak';
+    else if (/\b(?:smoked\s*|dark\s*)?walnut\b/i.test(text)) out.finish = 'Smoked Walnut';
+    else if (/\b(?:ivory|cream|oak)\b/i.test(text)) out.finish = 'Ivory & Oak';
+    else if (/\bemerald\b/i.test(text)) out.finish = 'Emerald & Gold';
+    else if (/\bnavy\b/i.test(text)) out.finish = 'Navy & Gold';
+    else if (/\b(?:matte\s*black|obsidian)\b/i.test(text)) out.finish = 'Matte Obsidian';
+
+    // 6. Piece / Product matching against state.products
+    const low = text.toLowerCase();
+    const productKeywords = [
+      'allah', 'muhammad', 'makkah', 'madinah', 'kaaba', 'dome', 'nameplate',
+      'masyaallah', 'mashaallah', 'bismillah', 'subhanallah', 'allahu akbar',
+      'alhamdulillah', 'nikah', 'mihrab', 'triptych', 'arch', 'round',
+      'compact', 'door strip', 'foyer', 'plaque', 'stand', 'pair'
+    ];
+    const hitKeys = productKeywords.filter((kw) => low.includes(kw));
+    if (state.products && state.products.length) {
+      let bestProd = null;
+      let bestScore = 0;
+      state.products.forEach((p) => {
+        const titleLow = String(p.title || p.name || '').toLowerCase();
+        const catLow = String(p.category || '').toLowerCase();
+        const tplLow = String(p.template_id || '').toLowerCase();
+        const haystack = `${titleLow} ${catLow} ${tplLow}`;
+        let score = 0;
+        if (titleLow && low.includes(titleLow)) score += 12;
+        hitKeys.forEach((kw) => {
+          const normKw = kw === 'mashaallah' ? 'masyaallah' : kw;
+          if (haystack.includes(normKw)) {
+            score += (normKw.length >= 6 ? 3 : 2);
+          }
+        });
+        // Disambiguate pairs, colorways & shapes
+        if (low.includes('allah') && low.includes('muhammad') && titleLow.includes('allah') && titleLow.includes('muhammad')) score += 4;
+        if (low.includes('makkah') && low.includes('madinah') && titleLow.includes('makkah') && titleLow.includes('madinah')) score += 4;
+        if (low.includes('nameplate') && (titleLow.includes('nameplate') || titleLow.includes('entrance') || titleLow.includes('plaque'))) score += 4;
+        if (out.finish && titleLow.includes(out.finish.toLowerCase())) score += 5;
+        if (out.finish === 'Burmese Teak' && titleLow.includes('teak')) score += 4;
+        if (low.includes('compact') && titleLow.includes('compact')) score += 3;
+        if (low.includes('arch') && titleLow.includes('arch')) score += 3;
+        if (low.includes('round') && titleLow.includes('round')) score += 3;
+        if (low.includes('triptych') && titleLow.includes('triptych')) score += 4;
+        if (score > bestScore) {
+          bestScore = score;
+          bestProd = p;
+        }
+      });
+      if (bestProd && bestScore >= 2) {
+        out.product_id = String(bestProd.id);
+        out.product_title = bestProd.title || bestProd.name || '';
+        out.size = bestProd.size || bestProd.size_label || '';
+      }
+    }
+
+    // Optional explicit inch size in message (e.g., 14x8 or 12"×16")
+    const sizeMatch = textNoPhone.match(/\b(\d{1,2})\s*(?:"|in)?\s*[x×]\s*(\d{1,2})\s*(?:"|in)?\b/i);
+    if (sizeMatch) {
+      out.size = `${sizeMatch[1]}"×${sizeMatch[2]}"`;
+    }
+
+    // 7. Lighting
+    if (/\bcordless\b|\bbattery\b|\brechargeable\b|\busb[\s-]?c\b/i.test(text)) {
+      out.lighting = 'Cordless Battery Pack';
+      out.lighting_explicit = true;
+    } else if (/\bno\s*led\b|\bnon[\s-]*led\b|\bwithout\s*(?:led|light)\b|\bclassic\b/i.test(text)) {
+      out.lighting = 'Classic Non-LED';
+      out.lighting_explicit = true;
+    } else {
+      out.lighting = 'Warm 3000K Plug-In LED';
+      out.lighting_explicit = /\b(?:warm\s*)?led\b|\b3000k\b|\bbacklit\b|\bwith\s*light\b|\bplug[\s-]?in\b/i.test(text);
+    }
+
+    // 8. Custom Text / Flat No. / Family Name
+    const notesParts = [];
+    const inscMatch = text.match(/(?:inscription|custom\s*text|text|engrav(?:e|ing)|custom\s*name|special\s*note|note)\s*[:\-]\s*([^\n|•]{2,90})/i);
+    const inscVal = inscMatch && inscMatch[1] ? inscMatch[1].trim() : '';
+    const inscLow = inscVal.toLowerCase();
+
+    const flatMatch = text.match(/(?:flat(?:\s*no\.?)?|door(?:\s*no\.?)?|house(?:\s*no\.?)?|apt(?:\s*no\.?)?)\s*[:#\-]?\s*([A-Za-z0-9][A-Za-z0-9\-\/ ]{0,22}?)(?=[.,;\n|•]|$|\s+(?:family|area|city|phone|price|total|with|in|from))/i);
+    if (flatMatch && flatMatch[1] && flatMatch[1].trim()) {
+      const fVal = flatMatch[1].trim();
+      if (!inscLow.includes(fVal.toLowerCase())) {
+        notesParts.push(`Flat: ${fVal}`);
+      }
+    }
+    const familyMatch = text.match(/(?:family(?:\s*name)?)\s*[:\-]\s*([^\n,|•]+?)(?=[.;\n|•]|$)/i);
+    if (familyMatch && familyMatch[1] && familyMatch[1].trim()) {
+      const famVal = familyMatch[1].trim();
+      if (!inscLow.includes(famVal.toLowerCase())) {
+        notesParts.push(`Family: ${famVal}`);
+      }
+    }
+    if (inscVal && !notesParts.some((pt) => pt.toLowerCase().includes(inscLow))) {
+      notesParts.push(inscVal);
+    }
+    if (notesParts.length) {
+      out.inscription = notesParts.join(' · ');
+    }
+
+    return out;
+  }
+
+  function flashAutoFilledField(el) {
+    if (!el) return;
+    el.classList.add('is-autofilled');
+    clearTimeout(el._afTimer);
+    el._afTimer = setTimeout(() => el.classList.remove('is-autofilled'), 1800);
+  }
+
+  function applyWhatsAppOrderPaste() {
+    const input = $('ordWaPaste');
+    const statusEl = $('waPasteStatus');
+    const raw = input ? input.value.trim() : '';
+    if (!raw) {
+      showToast('Paste a customer WhatsApp message first!');
+      if (input) input.focus();
+      return;
+    }
+
+    const parsed = parseWhatsAppOrderText(raw);
+    let filled = 0;
+
+    if (parsed.customer && $('ordCustomer')) {
+      $('ordCustomer').value = parsed.customer;
+      flashAutoFilledField($('ordCustomer'));
+      filled++;
+    }
+    if (parsed.phone && $('ordPhone')) {
+      $('ordPhone').value = parsed.phone;
+      flashAutoFilledField($('ordPhone'));
+      filled++;
+    }
+    if (parsed.area && $('ordArea')) {
+      $('ordArea').value = parsed.area;
+      flashAutoFilledField($('ordArea'));
+      filled++;
+    }
+    if (parsed.product_id && $('ordProduct')) {
+      $('ordProduct').value = parsed.product_id;
+      flashAutoFilledField($('ordProduct'));
+      const opt = $('ordProduct').options[$('ordProduct').selectedIndex];
+      if ($('ordSize')) {
+        $('ordSize').value = parsed.size || (opt && opt.dataset.size) || $('ordSize').value;
+        flashAutoFilledField($('ordSize'));
+      }
+      if (!parsed.price_inr && opt && opt.dataset.inr && $('ordTotalInr')) {
+        $('ordTotalInr').value = opt.dataset.inr;
+      }
+      filled++;
+    } else if (parsed.size && $('ordSize')) {
+      $('ordSize').value = parsed.size;
+      flashAutoFilledField($('ordSize'));
+      filled++;
+    }
+    if (parsed.finish && $('ordFinish')) {
+      selectBestOption($('ordFinish'), parsed.finish);
+      flashAutoFilledField($('ordFinish'));
+      filled++;
+    }
+    if (parsed.lighting && $('ordPower')) {
+      selectBestOption($('ordPower'), parsed.lighting);
+      if (parsed.lighting_explicit || filled > 0) {
+        flashAutoFilledField($('ordPower'));
+        filled++;
+      }
+    }
+    if (parsed.price_inr && $('ordTotalInr')) {
+      $('ordTotalInr').value = parsed.price_inr;
+      flashAutoFilledField($('ordTotalInr'));
+      filled++;
+    }
+    if (parsed.inscription && $('ordInscription')) {
+      $('ordInscription').value = parsed.inscription;
+      flashAutoFilledField($('ordInscription'));
+      filled++;
+    }
+
+    if (filled > 0) {
+      const msg = `Filled ${filled} detail${filled === 1 ? '' : 's'} from WhatsApp message!`;
+      if (statusEl) {
+        statusEl.textContent = msg;
+        statusEl.classList.add('is-filled');
+      }
+      showToast(msg, 'emerald');
+    } else {
+      if (statusEl) {
+        statusEl.textContent = 'No recognizable fields found — try including phone, frame, or price.';
+        statusEl.classList.remove('is-filled');
+      }
+      showToast('Could not detect order details in that text');
+    }
+  }
+
+  /* --- D. Customer List & Repeat-Buyer Tracker inside #tab-orders --- */
+  function buildCustomerSummaries() {
+    const groups = new Map();
+    const nameIndex = new Map();
+
+    (state.orders || []).forEach((o) => {
+      const custName = String(o.customer || o.customer_name || 'Customer').trim() || 'Customer';
+      const normName = custName.toLowerCase();
+      const digits = cleanPhone(o.phone);
+      const phoneKey = digits.length >= 7 ? `p:${digits.slice(-10)}` : '';
+      let key = phoneKey;
+      if (!key) {
+        key = nameIndex.get(normName) || `n:${normName}`;
+      } else if (nameIndex.has(normName) && !groups.has(key)) {
+        const existingKey = nameIndex.get(normName);
+        if (existingKey && existingKey.startsWith('n:')) {
+          const existing = groups.get(existingKey);
+          if (existing) {
+            groups.delete(existingKey);
+            existing.key = key;
+            groups.set(key, existing);
+            nameIndex.set(normName, key);
+          }
+        }
+      }
+
+      if (!nameIndex.has(normName)) nameIndex.set(normName, key);
+
+      const inr = Number(o.total_inr ?? o.price_inr ?? 0);
+      const myr = Number(o.total_myr ?? Math.round(inr / 10));
+      const frame = o.product_title || o.product || 'Custom Frame';
+      const area = o.area || o.city || 'Chennai';
+      const thumb = getOrderThumbnail(o);
+
+      if (!groups.has(key)) {
+        groups.set(key, {
+          key,
+          name: custName,
+          area,
+          phone: o.phone || '',
+          cleanDigits: digits,
+          orderCount: 0,
+          totalInr: 0,
+          totalMyr: 0,
+          lastFrame: frame,
+          lastOrderId: o.id,
+          lastThumb: thumb
+        });
+      }
+
+      const rec = groups.get(key);
+      rec.orderCount += 1;
+      rec.totalInr += inr;
+      rec.totalMyr += myr;
+      if (!rec.phone && o.phone) {
+        rec.phone = o.phone;
+        rec.cleanDigits = digits;
+      }
+      if ((!rec.area || rec.area === 'Chennai') && area) rec.area = area;
+    });
+
+    return Array.from(groups.values())
+      .map((c) => ({ ...c, isRepeat: c.orderCount >= 2 }))
+      .sort((a, b) => (b.orderCount - a.orderCount) || (b.totalInr - a.totalInr));
+  }
+
+  function buildRepeatOfferWhatsApp(customer) {
+    const origin = window.location.origin;
+    const offerAmt = state.currency === 'MYR' ? 'RM 25 OFF' : '₹250 OFF';
+    const msg = `Assalamu Alaikum ${customer.name}! Thank you for choosing Salma Designs Chennai for your ${customer.lastFrame}. Enjoy a special ${offerAmt} repeat-buyer & festive offer on your next frame, nameplate, or Nikah gift! Browse all 19 designs here: ${origin}`;
+    const digits = cleanPhone(customer.cleanDigits || customer.phone);
+    return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  }
+
+  function setOrdersView(view) {
+    const next = view === 'customers' ? 'customers' : 'board';
+    state.ordersView = next;
+    document.querySelectorAll('#ordersViewSwitch [data-orders-view]').forEach((btn) => {
+      const isAct = btn.dataset.ordersView === next;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+    });
+    if ($('ordersKanbanWrap')) $('ordersKanbanWrap').classList.toggle('hidden', next !== 'board');
+    if ($('customerListPanel')) $('customerListPanel').classList.toggle('hidden', next !== 'customers');
+    if (next === 'customers') renderCustomerList();
+  }
+
+  function renderCustomerList() {
+    const all = buildCustomerSummaries();
+    const repeatCount = all.filter((c) => c.isRepeat).length;
+
+    if ($('customerListCount')) $('customerListCount').textContent = String(all.length);
+    if ($('customerRepeatPill')) {
+      $('customerRepeatPill').textContent = `${repeatCount} Repeat Buyer${repeatCount === 1 ? '' : 's'}`;
+    }
+    if ($('ordersRepeatSummary')) {
+      $('ordersRepeatSummary').textContent = `${all.length} customer${all.length === 1 ? '' : 's'} · ${repeatCount} repeat buyer${repeatCount === 1 ? '' : 's'}`;
+    }
+
+    const grid = $('customerListGrid');
+    if (!grid) return;
+
+    const q = (state.customerSearch || '').trim().toLowerCase();
+    const filtered = !q
+      ? all
+      : all.filter((c) => `${c.name} ${c.phone} ${c.area} ${c.lastFrame}`.toLowerCase().includes(q));
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="kanban-empty">No matching customers found yet.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map((c) => `
+      <article class="customer-card ${c.isRepeat ? 'is-repeat' : ''}">
+        <div class="customer-card-top">
+          <img class="customer-thumb" src="${escapeAttr(c.lastThumb)}" alt="${escapeAttr(c.lastFrame)}" loading="lazy">
+          <div class="customer-identity">
+            <div class="customer-name-row">
+              <span class="customer-name">${escapeHtml(c.name)}</span>
+              ${c.isRepeat ? '<span class="repeat-buyer-pill">★ Repeat Buyer</span>' : ''}
+            </div>
+            <div class="customer-meta">${escapeHtml(c.area || 'Chennai')}${c.phone ? ` · <span class="mono">${escapeHtml(c.phone)}</span>` : ''}</div>
+          </div>
+        </div>
+
+        <div class="customer-stats-row">
+          <div class="customer-stat-cell">
+            <span class="customer-stat-label">Orders</span>
+            <strong class="customer-stat-val mono">${c.orderCount} order${c.orderCount === 1 ? '' : 's'}</strong>
+          </div>
+          <div class="customer-stat-cell">
+            <span class="customer-stat-label">Total Spent</span>
+            <strong class="customer-stat-val mono">${formatMoney(c.totalInr, c.totalMyr)}</strong>
+          </div>
+        </div>
+
+        <div class="customer-last-frame">
+          Last Frame: <strong>${escapeHtml(c.lastFrame)}</strong>
+        </div>
+
+        <a href="${escapeAttr(buildRepeatOfferWhatsApp(c))}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm btn-block">
+          Send Festive / Repeat Offer (WhatsApp)
+        </a>
+      </article>
+    `).join('');
   }
 
   /* ------------------------------------------------------------------------
@@ -4591,6 +5438,7 @@
       if ($('setStudioPin')) $('setStudioPin').value = '';
       syncGeminiBadges();
       updatePinUiStatus();
+      renderShopShareCard();
       showToast(newStudioPin ? 'Website settings & Studio PIN updated!' : 'Your website is updated live!', 'emerald');
     } catch (err) {
       showToast(`Save failed: ${err.message}`);
@@ -5049,6 +5897,8 @@
         if (order) openCarrierModal(order);
       });
     });
+
+    renderCustomerList();
   }
 
   async function updateOrder(order, patch, opts = {}) {
@@ -5121,6 +5971,11 @@
     if (sel.options[0]) {
       $('ordSize').value = sel.options[0].dataset.size || '2× 12"×12"';
       $('ordTotalInr').value = sel.options[0].dataset.inr || 2499;
+    }
+    if ($('ordWaPaste')) $('ordWaPaste').value = '';
+    if ($('waPasteStatus')) {
+      $('waPasteStatus').textContent = 'Fills phone, price, area, frame, color & text';
+      $('waPasteStatus').classList.remove('is-filled');
     }
     $('orderModal').classList.add('open');
   }
@@ -5598,7 +6453,7 @@
       if (e.key === 'Escape') {
         closeCommandPalette();
         closeEasyGuideModal();
-        ['orderModal', 'productModal', 'proofGateModal', 'balanceGateModal', 'carrierModal'].forEach((id) => {
+        ['orderModal', 'productModal', 'proofGateModal', 'balanceGateModal', 'carrierModal', 'waRepliesModal'].forEach((id) => {
           if ($(id)) $(id).classList.remove('open');
         });
         return;
@@ -5896,6 +6751,41 @@
     $('btnTopNewOrder').addEventListener('click', openNewOrderModal);
     $('btnOrdersNew').addEventListener('click', openNewOrderModal);
     $('closeOrderModal').addEventListener('click', () => $('orderModal').classList.remove('open'));
+    if ($('btnParseWaOrder')) $('btnParseWaOrder').addEventListener('click', applyWhatsAppOrderPaste);
+
+    // Track 2: WhatsApp Quick Replies, Shop Share QR Standee & Customer List Switcher
+    if ($('btnOverviewWaReplies')) $('btnOverviewWaReplies').addEventListener('click', openWaRepliesModal);
+    if ($('btnOrdersWaReplies')) $('btnOrdersWaReplies').addEventListener('click', openWaRepliesModal);
+    if ($('closeWaRepliesModal')) $('closeWaRepliesModal').addEventListener('click', () => $('waRepliesModal').classList.remove('open'));
+    document.querySelectorAll('#waReplyLangSwitch [data-wa-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.waReplyLang = btn.dataset.waLang === 'tanglish' ? 'tanglish' : 'en';
+        document.querySelectorAll('#waReplyLangSwitch [data-wa-lang]').forEach((b) => {
+          const isAct = b.dataset.waLang === state.waReplyLang;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-selected', String(isAct));
+        });
+        renderWaRepliesList();
+      });
+    });
+    if ($('waReplyCustomerSelect')) $('waReplyCustomerSelect').addEventListener('change', renderWaRepliesList);
+
+    if ($('btnCopyShopLink')) {
+      $('btnCopyShopLink').addEventListener('click', () => {
+        copyToClipboard(window.location.origin, 'Website link copied! Paste in WhatsApp or Instagram.');
+      });
+    }
+    if ($('btnDownloadShopQr')) $('btnDownloadShopQr').addEventListener('click', downloadShopQrStandeePng);
+
+    document.querySelectorAll('#ordersViewSwitch [data-orders-view]').forEach((btn) => {
+      btn.addEventListener('click', () => setOrdersView(btn.dataset.ordersView));
+    });
+    if ($('customerSearchInput')) {
+      $('customerSearchInput').addEventListener('input', (e) => {
+        state.customerSearch = e.target.value;
+        renderCustomerList();
+      });
+    }
     $('ordProduct').addEventListener('change', () => {
       const opt = $('ordProduct').options[$('ordProduct').selectedIndex];
       if (opt) {
@@ -5921,7 +6811,7 @@
     });
 
     // Backdrop click close for modals
-    ['orderModal', 'productModal', 'proofGateModal', 'balanceGateModal', 'carrierModal'].forEach((id) => {
+    ['orderModal', 'productModal', 'proofGateModal', 'balanceGateModal', 'carrierModal', 'waRepliesModal'].forEach((id) => {
       if (!$(id)) return;
       $(id).addEventListener('click', (e) => {
         if (e.target === $(id)) $(id).classList.remove('open');

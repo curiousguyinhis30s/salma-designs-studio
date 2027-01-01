@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Salma Studio — Orders, Cut Files, Insta Posts &amp; Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body class="studio-os">
+  <!-- Studio PIN Lock Overlay -->
+  <div class="pin-overlay" id="studioPinOverlay" role="dialog" aria-modal="true" aria-labelledby="pinOverlayTitle">
+    <div class="pin-card">
+      <div class="pin-emblem" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <path d="M5 20V11a7 7 0 0 1 14 0v9" stroke="#C69749" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M8.75 20V12.2a3.25 3.25 0 0 1 6.5 0V20" stroke="#F4EFE6" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M12 4.2v2.4" stroke="#DDB164" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 class="pin-title" id="pinOverlayTitle">Salma Studio</h2>
+      <p class="pin-sub">Chennai Workshop · Enter Your 4-Digit PIN</p>
+
+      <div class="pin-dots" id="pinDots" aria-label="PIN progress">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div class="pin-error-msg" id="pinErrorMsg" role="alert"></div>
+
+      <div class="pin-keypad" id="pinKeypad" role="group" aria-label="Numeric PIN keypad">
+        <button type="button" class="pin-key" data-pin-digit="1">1</button>
+        <button type="button" class="pin-key" data-pin-digit="2">2</button>
+        <button type="button" class="pin-key" data-pin-digit="3">3</button>
+        <button type="button" class="pin-key" data-pin-digit="4">4</button>
+        <button type="button" class="pin-key" data-pin-digit="5">5</button>
+        <button type="button" class="pin-key" data-pin-digit="6">6</button>
+        <button type="button" class="pin-key" data-pin-digit="7">7</button>
+        <button type="button" class="pin-key" data-pin-digit="8">8</button>
+        <button type="button" class="pin-key" data-pin-digit="9">9</button>
+        <button type="button" class="pin-key pin-key-util" id="btnPinClear">Clear</button>
+        <button type="button" class="pin-key" data-pin-digit="0">0</button>
+        <button type="button" class="pin-key pin-key-util" id="btnPinBackspace" aria-label="Backspace">&#9003;</button>
+      </div>
+
+      <button type="button" class="btn btn-brass btn-sm pin-demo-btn" id="btnPinDemoUnlock">Quick Unlock (1234)</button>
+      <p class="pin-helper">Default PIN: <span class="mono">1234</span> · Change anytime in My Website</p>
+    </div>
+  </div>
+
+  <div class="os-shell">
+    <!-- Obsidian Sidebar Rail -->
+    <aside class="os-rail" aria-label="Studio navigation">
+      <div class="rail-brand">
+        <a href="/studio#overview" class="rail-brand-link" data-tab="overview">
+          <span class="rail-emblem" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 20V11a7 7 0 0 1 14 0v9" stroke="#C69749" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M8.75 20V12.2a3.25 3.25 0 0 1 6.5 0V20" stroke="#F4EFE6" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M12 4.2v2.4" stroke="#DDB164" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="rail-brand-copy">
+            <span class="rail-brand-title">Salma Studio</span>
+            <span class="rail-status">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>Chennai Shop · Live</span>
+            </span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Quick Find inside Rail (zero geeky symbols) -->
+      <div class="rail-search-wrap">
+        <button type="button" class="rail-cmd-trigger" id="btnSidebarCmd" aria-label="Find an order or tool">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+          <span>Find order or tool...</span>
+        </button>
+      </div>
+
+      <!-- Primary 6 Plain-English Sections -->
+      <nav class="rail-nav" aria-label="Studio menu">
+        <div class="rail-section-label">My Workshop</div>
+        <button type="button" class="rail-item active" data-tab="overview">
+          <span class="rail-item-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+          </span>
+          <span class="rail-item-label">Today's Work</span>
+        </button>
+
+        <button type="button" class="rail-item" data-tab="cnc">
+          <span class="rail-item-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20h16"/>
+              <path d="M6 16V8.5L12 4l6 4.5V16"/>
+              <circle cx="12" cy="12" r="2.2"/>
+            </svg>
+          </span>
+          <span class="rail-item-label">Cut Files (CNC)</span>
+        </button>
+
+        <button type="button" class="rail-item" data-tab="visuals">
+          <span class="rail-item-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <circle cx="8.5" cy="9.5" r="1.5"/>
+              <path d="m21 15.5-5-5L6 20"/>
+            </svg>
+          </span>
+          <span class="rail-item-label">Make Insta Post</span>
+        </button>
+
+        <button type="button" class="rail-item" data-tab="website">
+          <span class="rail-item-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3.5 12h17"/>
+              <path d="M12 3a13.5 13.5 0 0 1 0 18 13.5 13.5 0 0 1 0-18Z"/>
+            </svg>
+          </span>
+          <span class="rail-item-label">My Website</span>
+        </button>
+
+        <button type="button" class="rail-item" data-tab="orders">
+          <span class="rail-item-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+              <rect x="9" y="3" width="6" height="4" rx="1"/>
+              <path d="M9 12h6M9 16h4"/>
+            </svg>
+          </span>
+          <span class="rail-item-label">Customer Orders</span>
+          <span class="rail-count-pill" id="navOrderBadge">0</span>
+        </button>
+
+        <button type="button" class="rail-item" data-tab="social">
+          <span class="rail-item-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4.5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="rail-item-label">Daily Post Ideas</span>
+          <span class="rail-count-pill rail-count-muted" id="navSocialBadge">10</span>
+        </button>
+      </nav>
+
+      <!-- Bottom Rail Footer -->
+      <div class="rail-footer">
+        <a href="/" target="_blank" rel="noopener" class="rail-footer-btn rail-footer-primary">
+          <span>View My Website</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+        <div class="rail-footer-split">
+          <a href="/ticket" target="_blank" rel="noopener" class="rail-footer-btn" id="railPrintTicketLink">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9V3h12v6"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="7"/>
+            </svg>
+            <span>Print Job Sheet</span>
+          </a>
+          <button type="button" class="rail-footer-btn rail-footer-lock" id="btnSidebarLock" title="Lock Salma Studio" aria-label="Lock Salma Studio">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="11" width="16" height="10" rx="2"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            </svg>
+            <span>Lock</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Luminous Workspace Column -->
+    <div class="os-main-col">
+      <!-- Frosted Top Bar -->
+      <header class="os-topbar">
+        <div class="topbar-left">
+          <span class="mobile-emblem" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M5 20V11a7 7 0 0 1 14 0v9" stroke="#C69749" stroke-width="2" stroke-linecap="round"/>
+              <path d="M9 20V12a3 3 0 0 1 6 0v8" stroke="#FAF9F6" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div class="topbar-breadcrumb">
+            <span class="crumb-root">Salma Studio</span>
+            <span class="crumb-sep" aria-hidden="true">/</span>
+            <strong class="crumb-current" id="topBreadcrumb">Today's Work</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="segmented-pill currency-toggle" role="group" aria-label="Currency switcher">
+            <button type="button" data-currency="INR" class="active">INR ₹</button>
+            <button type="button" data-currency="MYR">MYR RM</button>
+          </div>
+          <button type="button" class="btn-easy-guide" id="btnTopGuide" aria-label="Open 4-Step Easy Guide">
+            <span class="guide-q-badge" aria-hidden="true">?</span>
+            <span>Easy Guide</span>
+          </button>
+          <button type="button" class="btn-icon-lock" id="btnTopLock" title="Lock Studio" aria-label="Lock Studio">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="11" width="16" height="10" rx="2"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            </svg>
+            <span class="lock-text-label">Lock</span>
+          </button>
+          <button type="button" id="btnTopNewOrder" class="btn btn-obsidian">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>New Order</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="os-workspace">
+        <!-- ================================================================
+             1. TODAY'S WORK MODULE
+             ================================================================ -->
+        <section class="studio-tab active" id="tab-overview">
+          <div class="module-head">
+            <div>
+              <h1 class="module-title">Today's Work</h1>
+              <p class="module-sub">Your Chennai orders, profit earned, and what to do first today.</p>
+            </div>
+            <div class="module-actions">
+              <button type="button" class="btn btn-outline" id="btnOpenBulkQuoter">Bulk Quote</button>
+              <button type="button" class="btn btn-brass" data-jump="cnc">Make Cut File</button>
+              <button type="button" class="btn btn-outline" data-jump="visuals">Make Insta Post</button>
+            </div>
+          </div>
+
+          <!-- Built-In 4 Easy Steps Guide Strip (Dismissible, Re-openable via ? Easy Guide) -->
+          <div class="surface-card quick-guide-card" id="salmaQuickGuide" aria-label="How to use Salma Studio in 4 easy steps">
+            <div class="quick-guide-head">
+              <div class="card-head-left">
+                <span class="status-pill status-brass">4 Easy Steps</span>
+                <h2 class="card-title">How to Use Salma Studio</h2>
+              </div>
+              <button type="button" class="btn btn-ghost btn-xs" id="btnHideQuickGuide">Got it, hide guide</button>
+            </div>
+            <div class="quick-guide-grid">
+              <button type="button" class="guide-step-card" data-guide-action="new-order">
+                <span class="guide-step-num">1</span>
+                <div class="guide-step-body">
+                  <strong>1. Take Order</strong>
+                  <p>Customer messages on WhatsApp? Tap <b>+ New Order</b> and send their <b>Proof &amp; UPI Link</b>.</p>
+                </div>
+              </button>
+              <button type="button" class="guide-step-card" data-guide-action="jump-cnc">
+                <span class="guide-step-num">2</span>
+                <div class="guide-step-body">
+                  <strong>2. Cut on CNC</strong>
+                  <p>Once they pay 50% advance, tap <b>Open Cut File</b> on their order and download the <b>.DXF</b>.</p>
+                </div>
+              </button>
+              <button type="button" class="guide-step-card" data-guide-action="jump-orders">
+                <span class="guide-step-num">3</span>
+                <div class="guide-step-body">
+                  <strong>3. Pack &amp; Collect</strong>
+                  <p>Frame ready? Print the <b>Gift &amp; Packing Slip</b> and send the <b>Balance UPI Link</b>.</p>
+                </div>
+              </button>
+              <button type="button" class="guide-step-card" data-guide-action="jump-visuals">
+                <span class="guide-step-num">4</span>
+                <div class="guide-step-body">
+                  <strong>4. Post Daily</strong>
+                  <p>Open <b>Make Insta Post</b> to save a ready photo or 6-sec Reel for Instagram &amp; WhatsApp!</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Do These First Today + Machine Load + Eid/Festival Rush Mode -->
+          <div class="surface-card radar-card" id="overviewRadarCard">
+            <div class="radar-head">
+              <div class="card-head-left">
+                <span class="radar-pulse" id="radarPulseDot" aria-hidden="true"></span>
+                <h2 class="card-title">Do These First Today</h2>
+                <span class="status-pill status-neutral mono" id="radarAlertCount">0 items</span>
+              </div>
+              <div class="radar-controls">
+                <label class="rush-pill-toggle" for="toggleFestiveRush" title="Doubles low-stock warnings before Eid, Nikah &amp; Diwali rush weeks">
+                  <span>Eid / Festival Rush Mode</span>
+                  <span class="toggle-switch toggle-sm">
+                    <input type="checkbox" id="toggleFestiveRush">
+                    <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  </span>
+                </label>
+                <button type="button" class="btn btn-outline btn-xs" id="btnOverviewBackupDb">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12m0 0-4-4m4 4 4-4"/>
+                    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                  </svg>
+                  <span>Save Backup</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="radar-alerts-row" id="radarAlertsRow">
+              <div class="radar-pill radar-pill-pass">Checking today's Chennai orders &amp; stock...</div>
+            </div>
+
+            <div class="radar-capacity-bar">
+              <div class="radar-cap-left">
+                <span class="radar-cap-label">This Week's Machine Load</span>
+                <strong class="mono radar-cap-val" id="radarCapacityText">0 / 30 frames</strong>
+              </div>
+              <div class="radar-cap-track" aria-hidden="true">
+                <div class="radar-cap-fill" id="radarCapacityBar" style="width:0%;"></div>
+              </div>
+              <span class="status-pill status-pass" id="radarBackupBadge">Backup Ready</span>
+            </div>
+          </div>
+
+          <!-- 4 Simple KPI Cards -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Orders in Progress</span>
+                <span class="kpi-dot kpi-dot-brass"></span>
+              </div>
+              <div class="kpi-value mono" id="kpiActiveOrders">0</div>
+              <div class="kpi-sub" id="kpiActiveNote">0 orders logged</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Order Value</span>
+                <span class="kpi-dot kpi-dot-emerald"></span>
+              </div>
+              <div class="kpi-value mono" id="kpiRevenue">₹0</div>
+              <div class="kpi-sub mono" id="kpiRevenueNote">50% advance: ₹0</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">First 10 Sales Goal</span>
+                <span class="kpi-meta mono" id="kpiGoalPct">0%</span>
+              </div>
+              <div class="kpi-value mono" id="kpiGoalValue">0 / 10</div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="kpiGoalBar" style="width:0%;"></div>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Low Stock Alerts</span>
+                <span class="kpi-dot" id="kpiLowDot"></span>
+              </div>
+              <div class="kpi-value mono" id="kpiLowStock">0</div>
+              <div class="kpi-sub" id="kpiLowStockNote">All wood &amp; LED stocked</div>
+            </article>
+          </div>
+
+          <!-- Money & Profit Card -->
+          <div class="surface-card pnl-card" id="overviewPnlCard">
+            <div class="pnl-head">
+              <div class="card-head-left">
+                <h2 class="card-title">Money &amp; Profit</h2>
+                <span class="status-pill status-pass" id="pnlProofCount">0 designs approved</span>
+              </div>
+              <div class="pnl-head-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="btnPnlBackupDb">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12m0 0-4-4m4 4 4-4"/>
+                    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                  </svg>
+                  <span>Save Backup</span>
+                </button>
+                <a href="/api/orders/export.csv" download="salma-orders.csv" class="btn btn-outline btn-sm" id="btnExportOrdersCsv">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <path d="M3 10h18M9 4v16"/>
+                  </svg>
+                  <span>Download Excel (CSV)</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="pnl-metrics-grid">
+              <div class="pnl-cell">
+                <span class="pnl-label">Advance Received</span>
+                <strong class="pnl-value pnl-val-emerald mono" id="pnlAdvance">₹0</strong>
+              </div>
+              <div class="pnl-cell">
+                <span class="pnl-label">Balance to Collect</span>
+                <strong class="pnl-value pnl-val-amber mono" id="pnlBalanceDue">₹0</strong>
+              </div>
+              <div class="pnl-cell">
+                <span class="pnl-label">Wood &amp; LED Cost</span>
+                <strong class="pnl-value mono" id="pnlMaterialSpend">₹0</strong>
+              </div>
+              <div class="pnl-cell pnl-cell-profit">
+                <span class="pnl-label">Your Profit</span>
+                <strong class="pnl-value pnl-val-profit mono" id="pnlNetProfit">₹0</strong>
+              </div>
+            </div>
+
+            <div class="pnl-footer-strip">
+              <div class="pnl-meta-item">
+                <span class="pnl-meta-label">Average Order</span>
+                <strong class="mono" id="pnlAvgOrder">₹0</strong>
+              </div>
+              <span class="pnl-sep" aria-hidden="true"></span>
+              <div class="pnl-meta-item pnl-meta-bestseller">
+                <span class="pnl-meta-label">Top Selling Frame</span>
+                <strong id="pnlTopBestseller">—</strong>
+                <span class="count-chip mono" id="pnlTopBestsellerMeta">0 sold</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Current Orders + Leftover Wood Pieces -->
+          <div class="overview-split">
+            <div class="surface-card">
+              <div class="card-head">
+                <div class="card-head-left">
+                  <h2 class="card-title">Current Customer Orders</h2>
+                  <span class="count-chip mono" id="overviewQueueCount">0</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-jump="orders">All Orders &rarr;</button>
+              </div>
+              <div class="orders-queue" id="overviewOrdersList"></div>
+            </div>
+
+            <div class="surface-card">
+              <div class="card-head">
+                <div class="card-head-left">
+                  <h2 class="card-title">Leftover Wood Pieces</h2>
+                  <span class="count-chip mono" id="overviewRemnantCount">0</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-jump="orders">Manage &rarr;</button>
+              </div>
+              <div class="remnant-stack" id="overviewRemnantsList"></div>
+            </div>
+          </div>
+
+          <!-- Apartment & Wedding Bulk Quote -->
+          <div class="surface-card bulk-quoter-card" id="bulkQuoterCard">
+            <div class="bulk-quoter-head">
+              <div class="card-head-left">
+                <h2 class="card-title">Apartment &amp; Wedding Bulk Quote</h2>
+                <span class="status-pill status-brass" id="bqTierBadge">5+ Flats · Save ₹200 each</span>
+              </div>
+              <div class="segmented-pill" id="bulkQuoterMode" role="group" aria-label="Bulk quote type">
+                <button type="button" data-bq-mode="mygate" class="active">5+ Flat Neighbour Group</button>
+                <button type="button" data-bq-mode="nikah">Wedding &amp; Nikah Return Gifts</button>
+              </div>
+            </div>
+
+            <div class="bulk-quoter-grid">
+              <div class="form-field">
+                <label for="bqPiece">Pick Frame Design</label>
+                <select id="bqPiece" class="field-select">
+                  <option value="custom_nameplate" data-inr="1799" data-mins="14">Custom Flat Nameplate (14"×8")</option>
+                  <option value="masyaallah_entrance" data-inr="1899" data-mins="15">MasyaAllah Door Plaque (14"×8")</option>
+                  <option value="nikah_gift_stand" data-inr="699" data-mins="8">Nikah &amp; Eid Gift Stand (6"×6")</option>
+                  <option value="bismillah_foyer" data-inr="2199" data-mins="17">Bismillah Foyer Frame (16"×8")</option>
+                  <option value="allah_muhammad_pair" data-inr="2499" data-mins="22">Allah &amp; Muhammad Pair (2× 12"×12")</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="bqQty">How Many Pieces?</label>
+                <div class="bq-qty-wrap">
+                  <input type="number" id="bqQty" class="field-input mono" value="10" min="1" max="500">
+                  <div class="bq-preset-row" id="bqQtyPresets">
+                    <button type="button" class="preset-chip" data-bq-qty="5">5</button>
+                    <button type="button" class="preset-chip active" data-bq-qty="10">10</button>
+                    <button type="button" class="preset-chip" data-bq-qty="25">25</button>
+                    <button type="button" class="preset-chip" data-bq-qty="50">50</button>
+                    <button type="button" class="preset-chip" data-bq-qty="100">100</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="bqFinish">Wood &amp; Color</label>
+                <select id="bqFinish" class="field-select">
+                  <option value="Burmese Teak">Teak Wood &amp; Gold</option>
+                  <option value="White & Black">White &amp; Black</option>
+                  <option value="Black & White">Black &amp; White</option>
+                  <option value="Ivory & Oak">Cream &amp; Wood</option>
+                  <option value="Smoked Walnut">Dark Walnut</option>
+                </select>
+              </div>
+
+              <div class="bq-led-box">
+                <label class="toggle-row" for="bqLed">
+                  <span>Add Warm LED Light (+₹250)</span>
+                  <span class="toggle-switch toggle-sm">
+                    <input type="checkbox" id="bqLed" checked>
+                    <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  </span>
+                </label>
+                <input type="text" id="bqCommunity" class="field-input" placeholder="Apartment or Event Name (e.g. Casagrand OMR)">
+              </div>
+            </div>
+
+            <div class="bq-readout-strip">
+              <div class="bq-metric">
+                <span class="bq-metric-label">Price Each</span>
+                <strong class="mono" id="bqUnitPrice">₹1,749</strong>
+              </div>
+              <div class="bq-metric">
+                <span class="bq-metric-label">Total Bill</span>
+                <strong class="mono bq-total-val" id="bqTotalPrice">₹17,490</strong>
+              </div>
+              <div class="bq-metric">
+                <span class="bq-metric-label">50% Advance (UPI)</span>
+                <strong class="mono" id="bqAdvancePrice">₹8,745</strong>
+              </div>
+              <div class="bq-metric">
+                <span class="bq-metric-label">Machine Time</span>
+                <strong class="mono" id="bqSpindleHours">2.3 hrs · Ready This Week</strong>
+              </div>
+              <div class="bq-actions">
+                <button type="button" class="btn btn-whatsapp btn-sm" id="btnBqCopyWa">Copy WhatsApp Quote</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnBqLoadCnc">Open Cut File</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Quick Jump Cards -->
+          <div class="launch-cards-grid">
+            <button type="button" class="launch-card" data-jump="cnc">
+              <div class="launch-thumb">
+                <img src="/images/craft-macro-stack.jpg" alt="Wood and gold frame layers" loading="lazy">
+              </div>
+              <div class="launch-body">
+                <div class="launch-title">Make CNC Cut File</div>
+                <div class="launch-meta">Pick frame, size &amp; download .DXF</div>
+              </div>
+            </button>
+
+            <button type="button" class="launch-card" data-jump="visuals">
+              <div class="launch-thumb">
+                <img src="/images/allah-muhammad-night.jpg" alt="Warm backlit Allah and Muhammad frames" loading="lazy">
+              </div>
+              <div class="launch-body">
+                <div class="launch-title">Make Insta Photo / Reel</div>
+                <div class="launch-meta">Day vs Night photos, carousels &amp; 6-sec Reels</div>
+              </div>
+            </button>
+
+            <button type="button" class="launch-card" data-jump="website">
+              <div class="launch-thumb">
+                <img src="/images/bismillah-foyer-frame.jpg" alt="Bismillah Foyer Frame on sunlit wall" loading="lazy">
+              </div>
+              <div class="launch-body">
+                <div class="launch-title">Edit Website &amp; Prices</div>
+                <div class="launch-meta">Update frames, prices, WhatsApp &amp; UPI</div>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             2. CUT FILES (CNC) MODULE — Simple Mode Default + Pro CNC Tools
+             ================================================================ -->
+        <section class="studio-tab" id="tab-cnc">
+          <div class="module-head">
+            <div>
+              <div class="cnc-head-title-row">
+                <h1 class="module-title">Cut Files (CNC)</h1>
+                <div class="linked-order-pill hidden" id="cncLinkedOrderBar">
+                  <span class="mono" id="cncLinkedOrderText">Order: SLM-1001</span>
+                  <button type="button" class="pill-clear-btn" id="btnUnlinkCncOrder" title="Clear linked order" aria-label="Clear linked order">&times;</button>
+                </div>
+              </div>
+              <p class="module-sub">Pick a design, choose size and color, and download the file for your CNC machine.</p>
+            </div>
+            <div class="module-actions">
+              <div class="segmented-pill cnc-skill-switch" id="cncSkillSwitch" role="group" aria-label="Simple or Pro CNC mode">
+                <button type="button" data-cnc-ui="simple" class="active">Simple Mode</button>
+                <button type="button" data-cnc-ui="pro">Pro CNC Tools</button>
+              </div>
+              <button type="button" id="btnHeadExportDxf" class="btn btn-outline">Download Cut File (.DXF)</button>
+              <button type="button" id="btnHeadExportGcode" class="btn btn-outline cnc-pro-only">Download G-Code (.NC)</button>
+              <button type="button" id="btnHeadExportPack" class="btn btn-brass">Download Cut Pack (.ZIP)</button>
+            </div>
+          </div>
+
+          <div class="cnc-split">
+            <!-- Left 3-Step Friendly Control Deck -->
+            <div class="surface-card control-deck">
+              <!-- STEP 1: Pick Design -->
+              <div class="deck-group">
+                <div class="step-heading">
+                  <span class="step-badge">1</span>
+                  <span>1. Pick Design</span>
+                </div>
+                <div class="form-field">
+                  <label for="cncTemplate">Choose Frame Style</label>
+                  <select id="cncTemplate" class="field-select">
+                    <option value="allah_muhammad_pair">Allah &amp; Muhammad · Square Pair (2× 12"×12")</option>
+                    <option value="allah_muhammad_arch">Allah &amp; Muhammad · Arched Pair (2× 12"×16")</option>
+                    <option value="allah_muhammad_round">Allah &amp; Muhammad · Round Pair (2× 14")</option>
+                    <option value="makkah_madinah_pair">Makkah &amp; Madinah · Kaaba &amp; Nabawi Pair (2× 12"×16")</option>
+                    <option value="bismillah_foyer">Bismillah Foyer Frame (16"×8")</option>
+                    <option value="masyaallah_entrance">MasyaAllah Door Plaque (14"×8")</option>
+                    <option value="nikah_gift_stand">Nikah &amp; Eid Gift Stand (6"×6")</option>
+                    <option value="custom_nameplate">Custom Flat Nameplate (14"×8")</option>
+                  </select>
+                </div>
+
+                <!-- Custom Nameplate Text Boxes (auto-shown for Custom Flat Nameplate) -->
+                <div class="nameplate-deck hidden" id="cncNameplateDeck">
+                  <div class="nameplate-deck-head">
+                    <span class="deck-group-label">Nameplate Text</span>
+                    <div class="np-quick-chips">
+                      <button type="button" class="preset-chip np-arabic-chip" data-arabic="ما شاء الله">ما شاء الله</button>
+                      <button type="button" class="preset-chip np-arabic-chip" data-arabic="بسم الله">بسم الله</button>
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="cncNpArabic">Arabic Line on Top</label>
+                    <input type="text" id="cncNpArabic" class="field-input np-arabic-input" dir="rtl" value="ما شاء الله" placeholder="ما شاء الله">
+                  </div>
+                  <div class="field-row-2">
+                    <div class="form-field">
+                      <label for="cncNpFlat">Flat / Door No.</label>
+                      <input type="text" id="cncNpFlat" class="field-input mono" value="FLAT 4B" placeholder="FLAT 4B · TOWER A">
+                    </div>
+                    <div class="form-field">
+                      <label for="cncNpFamily">Family Name</label>
+                      <input type="text" id="cncNpFamily" class="field-input" value="THE RAHMAN FAMILY" placeholder="THE RAHMAN FAMILY">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="deck-divider"></div>
+
+              <!-- STEP 2: Pick Size & Color -->
+              <div class="deck-group">
+                <div class="step-heading">
+                  <span class="step-badge">2</span>
+                  <span>2. Pick Size &amp; Color</span>
+                </div>
+
+                <div class="form-field">
+                  <label>Quick Size (Inches)</label>
+                  <div class="preset-pills" role="group" aria-label="Easy inch size buttons">
+                    <button type="button" class="preset-chip" data-w="203" data-h="203">8"×8"</button>
+                    <button type="button" class="preset-chip" data-w="254" data-h="254">10"×10"</button>
+                    <button type="button" class="preset-chip" data-w="305" data-h="203">12"×8"</button>
+                    <button type="button" class="preset-chip" data-w="355" data-h="203">14"×8"</button>
+                    <button type="button" class="preset-chip" data-w="254" data-h="355">10"×14"</button>
+                    <button type="button" class="preset-chip active" data-w="305" data-h="305">12"×12"</button>
+                    <button type="button" class="preset-chip" data-w="305" data-h="406">12"×16"</button>
+                    <button type="button" class="preset-chip" data-w="152" data-h="152">6"×6"</button>
+                  </div>
+                </div>
+
+                <div class="field-row-2 cnc-pro-only">
+                  <div class="form-field">
+                    <label for="cncW">Exact Width (mm)</label>
+                    <input type="number" id="cncW" class="field-input mono" value="305" min="100" max="2400" step="5">
+                  </div>
+                  <div class="form-field">
+                    <label for="cncH">Exact Height (mm)</label>
+                    <input type="number" id="cncH" class="field-input mono" value="305" min="100" max="2400" step="5">
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="cncFinish">Wood &amp; Color</label>
+                  <select id="cncFinish" class="field-select">
+                    <option value="Burmese Teak">Teak Wood &amp; Gold</option>
+                    <option value="White & Black">White &amp; Black</option>
+                    <option value="Black & White">Black &amp; White</option>
+                    <option value="Ivory & Oak">Cream &amp; Wood</option>
+                    <option value="Smoked Walnut">Dark Walnut</option>
+                    <option value="Matte Obsidian">Matte Black</option>
+                  </select>
+                </div>
+
+                <label class="toggle-row" for="cncLed">
+                  <span>Warm LED Light</span>
+                  <span class="toggle-switch">
+                    <input type="checkbox" id="cncLed" checked>
+                    <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="deck-divider"></div>
+
+              <!-- STEP 3: Download for Machine -->
+              <div class="deck-group">
+                <div class="step-heading">
+                  <span class="step-badge">3</span>
+                  <span>3. Download for Machine</span>
+                </div>
+                <div class="simple-download-stack">
+                  <button type="button" id="btnSimpleExportDxf" class="btn btn-obsidian btn-block btn-lg-touch">Download Cut File (.DXF)</button>
+                  <button type="button" id="btnSimpleExportPack" class="btn btn-brass btn-block btn-lg-touch">Download Full Cut Pack (.ZIP)</button>
+                </div>
+                <p class="field-hint cnc-simple-only">Send the .DXF file straight to your CNC machine. Need bit size, sheet nesting, or G-Code? <button type="button" class="inline-text-btn" id="btnJumpProCnc">Open Pro CNC Tools &rarr;</button></p>
+              </div>
+
+              <!-- PRO CNC TOOLS ONLY: Router Bit, Sheet Bed, Batch Qty, Machine Toggles, Custom .SVG -->
+              <div class="deck-divider cnc-pro-only"></div>
+
+              <div class="deck-group cnc-pro-only">
+                <div class="deck-group-label">Pro Router &amp; Wood Sheet</div>
+                <div class="field-row-2">
+                  <div class="form-field">
+                    <label for="cncBit">Router Bit Size</label>
+                    <select id="cncBit" class="field-select mono">
+                      <option value="1.59">1.59 mm (Fine)</option>
+                      <option value="2.0">2.0 mm</option>
+                      <option value="3.175" selected>3.175 mm (Standard)</option>
+                      <option value="6.0">6.0 mm (Fast)</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="cncBed">Machine Bed Size</label>
+                    <select id="cncBed" class="field-select">
+                      <option value="1325" selected>Full 4×8 ft Sheet (1325)</option>
+                      <option value="6090">Compact Bed (6090)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="cncQty">How Many Pieces (Batch Qty)</label>
+                  <input type="number" id="cncQty" class="field-input mono" value="2" min="1" max="60">
+                </div>
+              </div>
+
+              <div class="deck-divider cnc-pro-only"></div>
+
+              <div class="deck-group cnc-pro-only">
+                <div class="deck-group-label">Pro Machine Options</div>
+                <div class="toggle-stack">
+                  <label class="toggle-row" for="cncCordless">
+                    <span>Cordless Battery Pocket</span>
+                    <span class="toggle-switch">
+                      <input type="checkbox" id="cncCordless">
+                      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                    </span>
+                  </label>
+                  <label class="toggle-row" for="cncAlignPocket">
+                    <span>0.4mm Letter Align Groove</span>
+                    <span class="toggle-switch">
+                      <input type="checkbox" id="cncAlignPocket" checked>
+                      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                    </span>
+                  </label>
+                  <label class="toggle-row" for="cncGlueJig">
+                    <span>Drop-In Glue Guide</span>
+                    <span class="toggle-switch">
+                      <input type="checkbox" id="cncGlueJig" checked>
+                      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                    </span>
+                  </label>
+                  <label class="toggle-row" for="cncMirrorAcrylic">
+                    <span>Mirror Flip Acrylic Cut</span>
+                    <span class="toggle-switch">
+                      <input type="checkbox" id="cncMirrorAcrylic" checked>
+                      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                    </span>
+                  </label>
+                  <label class="toggle-row" for="cncDogbone">
+                    <span>Dogbone Corner Relief</span>
+                    <span class="toggle-switch">
+                      <input type="checkbox" id="cncDogbone" checked>
+                      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="deck-divider cnc-pro-only"></div>
+
+              <div class="deck-group cnc-pro-only">
+                <div class="deck-group-label">Upload Custom .SVG File</div>
+                <label class="dropzone" id="cncSvgDropzone" for="cncSvgUpload">
+                  <input type="file" id="cncSvgUpload" accept=".svg,image/svg+xml" class="sr-only">
+                  <span class="dropzone-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 16V4m0 0-4 4m4-4 4 4"/>
+                      <path d="M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/>
+                    </svg>
+                  </span>
+                  <span class="dropzone-title">Drop your .SVG file here</span>
+                  <span class="dropzone-sub">or tap to upload custom Arabic artwork</span>
+                </label>
+                <div id="cncSvgFilePill" class="file-loaded-pill hidden">
+                  <span id="cncSvgFileName" class="mono">design.svg</span>
+                  <button type="button" id="btnClearCncSvg" class="pill-clear-btn" aria-label="Remove custom SVG">&times;</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Glowing Preview + Safety Check + Cost & Profit -->
+            <div class="cnc-canvas-col">
+              <div class="cad-viewport-shell">
+                <!-- Simple 2-Button Bar in Simple Mode / Full 5-Mode Bar in Pro CNC Tools -->
+                <div class="cad-glass-toolbar">
+                  <div class="cad-mode-pills cad-mode-pills-5" id="cncViewModes" role="tablist" aria-label="Preview mode">
+                    <button type="button" data-mode="mockup" class="active">Frame Preview</button>
+                    <button type="button" data-mode="machine">Machine Lines</button>
+                    <button type="button" data-mode="simulator" class="cnc-pro-only">Cut Simulator &#9654;</button>
+                    <button type="button" data-mode="stack3d" class="cnc-pro-only">3D Stack</button>
+                    <button type="button" data-mode="nesting" class="cnc-pro-only">Sheet Nesting</button>
+                  </div>
+
+                  <div class="cad-toolbar-right">
+                    <div class="zoom-controls" aria-label="Preview zoom">
+                      <button type="button" id="btnZoomOut" title="Zoom out" aria-label="Zoom out">&minus;</button>
+                      <span class="mono zoom-readout" id="cncZoomReadout">100%</span>
+                      <button type="button" id="btnZoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+                      <button type="button" id="btnZoomFit" title="Fit to screen">Fit</button>
+                    </div>
+                    <span class="dim-badge mono" id="cncDimBadge">12" × 12"</span>
+                  </div>
+                </div>
+
+                <!-- Pro Sub-Bar: Sheet Nesting + Nest All Paid Orders -->
+                <div class="cad-subbar hidden cnc-pro-only" id="cncNestingControls">
+                  <div class="cad-subbar-left">
+                    <button type="button" class="btn btn-brass btn-xs" id="btnNestAllPaid">Nest All Paid Orders</button>
+                    <button type="button" class="btn btn-dark-ghost btn-xs hidden" id="btnNestSingle">Back to Single Frame</button>
+                    <span class="cad-subbar-meta mono" id="cncNestBatchSummary">Single frame sheet layout</span>
+                  </div>
+                  <div class="nest-legend-row" id="cncNestLegend"></div>
+                </div>
+
+                <!-- Dark Glowing Preview Stage -->
+                <div class="cad-stage" id="cncStageScroll">
+                  <div class="cad-stage-inner" id="cncViewport">
+                    <div class="stage-loading">Loading frame preview...</div>
+                  </div>
+                </div>
+
+                <!-- Pro Sub-Bar: Cut Simulator Scrubber -->
+                <div class="cad-sim-bar hidden cnc-pro-only" id="cncSimControls">
+                  <button type="button" class="btn btn-brass btn-xs" id="btnSimPlayPause">&#9654; Play</button>
+                  <div class="sim-speed-pills" id="simSpeedGroup" role="group" aria-label="Play speed">
+                    <button type="button" data-sim-speed="1">1&times;</button>
+                    <button type="button" data-sim-speed="3" class="active">3&times;</button>
+                    <button type="button" data-sim-speed="8">8&times;</button>
+                  </div>
+                  <input type="range" id="simScrubber" class="field-range sim-scrubber" min="0" max="1000" value="0" aria-label="Cut timeline">
+                  <span class="sim-op-badge mono" id="simCurrentOp">Step 1</span>
+                  <span class="sim-metrics mono" id="simMetrics">Cut Length: 0.00 m · Est: 0 min</span>
+                </div>
+
+                <!-- Pro Sub-Bar: 3D Stack Controls -->
+                <div class="cad-sim-bar hidden cnc-pro-only" id="cncStackControls">
+                  <span class="cad-subbar-meta">Layer Spacing</span>
+                  <input type="range" id="stackExplodeRange" class="field-range sim-scrubber" min="0" max="100" value="68" aria-label="3D layer spacing">
+                  <span class="mono sim-op-badge" id="stackExplodeVal">68%</span>
+                  <button type="button" class="btn btn-brass btn-xs" id="btnStackRotate">Flip Back / Front</button>
+                  <span class="sim-metrics mono" id="stackViewLabel">Front View</span>
+                </div>
+
+                <!-- Pro Bottom Layer Toggles -->
+                <div class="cad-layer-bar cnc-pro-only" id="cncLayerToggles" aria-label="Toggle CNC layers">
+                  <button type="button" class="layer-pill is-active" data-layer="01_POCKET_ALIGN" aria-pressed="true">
+                    <span class="layer-dot" style="--dot:#2563EB;"></span>
+                    <span>Letter Groove</span>
+                  </button>
+                  <button type="button" class="layer-pill is-active" data-layer="02_LED_CHANNEL" aria-pressed="true">
+                    <span class="layer-dot" style="--dot:#16A34A;"></span>
+                    <span>LED Groove</span>
+                  </button>
+                  <button type="button" class="layer-pill is-active" data-layer="03_INNER_CUT" aria-pressed="true">
+                    <span class="layer-dot" style="--dot:#EA580C;"></span>
+                    <span>Inner Cut</span>
+                  </button>
+                  <button type="button" class="layer-pill is-active" data-layer="04_OUTER_PROFILE" aria-pressed="true">
+                    <span class="layer-dot" style="--dot:#DC2626;"></span>
+                    <span>Outer Cut</span>
+                  </button>
+                  <button type="button" class="layer-pill is-active" data-layer="05_GLUE_JIG" aria-pressed="true">
+                    <span class="layer-dot" style="--dot:#C026D3;"></span>
+                    <span>Glue Guide</span>
+                  </button>
+                  <button type="button" class="layer-pill is-active" data-layer="06_FLUTE_GROOVES" aria-pressed="true">
+                    <span class="layer-dot" style="--dot:#CA8A04;"></span>
+                    <span>Wood Flutes</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Machine Safety Check Card -->
+              <div class="surface-card dfm-card">
+                <div class="dfm-head">
+                  <div class="card-head-left">
+                    <h2 class="card-title">Machine Safety Check</h2>
+                    <span class="status-pill status-pass" id="cncDfmOverall">Ready to Cut &#10003;</span>
+                  </div>
+                  <span class="yield-badge mono" id="cncNestSummary">Fits wood sheet cleanly</span>
+                </div>
+                <div class="dfm-pills-row cnc-pro-only" id="cncDfmStrip"></div>
+              </div>
+
+              <!-- Leftover Wood Savings Banner -->
+              <div class="remnant-match-banner hidden" id="cncRemnantMatchBar" role="status">
+                <div class="remnant-match-copy">
+                  <span class="status-pill status-pass">Uses Leftover Wood</span>
+                  <strong id="cncRemnantMatchText">Uses Leftover Wood #1 — Save ₹260!</strong>
+                </div>
+                <button type="button" class="btn btn-obsidian btn-xs" id="btnConsumeRemnant">Use This Piece</button>
+              </div>
+
+              <!-- Making Cost · Selling Price · Your Profit Card -->
+              <div class="surface-card bom-card">
+                <div class="card-head">
+                  <div class="card-head-left">
+                    <h2 class="card-title">Cost &amp; Profit Estimate</h2>
+                    <span class="meta-pill mono" id="cncMachineMins">~18 min to cut</span>
+                  </div>
+                  <button type="button" id="btnSaveOffcut" class="btn btn-outline btn-sm cnc-pro-only">Save Leftover Wood</button>
+                </div>
+
+                <!-- Itemized Material Costs (Pro CNC Tools) -->
+                <div class="bom-items-grid cnc-pro-only" id="cncBomGrid"></div>
+
+                <!-- Clear 3-Number Summary (Always Visible) -->
+                <div class="profit-highlight-bar" id="cncProfitBar">
+                  <div class="profit-col">
+                    <span class="profit-label">Making Cost</span>
+                    <strong class="mono" id="bomUnitCost">₹0</strong>
+                  </div>
+                  <div class="profit-col">
+                    <span class="profit-label">Selling Price</span>
+                    <strong class="mono" id="bomRetail">₹0</strong>
+                  </div>
+                  <div class="profit-col profit-col-accent">
+                    <span class="profit-label">Your Profit</span>
+                    <strong class="mono" id="bomProfitMargin">₹0 · 0%</strong>
+                  </div>
+                </div>
+
+                <div class="export-actions-bar">
+                  <button type="button" id="btnExportDxf" class="btn btn-obsidian">Download Cut File (.DXF)</button>
+                  <button type="button" id="btnExportPack" class="btn btn-brass">Download Full Cut Pack (.ZIP)</button>
+                  <button type="button" id="btnExportSvg" class="btn btn-outline cnc-pro-only">Download Artwork (.SVG)</button>
+                  <button type="button" id="btnExportGcode" class="btn btn-outline cnc-pro-only">Download G-Code (.NC)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             3. MAKE INSTA POST MODULE
+             ================================================================ -->
+        <section class="studio-tab" id="tab-visuals">
+          <div class="module-head">
+            <div>
+              <h1 class="module-title">Make Insta Post</h1>
+              <p class="module-sub">Pick a frame photo, choose a post style, and save ready images or 6-sec Reels.</p>
+            </div>
+            <div class="module-actions">
+              <button type="button" id="btnExportPngTop" class="btn btn-obsidian">Save Image (PNG)</button>
+              <button type="button" id="btnExportCarouselTop" class="btn btn-outline">Save 4-Slide Carousel</button>
+              <button type="button" id="btnExportReelTop" class="btn btn-outline">Make 6-Sec Reel Video</button>
+              <button type="button" id="btnSaveSocialQueueTop" class="btn btn-brass">Save to Post Ideas</button>
+            </div>
+          </div>
+
+          <div class="visual-split">
+            <!-- Left 3-Step Friendly Deck -->
+            <div class="surface-card control-deck visual-deck">
+              <!-- STEP 1: Pick Frame Photo -->
+              <div class="deck-group">
+                <div class="step-heading">
+                  <span class="step-badge">1</span>
+                  <span>1. Pick Frame Photo</span>
+                </div>
+                <div class="form-field">
+                  <label for="visPhoto">Choose From Your 19+ Frame Photos</label>
+                  <select id="visPhoto" class="field-select">
+                    <option value="/images/allah-muhammad-night.jpg">Allah &amp; Muhammad · Teak &amp; Gold (Night Glow)</option>
+                    <option value="/images/allah-muhammad-day.jpg">Allah &amp; Muhammad · Teak &amp; Gold (Daylight)</option>
+                    <option value="/images/allah-muhammad-pair.jpg">Allah &amp; Muhammad · Classic Pair</option>
+                    <option value="/images/allah-muhammad-compact-999.jpg">Allah &amp; Muhammad · Compact Pair (₹999)</option>
+                    <option value="/images/allah-muhammad-white-black.jpg">Allah &amp; Muhammad · White &amp; Black</option>
+                    <option value="/images/allah-muhammad-black-white.jpg">Allah &amp; Muhammad · Black &amp; White</option>
+                    <option value="/images/allah-muhammad-arch-white.jpg">Allah &amp; Muhammad · Arched Cream &amp; Wood</option>
+                    <option value="/images/allah-muhammad-round-minimal.jpg">Allah &amp; Muhammad · Round Frame</option>
+                    <option value="/images/makkah-madinah-teak-gold.jpg">Makkah &amp; Madinah · Teak &amp; Gold</option>
+                    <option value="/images/makkah-madinah-white-black.jpg">Makkah &amp; Madinah · White &amp; Black</option>
+                    <option value="/images/makkah-kaaba-single-999.jpg">Makkah Kaaba Single Frame (₹999)</option>
+                    <option value="/images/madinah-dome-single-999.jpg">Madinah Green Dome Single Frame (₹999)</option>
+                    <option value="/images/allahu-akbar-black-gold.jpg">Allahu Akbar · Black &amp; Gold (₹899)</option>
+                    <option value="/images/subhanallah-compact-white.jpg">SubhanAllah · Compact White (₹799)</option>
+                    <option value="/images/bismillah-door-strip.jpg">Bismillah Door Strip (₹799)</option>
+                    <option value="/images/alhamdulillah-minimal-white.jpg">Alhamdulillah · White &amp; Black</option>
+                    <option value="/images/subhanallah-triptych-white.jpg">SubhanAllah 3-Piece Set · White &amp; Black</option>
+                    <option value="/images/bismillah-foyer-frame.jpg">Bismillah Foyer Frame</option>
+                    <option value="/images/entrance-nameplate-led.jpg">MasyaAllah Door Plaque (LED)</option>
+                    <option value="/images/nikah-gift-stand.jpg">Nikah &amp; Eid Gift Stand (₹699)</option>
+                    <option value="/images/mihrab-wall-concept.jpg">Mihrab Prayer Corner Wall</option>
+                    <option value="/images/palace-muqarnas-concept.jpg">Grand Feature Prayer Wall</option>
+                    <option value="/images/backside-engineering-craft.jpg">Back-Side Craft &amp; Hanging Detail</option>
+                    <option value="/images/craft-macro-stack.jpg">Close-Up Wood &amp; Gold Layer Detail</option>
+                  </select>
+                </div>
+
+                <label class="dropzone dropzone-compact" id="visPhotoDropzone" for="visCustomPhoto">
+                  <input type="file" id="visCustomPhoto" accept="image/*" class="sr-only">
+                  <span class="dropzone-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="5" width="18" height="14" rx="2"/>
+                      <circle cx="9" cy="10.5" r="1.5"/>
+                      <path d="m21 16-4.5-4.5L8 19"/>
+                    </svg>
+                  </span>
+                  <span class="dropzone-title">Or pick a photo from your phone</span>
+                  <span class="dropzone-sub">Tap here to add a freshly clicked workshop photo</span>
+                </label>
+                <div id="visCustomPhotoPill" class="file-loaded-pill hidden">
+                  <span id="visCustomPhotoName" class="mono">workshop.jpg</span>
+                  <button type="button" id="btnClearVisPhoto" class="pill-clear-btn" aria-label="Use gallery photo instead">&times;</button>
+                </div>
+              </div>
+
+              <div class="deck-divider"></div>
+
+              <!-- STEP 2: Pick Post Style -->
+              <div class="deck-group">
+                <div class="step-heading">
+                  <span class="step-badge">2</span>
+                  <span>2. Pick Post Style</span>
+                </div>
+                <div class="template-cards" id="visTemplateCards" role="radiogroup" aria-label="Post styles">
+                  <button type="button" class="tpl-card active" data-tpl="day_night_split">
+                    <span class="tpl-thumb tpl-thumb-split" aria-hidden="true"><span></span><span></span></span>
+                    <span class="tpl-name">Day vs Night Split</span>
+                  </button>
+                  <button type="button" class="tpl-card" data-tpl="editorial_poster">
+                    <span class="tpl-thumb tpl-thumb-poster" aria-hidden="true"><span></span></span>
+                    <span class="tpl-name">Simple Poster</span>
+                  </button>
+                  <button type="button" class="tpl-card" data-tpl="nikah_gift">
+                    <span class="tpl-thumb tpl-thumb-mat" aria-hidden="true"><span></span></span>
+                    <span class="tpl-name">Nikah Gift Card</span>
+                  </button>
+                  <button type="button" class="tpl-card" data-tpl="whatsapp_proof">
+                    <span class="tpl-thumb tpl-thumb-proof" aria-hidden="true"><span></span><span></span></span>
+                    <span class="tpl-name">WhatsApp Price Card</span>
+                  </button>
+                  <button type="button" class="tpl-card" data-tpl="reel_cover">
+                    <span class="tpl-thumb tpl-thumb-reel" aria-hidden="true"><span></span></span>
+                    <span class="tpl-name">Insta Reel Cover</span>
+                  </button>
+                </div>
+
+                <div class="form-field">
+                  <label for="visFormat">Post Shape</label>
+                  <select id="visFormat" class="field-select">
+                    <option value="1080x1080">Square Post (Instagram / WhatsApp)</option>
+                    <option value="1080x1920">Tall Story / Reel (9:16)</option>
+                    <option value="1200x628">Wide Post (Facebook)</option>
+                  </select>
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-head">
+                    <label for="visWarmth">Warm Light Glow</label>
+                    <span class="mono slider-val" id="visWarmthVal">35%</span>
+                  </div>
+                  <input type="range" id="visWarmth" class="field-range" min="0" max="100" value="35">
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-head">
+                    <label for="visContrast">Photo Contrast</label>
+                    <span class="mono slider-val" id="visContrastVal">104%</span>
+                  </div>
+                  <input type="range" id="visContrast" class="field-range" min="80" max="135" value="104">
+                </div>
+
+                <label class="toggle-row" for="visQrSticker">
+                  <span>Add Scan-to-Order QR Code</span>
+                  <span class="toggle-switch">
+                    <input type="checkbox" id="visQrSticker">
+                    <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  </span>
+                </label>
+
+                <label class="toggle-row" for="visSafeZone">
+                  <span>Show Instagram Crop Lines</span>
+                  <span class="toggle-switch">
+                    <input type="checkbox" id="visSafeZone">
+                    <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="deck-divider"></div>
+
+              <!-- STEP 3: Edit Text & Save -->
+              <div class="deck-group">
+                <div class="step-heading">
+                  <span class="step-badge">3</span>
+                  <span>3. Edit Text &amp; Save</span>
+                </div>
+                <div class="form-field">
+                  <label for="visHeadline">Main Text on Photo</label>
+                  <input type="text" id="visHeadline" class="field-input" value="Warm Light. Sacred Wood.">
+                </div>
+                <div class="form-field">
+                  <label for="visPricePill">Price Badge</label>
+                  <input type="text" id="visPricePill" class="field-input" value="₹2,499 · Free Chennai Delivery">
+                </div>
+                <div class="field-row-2">
+                  <div class="form-field">
+                    <label for="visHandle">Instagram Handle</label>
+                    <input type="text" id="visHandle" class="field-input" value="@salmadesigns.chennai">
+                  </div>
+                  <div class="form-field">
+                    <label for="visSpecNote">Size &amp; Wood Line</label>
+                    <input type="text" id="visSpecNote" class="field-input" value='12"×12" · Teak Wood'>
+                  </div>
+                </div>
+              </div>
+
+              <div class="deck-actions-row">
+                <button type="button" id="btnExportPng" class="btn btn-obsidian btn-block">Save Image (PNG)</button>
+                <button type="button" id="btnExportCarousel" class="btn btn-outline btn-block">Save 4-Slide Carousel</button>
+                <button type="button" id="btnExportReel" class="btn btn-outline btn-block deck-action-full">Make 6-Sec Reel Video</button>
+                <button type="button" id="btnSaveSocialQueue" class="btn btn-brass btn-block deck-action-full">Save to Daily Post Ideas</button>
+              </div>
+            </div>
+
+            <!-- Right Preview Stage + Optional AI Room Background -->
+            <div class="visual-stage-col">
+              <div class="visual-stage-shell">
+                <div class="visual-stage-bar">
+                  <div class="vis-stage-bar-left">
+                    <span class="stage-chip" id="visTemplateBadge">Day vs Night Split</span>
+                    <button type="button" class="btn btn-dark-ghost btn-xs hidden" id="btnVisExitCarousel">Back to Single Post</button>
+                  </div>
+                  <span class="mono stage-meta" id="visCanvasMeta">1080 × 1080 · Ready to Save</span>
+                </div>
+                <div class="vis-reel-progress hidden" id="visReelProgress" role="status">
+                  <div class="vis-reel-progress-head">
+                    <span id="visReelProgressText">Making your 6-sec Reel video... 0%</span>
+                    <span class="mono" id="visReelProgressPct">0%</span>
+                  </div>
+                  <div class="vis-reel-track"><div class="vis-reel-fill" id="visReelProgressFill" style="width:0%;"></div></div>
+                </div>
+                <div class="visual-checkerboard">
+                  <canvas id="visualCanvas" width="1080" height="1080"></canvas>
+                </div>
+                <div class="visual-stage-foot">
+                  <span class="stage-foot-note">Crop guide lines never appear on your saved image. Tap any of the 4 slides below to preview.</span>
+                </div>
+                <!-- 4-Slide Carousel Strip -->
+                <div class="vis-carousel-strip" id="visCarouselStrip" aria-label="4-Slide Instagram Carousel preview">
+                  <button type="button" class="carousel-thumb-btn" data-carousel-slide="1">
+                    <canvas id="carouselThumb1" width="216" height="216"></canvas>
+                    <span class="carousel-thumb-label">1. Cover</span>
+                  </button>
+                  <button type="button" class="carousel-thumb-btn" data-carousel-slide="2">
+                    <canvas id="carouselThumb2" width="216" height="216"></canvas>
+                    <span class="carousel-thumb-label">2. Day vs Night</span>
+                  </button>
+                  <button type="button" class="carousel-thumb-btn" data-carousel-slide="3">
+                    <canvas id="carouselThumb3" width="216" height="216"></canvas>
+                    <span class="carousel-thumb-label">3. Back Craft</span>
+                  </button>
+                  <button type="button" class="carousel-thumb-btn" data-carousel-slide="4">
+                    <canvas id="carouselThumb4" width="216" height="216"></canvas>
+                    <span class="carousel-thumb-label">4. Order &amp; UPI</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Optional AI Room Background Card -->
+              <div class="surface-card ai-scene-card" id="aiSceneCard">
+                <div class="ai-scene-head">
+                  <div class="card-head-left">
+                    <h2 class="card-title">Make New Room Background (Optional AI)</h2>
+                    <span class="status-pill status-neutral" id="aiSceneKeyBadge">Optional AI Key</span>
+                  </div>
+                  <span class="ai-scene-sub">Creates a realistic room photo right on your preview</span>
+                </div>
+                <form id="aiSceneForm" class="ai-scene-row">
+                  <input
+                    type="text"
+                    id="aiScenePrompt"
+                    class="field-input"
+                    placeholder="e.g. Bright Chennai living room, cream sofa, Allah &amp; Muhammad White &amp; Black pair"
+                  >
+                  <button type="submit" id="btnGenerateScene" class="btn btn-brass">Create Room Photo</button>
+                </form>
+                <div id="aiSceneKeyBanner" class="ai-key-banner hidden" role="status">
+                  <div class="ai-key-banner-copy">
+                    <strong>AI Room Photo Key Needed</strong>
+                    <span id="aiSceneKeyMsg">Add your optional AI Room Photo Key in My Website to generate room photos.</span>
+                  </div>
+                  <button type="button" id="btnJumpGeminiSettings" class="btn btn-obsidian btn-sm">Open My Website &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             4. MY WEBSITE MODULE (Clean 3-Card Layout)
+             ================================================================ -->
+        <section class="studio-tab" id="tab-website">
+          <div class="module-head">
+            <div>
+              <h1 class="module-title">My Website</h1>
+              <p class="module-sub">Update your WhatsApp number, UPI QR, frame prices, PIN, and backups.</p>
+            </div>
+            <div class="module-actions">
+              <a href="/" target="_blank" rel="noopener" class="btn btn-outline">View My Website &#8599;</a>
+              <button type="button" id="btnAddProductTop" class="btn btn-brass">+ Add New Frame</button>
+            </div>
+          </div>
+
+          <div class="cms-split">
+            <!-- Left Column: Card 1 (Contact, UPI & Heading) + Card 3 (Safety, PIN & Backups) -->
+            <div class="cms-left-col">
+              <!-- CARD 1: Shop Contact, UPI & Top Heading -->
+              <div class="surface-card">
+                <div class="card-head">
+                  <h2 class="card-title">1. Shop Contact, UPI &amp; Top Heading</h2>
+                  <span class="status-pill status-pass">Live on Site</span>
+                </div>
+                <form id="settingsForm" class="cms-form">
+                  <div class="form-field">
+                    <label for="setWhatsapp">WhatsApp Number (with 91)</label>
+                    <input type="text" id="setWhatsapp" class="field-input mono" placeholder="919840000000">
+                    <span class="field-hint">Customers tap Order on WhatsApp to message this number.</span>
+                  </div>
+
+                  <div class="field-row-2">
+                    <div class="form-field">
+                      <label for="setUpiId">GPay / PhonePe UPI ID</label>
+                      <input type="text" id="setUpiId" class="field-input mono" placeholder="salmadesigns@okhdfcbank">
+                      <span class="field-hint">Customers scan this to pay 50% advance.</span>
+                    </div>
+                    <div class="form-field">
+                      <label for="setUpiName">Name Shown on UPI</label>
+                      <input type="text" id="setUpiName" class="field-input" placeholder="Salma Designs Chennai">
+                      <span class="field-hint">Your shop name shown inside GPay / PhonePe.</span>
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="setAnnouncement">Website Top Announcement</label>
+                    <input type="text" id="setAnnouncement" class="field-input">
+                    <span class="field-hint">Short strip at the very top (e.g. Made in Chennai · Ships in 48 hrs).</span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="setHeroHeadline">Main Website Headline</label>
+                    <input type="text" id="setHeroHeadline" class="field-input" required>
+                    <span class="field-hint">Big welcome title on your home page (keep under 5 words).</span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="setHeroSubline">Small Line Below Headline</label>
+                    <input type="text" id="setHeroSubline" class="field-input" required>
+                    <span class="field-hint">One short line explaining your wood &amp; LED frames.</span>
+                  </div>
+
+                  <div class="field-row-2">
+                    <div class="form-field">
+                      <label for="setCurrency">Default Currency</label>
+                      <select id="setCurrency" class="field-select">
+                        <option value="INR">₹ India</option>
+                        <option value="MYR">RM Malaysia</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="setInstagram">Instagram Name</label>
+                      <input type="text" id="setInstagram" class="field-input" placeholder="@salmadesigns.chennai">
+                    </div>
+                  </div>
+
+                  <div class="field-row-2">
+                    <div class="form-field">
+                      <label for="setFacebook">Facebook Page</label>
+                      <input type="text" id="setFacebook" class="field-input" placeholder="SalmaDesignsChennai">
+                    </div>
+                    <div class="form-field">
+                      <label for="setDuitnowNote">Malaysia Payment Note</label>
+                      <input type="text" id="setDuitnowNote" class="field-input" placeholder="DuitNow QR shared on WhatsApp">
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-whatsapp btn-block btn-lg-touch">Save &amp; Update Website</button>
+                </form>
+              </div>
+
+              <!-- CARD 3: Safety, PIN & Backups -->
+              <div class="surface-card" id="cmsSecurityCard">
+                <div class="card-head">
+                  <h2 class="card-title">3. Safety, PIN &amp; Backups</h2>
+                  <span class="status-pill status-neutral mono" id="studioPinStatusPill">Default 1234</span>
+                </div>
+
+                <form id="securityForm" class="cms-form">
+                  <div class="form-field">
+                    <label for="setStudioPin">Change 4-Digit Studio PIN</label>
+                    <input type="password" id="setStudioPin" class="field-input mono" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Enter new 4-digit PIN (or leave blank)">
+                    <span class="field-hint">Keeps your orders and money totals private on shared phones.</span>
+                  </div>
+
+                  <div class="form-field" id="cmsPaymentsAiBox">
+                    <div class="label-with-badge">
+                      <label for="setGeminiKey">AI Room Photo Key (Optional)</label>
+                      <span class="status-pill status-pass hidden" id="geminiStatusPill">Ready &#10003;</span>
+                    </div>
+                    <input type="password" id="setGeminiKey" class="field-input mono" autocomplete="off" placeholder="Optional — leave blank if not using AI rooms">
+                    <span class="field-hint">Only needed for "Make New Room Background" in Make Insta Post.</span>
+                  </div>
+
+                  <button type="submit" class="btn btn-obsidian btn-block">Save PIN &amp; AI Key</button>
+                </form>
+
+                <div class="cms-exports-strip" id="cmsExportsCard">
+                  <div class="cms-subsection-head">
+                    <span class="deck-group-label">Safe Copies &amp; Catalog</span>
+                    <span class="cms-subsection-note">1-tap downloads to your computer</span>
+                  </div>
+                  <div class="cms-exports-actions">
+                    <button type="button" class="btn btn-outline btn-sm" id="btnDownloadSqliteDb">Save Backup Copy (.db)</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnExportMetaCsv">Download WhatsApp Catalog</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnDownloadJsonSnap">Save Data Copy (.json)</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CARD 2: Your 19 Frames & Prices -->
+            <div class="surface-card">
+              <div class="card-head">
+                <div class="card-head-left">
+                  <h2 class="card-title" id="cmsProductsHeading">2. Your 19 Frames &amp; Prices</h2>
+                  <span class="count-chip mono" id="cmsProductCount">0</span>
+                </div>
+                <button type="button" id="btnAddProduct" class="btn btn-brass btn-sm">+ Add New Frame</button>
+              </div>
+              <p class="field-hint" style="margin:-6px 0 12px;">Switch any frame on or off for your live website, or tap Edit to change prices.</p>
+              <div class="cms-product-grid" id="cmsProductsList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             5. CUSTOMER ORDERS MODULE
+             ================================================================ -->
+        <section class="studio-tab" id="tab-orders">
+          <div class="module-head">
+            <div>
+              <h1 class="module-title">Customer Orders</h1>
+              <p class="module-sub">Follow every customer from first WhatsApp message to packed delivery.</p>
+            </div>
+            <div class="module-actions">
+              <a href="/api/orders/export.csv" download="salma-orders.csv" class="btn btn-outline">Download Excel (CSV)</a>
+              <button type="button" id="btnOrdersNew" class="btn btn-obsidian">+ New Order</button>
+            </div>
+          </div>
+
+          <div class="kanban-scroll">
+            <div class="kanban-board" id="kanbanBoard"></div>
+          </div>
+
+          <div class="floor-split">
+            <div class="surface-card">
+              <div class="card-head">
+                <h2 class="card-title">Wood, Acrylic &amp; LED Stock</h2>
+                <span class="meta-pill">Tap + / &minus; to update</span>
+              </div>
+              <div class="stock-grid" id="inventoryList"></div>
+            </div>
+
+            <div class="surface-card">
+              <div class="card-head">
+                <h2 class="card-title">Leftover Wood Pieces</h2>
+                <span class="meta-pill">Save on small frames</span>
+              </div>
+              <form id="remnantForm" class="remnant-form">
+                <input type="text" id="remMaterial" class="field-input" placeholder="Wood or Acrylic (e.g. 18mm Teak Wood)" required>
+                <div class="remnant-dims">
+                  <input type="number" id="remW" class="field-input mono" placeholder="Width mm" required min="50">
+                  <input type="number" id="remH" class="field-input mono" placeholder="Height mm" required min="50">
+                </div>
+                <input type="text" id="remNotes" class="field-input" placeholder="Note (e.g. Fits 4 small Nikah stands)">
+                <button type="submit" class="btn btn-obsidian btn-sm">+ Add Leftover Piece</button>
+              </form>
+              <div class="remnant-stack" id="remnantsList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             6. DAILY POST IDEAS MODULE
+             ================================================================ -->
+        <section class="studio-tab" id="tab-social">
+          <div class="module-head">
+            <div>
+              <h1 class="module-title">Daily Instagram &amp; Facebook Post Ideas</h1>
+              <p class="module-sub">Ready captions to copy and post — tap once, paste on Instagram or WhatsApp.</p>
+            </div>
+            <div class="segmented-pill social-filter" id="socialPlatformFilter" role="tablist" aria-label="Filter by app">
+              <button type="button" data-platform="All" class="active">All</button>
+              <button type="button" data-platform="Instagram">Instagram</button>
+              <button type="button" data-platform="Facebook">Facebook</button>
+            </div>
+          </div>
+
+          <!-- 4 Quick Ad Caption Cards -->
+          <div class="hook-bar-head">
+            <h2 class="section-kicker">Ready Ad Captions (Tap to Copy)</h2>
+          </div>
+          <div class="hook-cards-grid" id="hookTemplates"></div>
+
+          <!-- 10-Day Posting Plan -->
+          <div class="hook-bar-head" style="margin-top:22px;">
+            <h2 class="section-kicker">10-Day Posting Plan</h2>
+            <span class="mono section-count" id="socialVisibleCount">10 posts</span>
+          </div>
+          <div class="social-cards-grid" id="socialSchedule"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Dark Floating Bottom Tab Bar (< 768px) -->
+  <nav class="mobile-dock" aria-label="Mobile studio navigation">
+    <button type="button" class="dock-item active" data-tab="overview">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Today</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="cnc">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16"/><path d="M6 16V8.5L12 4l6 4.5V16"/></svg>
+      <span>Cut Files</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="visuals">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15.5-5-5L6 20"/></svg>
+      <span>Insta</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="website">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17"/></svg>
+      <span>Website</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="orders">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+      <span>Orders</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="social">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4.5"/><circle cx="12" cy="12" r="4"/></svg>
+      <span>Ideas</span>
+    </button>
+  </nav>
+
+  <!-- ? Easy Guide Modal -->
+  <div class="modal-backdrop" id="easyGuideModal" role="dialog" aria-modal="true" aria-labelledby="easyGuideModalTitle">
+    <div class="modal-sheet modal-sheet-guide">
+      <div class="modal-head">
+        <div class="card-head-left">
+          <span class="status-pill status-brass">4 Easy Steps</span>
+          <h2 class="modal-title" id="easyGuideModalTitle">How to Use Salma Studio</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeEasyGuideModal" aria-label="Close guide">&times;</button>
+      </div>
+
+      <div class="guide-modal-steps">
+        <div class="guide-modal-step">
+          <span class="guide-step-num">1</span>
+          <div class="guide-step-body">
+            <strong>1. Take Order</strong>
+            <p>Customer messages on WhatsApp? Tap <b>+ New Order</b> and send their <b>Proof &amp; UPI Link</b>.</p>
+          </div>
+          <button type="button" class="btn btn-obsidian btn-xs" data-guide-action="new-order">+ New Order</button>
+        </div>
+
+        <div class="guide-modal-step">
+          <span class="guide-step-num">2</span>
+          <div class="guide-step-body">
+            <strong>2. Cut on CNC</strong>
+            <p>Once they pay 50% advance, tap <b>Open Cut File</b> on their order and download the <b>.DXF</b>.</p>
+          </div>
+          <button type="button" class="btn btn-brass btn-xs" data-guide-action="jump-cnc">Cut Files</button>
+        </div>
+
+        <div class="guide-modal-step">
+          <span class="guide-step-num">3</span>
+          <div class="guide-step-body">
+            <strong>3. Pack &amp; Collect</strong>
+            <p>Frame ready? Print the <b>Gift &amp; Packing Slip</b> and send the <b>Balance UPI Link</b>.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-xs" data-guide-action="jump-orders">Orders</button>
+        </div>
+
+        <div class="guide-modal-step">
+          <span class="guide-step-num">4</span>
+          <div class="guide-step-body">
+            <strong>4. Post Daily</strong>
+            <p>Open <b>Make Insta Post</b> to save a ready photo or 6-sec Reel for Instagram &amp; WhatsApp!</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-xs" data-guide-action="jump-visuals">Make Post</button>
+        </div>
+      </div>
+
+      <div class="guide-faq-box">
+        <div class="guide-faq-item">
+          <strong>Need to change a price or UPI ID?</strong>
+          <span>Open <b>My Website</b> in the left menu and tap <b>Save &amp; Update Website</b>.</span>
+        </div>
+        <div class="guide-faq-item">
+          <strong>Want extra CNC settings (bit size, sheet nesting, G-Code)?</strong>
+          <span>Switch from <b>Simple Mode</b> to <b>Pro CNC Tools</b> at the top of Cut Files (CNC).</span>
+        </div>
+        <div class="guide-faq-item">
+          <strong>Want to keep a safe backup?</strong>
+          <span>Tap <b>Save Backup</b> anytime on Today's Work or My Website.</span>
+        </div>
+      </div>
+
+      <div class="guide-modal-foot">
+        <button type="button" class="btn btn-outline btn-sm" id="btnPinQuickGuide">Show 4-Step Guide on Today's Work</button>
+        <button type="button" class="btn btn-obsidian btn-sm" id="btnCloseEasyGuideDone">Got It!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Find Modal (Also opens silently via Cmd/Ctrl+K) -->
+  <div class="modal-backdrop cmd-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick find">
+    <div class="cmd-panel">
+      <div class="cmd-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input type="text" id="cmdSearchInput" class="cmd-input" placeholder="Search customer name, order ID, or studio tool..." autocomplete="off" spellcheck="false">
+        <kbd class="kbd-chip kbd-light">ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResultsList" role="listbox"></div>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+        <span><kbd>↵</kbd> Open</span>
+        <span>Type a customer name or action</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Customer Order Modal -->
+  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="orderModalTitle">New Customer Order</h2>
+        <button type="button" class="modal-close" id="closeOrderModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="newOrderForm" class="modal-form">
+        <div class="field-row-2">
+          <div class="form-field">
+            <label for="ordCustomer">Customer Name</label>
+            <input type="text" id="ordCustomer" class="field-input" required placeholder="e.g. Ayesha Siddiqui">
+          </div>
+          <div class="form-field">
+            <label for="ordPhone">WhatsApp Phone</label>
+            <input type="tel" id="ordPhone" class="field-input mono" placeholder="+91 98400 11223">
+          </div>
+        </div>
+        <div class="field-row-2">
+          <div class="form-field">
+            <label for="ordArea">Delivery Area</label>
+            <input type="text" id="ordArea" class="field-input" value="Chennai" placeholder="Anna Nagar / OMR">
+          </div>
+          <div class="form-field">
+            <label for="ordProduct">Frame Design</label>
+            <select id="ordProduct" class="field-select"></select>
+          </div>
+        </div>
+        <div class="field-row-2">
+          <div class="form-field">
+            <label for="ordSize">Size</label>
+            <input type="text" id="ordSize" class="field-input mono" value='2× 12"×12"'>
+          </div>
+          <div class="form-field">
+            <label for="ordFinish">Wood &amp; Color</label>
+            <select id="ordFinish" class="field-select">
+              <option value="Burmese Teak">Teak Wood &amp; Gold</option>
+              <option value="White & Black">White &amp; Black</option>
+              <option value="Black & White">Black &amp; White</option>
+              <option value="Ivory & Oak">Cream &amp; Wood</option>
+              <option value="Smoked Walnut">Dark Walnut</option>
+              <option value="Matte Obsidian">Matte Black</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row-2">
+          <div class="form-field">
+            <label for="ordPower">LED Light Option</label>
+            <select id="ordPower" class="field-select">
+              <option value="Warm 3000K Plug-In LED">Warm LED (Plug-In)</option>
+              <option value="Cordless Battery Pack">Cordless Battery LED</option>
+              <option value="Classic Non-LED">No LED (Classic)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="ordTotalInr">Total Price (₹)</label>
+            <input type="number" id="ordTotalInr" class="field-input mono" value="2499" min="100">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="ordInscription">Custom Name or Special Note</label>
+          <input type="text" id="ordInscription" class="field-input" placeholder="e.g. Flat 4B, Rahman Family, deliver before Friday">
+        </div>
+        <button type="submit" class="btn btn-obsidian btn-block">Save Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Frame Modal -->
+  <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="productModalTitle">Edit Frame</h2>
+        <button type="button" class="modal-close" id="closeProductModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="productForm" class="modal-form">
+        <input type="hidden" id="prodId">
+        <div class="prod-modal-preview">
+          <img id="prodImagePreview" src="/images/allah-muhammad-night.jpg" alt="Frame preview">
+          <div class="form-field" style="flex:1;">
+            <label for="prodTitle">Frame Name</label>
+            <input type="text" id="prodTitle" class="field-input" required placeholder="e.g. Allah &amp; Muhammad Pair">
+          </div>
+        </div>
+        <div class="field-row-2">
+          <div class="form-field">
+            <label for="prodCategory">Section</label>
+            <select id="prodCategory" class="field-select">
+              <option value="Pairs">Pairs</option>
+              <option value="Makkah &amp; Madinah">Makkah &amp; Madinah</option>
+              <option value="Frames">Frames</option>
+              <option value="Plaques">Plaques</option>
+              <option value="Gifts">Gifts</option>
+              <option value="Walls">Walls</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="prodSize">Size (Inches)</label>
+            <input type="text" id="prodSize" class="field-input mono" placeholder='2× 12"×12"' required>
+          </div>
+        </div>
+        <div class="field-row-2">
+          <div class="form-field">
+            <label for="prodInr">Classic Price (₹)</label>
+            <input type="number" id="prodInr" class="field-input mono" required min="1">
+          </div>
+          <div class="form-field">
+            <label for="prodLedInr">With LED Price (₹)</label>
+            <input type="number" id="prodLedInr" class="field-input mono" required min="1">
+          </div>
+        </div>
+        <div class="field-row-2">
+          <div class="form-field">
+            <label for="prodMyr">Classic Price (RM)</label>
+            <input type="number" id="prodMyr" class="field-input mono" required min="1">
+          </div>
+          <div class="form-field">
+            <label for="prodLedMyr">With LED Price (RM)</label>
+            <input type="number" id="prodLedMyr" class="field-input mono" required min="1">
+          </div>
+        </div>
+        <div class="field-row-2">
+          <div class="form-field">
+            <label for="prodImage">Frame Photo</label>
+            <select id="prodImage" class="field-select">
+              <option value="/images/allah-muhammad-night.jpg">Allah &amp; Muhammad · Teak &amp; Gold (Night)</option>
+              <option value="/images/allah-muhammad-day.jpg">Allah &amp; Muhammad · Teak &amp; Gold (Day)</option>
+              <option value="/images/allah-muhammad-pair.jpg">Allah &amp; Muhammad · Classic Pair</option>
+              <option value="/images/allah-muhammad-compact-999.jpg">Allah &amp; Muhammad · Compact Pair (₹999)</option>
+              <option value="/images/allah-muhammad-white-black.jpg">Allah &amp; Muhammad · White &amp; Black</option>
+              <option value="/images/allah-muhammad-black-white.jpg">Allah &amp; Muhammad · Black &amp; White</option>
+              <option value="/images/allah-muhammad-arch-white.jpg">Allah &amp; Muhammad · Arched Cream &amp; Wood</option>
+              <option value="/images/allah-muhammad-round-minimal.jpg">Allah &amp; Muhammad · Round Frame</option>
+              <option value="/images/makkah-madinah-teak-gold.jpg">Makkah &amp; Madinah · Teak &amp; Gold</option>
+              <option value="/images/makkah-madinah-white-black.jpg">Makkah &amp; Madinah · White &amp; Black</option>
+              <option value="/images/makkah-kaaba-single-999.jpg">Makkah Kaaba Single Frame (₹999)</option>
+              <option value="/images/madinah-dome-single-999.jpg">Madinah Green Dome Single Frame (₹999)</option>
+              <option value="/images/allahu-akbar-black-gold.jpg">Allahu Akbar · Black &amp; Gold (₹899)</option>
+              <option value="/images/subhanallah-compact-white.jpg">SubhanAllah · Compact White (₹799)</option>
+              <option value="/images/bismillah-door-strip.jpg">Bismillah Door Strip (₹799)</option>
+              <option value="/images/alhamdulillah-minimal-white.jpg">Alhamdulillah · White &amp; Black</option>
+              <option value="/images/subhanallah-triptych-white.jpg">SubhanAllah 3-Piece Set · White &amp; Black</option>
+              <option value="/images/bismillah-foyer-frame.jpg">Bismillah Foyer Frame</option>
+              <option value="/images/entrance-nameplate-led.jpg">MasyaAllah Door Plaque (LED)</option>
+              <option value="/images/nikah-gift-stand.jpg">Nikah &amp; Eid Gift Stand (₹699)</option>
+              <option value="/images/mihrab-wall-concept.jpg">Mihrab Prayer Corner Wall</option>
+              <option value="/images/palace-muqarnas-concept.jpg">Grand Feature Prayer Wall</option>
+              <option value="/images/backside-engineering-craft.jpg">Back-Side Craft &amp; Hanging Detail</option>
+              <option value="/images/craft-macro-stack.jpg">Close-Up Wood &amp; Gold Layer Detail</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="prodBadge">Small Tag (Optional)</label>
+            <input type="text" id="prodBadge" class="field-input" placeholder="e.g. Bestseller">
+          </div>
+        </div>
+        <label class="toggle-row" for="prodActive">
+          <span>Show on My Website</span>
+          <span class="toggle-switch">
+            <input type="checkbox" id="prodActive" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </span>
+        </label>
+        <button type="submit" class="btn btn-whatsapp btn-block">Save Frame to Website</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Spelling Approval Safety Modal (Before Moving to 4. Cutting) -->
+  <div class="modal-backdrop" id="proofGateModal" role="dialog" aria-modal="true" aria-labelledby="proofGateTitle">
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="modal-head">
+        <div class="card-head-left">
+          <span class="status-pill status-warn">Quick Check</span>
+          <h2 class="modal-title" id="proofGateTitle">Wait — customer hasn't approved spelling yet!</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeProofGateModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="gate-summary-box" id="proofGateSummary">
+        <strong class="mono" id="proofGateOrderId">SLM-1001</strong>
+        <p id="proofGateBody">Wait — customer hasn't approved spelling yet! Send their Proof Link on WhatsApp before cutting wood.</p>
+      </div>
+      <div class="gate-actions-stack">
+        <button type="button" class="btn btn-brass btn-block" id="btnProofGateCopy">Copy Proof Link</button>
+        <a href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-block" id="btnProofGateWa">Send Proof on WhatsApp</a>
+        <div class="field-row-2">
+          <button type="button" class="btn btn-outline btn-block" id="btnProofGateCancel">Go Back</button>
+          <button type="button" class="btn btn-danger-ghost btn-block" id="btnProofGateOverride">Cut Anyway</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Balance Unpaid Safety Modal (Before Moving to 6. Sent!) -->
+  <div class="modal-backdrop" id="balanceGateModal" role="dialog" aria-modal="true" aria-labelledby="balanceGateTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="card-head-left">
+          <span class="status-pill status-danger">Payment Check</span>
+          <h2 class="modal-title" id="balanceGateTitle">Wait — balance is still unpaid!</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeBalanceGateModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="gate-balance-hero">
+        <div>
+          <span class="gate-balance-label">Customer &amp; Order</span>
+          <strong id="balGateOrderInfo">SLM-1001 · Customer</strong>
+        </div>
+        <div class="gate-balance-amt">
+          <span class="gate-balance-label">Amount Left to Collect</span>
+          <strong class="mono" id="balGateAmount">₹0</strong>
+        </div>
+      </div>
+      <div class="gate-actions-stack">
+        <button type="button" class="btn btn-outline btn-block" id="btnBalGateCopyUpi">Copy Balance UPI Link</button>
+        <button type="button" class="btn btn-whatsapp btn-block" id="btnBalGateMarkPaid">Got Full Payment — Mark Sent!</button>
+        <div class="deck-divider"></div>
+        <div class="form-field">
+          <label for="balGateOverrideReason">Or send as Cash on Delivery / Trusted Customer</label>
+          <div class="preset-pills" id="balGateReasonChips">
+            <button type="button" class="preset-chip" data-bal-reason="Cash on Delivery (Porter)">Cash on Delivery</button>
+            <button type="button" class="preset-chip" data-bal-reason="Trusted Repeat Customer">Trusted Repeat</button>
+            <button type="button" class="preset-chip" data-bal-reason="Apartment Group Bill">Apartment Group</button>
+          </div>
+          <input type="text" id="balGateOverrideReason" class="field-input" value="Cash on Delivery (Porter)" placeholder="e.g. Cash on Delivery via Porter">
+        </div>
+        <button type="button" class="btn btn-brass btn-block" id="btnBalGateOverride">Send as Cash on Delivery</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delivery & Tracking Modal -->
+  <div class="modal-backdrop" id="carrierModal" role="dialog" aria-modal="true" aria-labelledby="carrierModalTitle">
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="modal-head">
+        <h2 class="modal-title" id="carrierModalTitle">Delivery &amp; Tracking</h2>
+        <button type="button" class="modal-close" id="closeCarrierModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="carrierForm" class="modal-form">
+        <input type="hidden" id="carrierOrderId">
+        <div class="gate-summary-box" id="carrierBoxSummary">Safe foam box size</div>
+        <div class="form-field">
+          <label for="carrierName">Delivery Partner</label>
+          <select id="carrierName" class="field-select">
+            <option value="Porter 2W">Porter 2-Wheeler (Chennai Same-Day)</option>
+            <option value="Shiprocket">Shiprocket (All India Courier)</option>
+            <option value="BlueDart">BlueDart Express</option>
+            <option value="DTDC">DTDC Courier</option>
+            <option value="DHL / Aramex MY">DHL / Aramex (Malaysia)</option>
+            <option value="Self Pickup">Customer Self Pickup (Chennai)</option>
+          </select>
+        </div>
+        <div class="field-row-2">
+          <div class="form-field">
+            <label for="carrierTrackingId">Tracking Number</label>
+            <input type="text" id="carrierTrackingId" class="field-input mono" placeholder="e.g. SR-8841209">
+          </div>
+          <div class="form-field">
+            <label for="carrierWeightKg">Parcel Weight (kg)</label>
+            <input type="number" id="carrierWeightKg" class="field-input mono" step="0.1" min="0.2" placeholder="2.1">
+          </div>
+        </div>
+        <div class="field-row-2">
+          <button type="submit" class="btn btn-obsidian btn-block">Save Delivery</button>
+          <button type="button" class="btn btn-whatsapp btn-block" id="btnCarrierCopyWa">Copy WhatsApp Msg</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Studio Toast Notification -->
+  <div class="studio-toast" id="studioToast" role="status" aria-live="polite"></div>
+
+  <script src="/studio.js" defer></script>
+</body>
+</html>

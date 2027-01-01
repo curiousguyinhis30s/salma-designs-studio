@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+salma_studio.db
+salma_studio.db-*
+public/images/generated/
+*.log

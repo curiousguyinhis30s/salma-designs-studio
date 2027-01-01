@@ -1,0 +1,2790 @@
+/* Salma Designs — Chennai Storefront Controller */
+(() => {
+  'use strict';
+
+  const PAIR_DAY_IMG = '/images/allah-muhammad-day.jpg';
+  const PAIR_NIGHT_IMG = '/images/allah-muhammad-night.jpg';
+
+  const LEGACY_ANNOUNCEMENTS = new Set([
+    'Made in Chennai · Ships in 48 hrs · 50% UPI Advance'
+  ]);
+  const LEGACY_SUBLINES = new Set([
+    'Teak wood, acoustic felt & warm LED. Made in Chennai.'
+  ]);
+
+  const FALLBACK_SETTINGS = {
+    brand_name: 'Salma Designs',
+    hero_headline: 'Allah & Muhammad Wall Frames',
+    hero_subline: 'Starts at ₹499 · Made in Chennai · Home Delivery',
+    announcement: 'Starts at ₹499 · Most Frames Under ₹1,199 · Pay 50% UPI to Order',
+    whatsapp_number: '919840000000',
+    instagram_handle: '@salmadesigns.chennai',
+    facebook_page: 'SalmaDesignsChennai',
+    default_currency: 'INR'
+  };
+
+  /* 19-Design Volume Catalog (used offline or until /api/bootstrap responds) */
+  const FALLBACK_PRODUCTS = [
+    {
+      id: 14,
+      slug: 'allah-muhammad-compact-999',
+      template_id: 'allah_muhammad_pair',
+      title: 'Allah & Muhammad Compact Pair',
+      category: 'Pairs',
+      size: '2× 10"×10"',
+      w_mm: 254,
+      h_mm: 254,
+      price_inr: 999,
+      price_led_inr: 1299,
+      price_myr: 99,
+      price_led_myr: 129,
+      image: '/images/allah-muhammad-compact-999.jpg',
+      badge: '₹999 Hit',
+      active: 1
+    },
+    {
+      id: 1,
+      slug: 'allah-muhammad-pair',
+      template_id: 'allah_muhammad_pair',
+      title: 'Allah & Muhammad · Teak & Gold',
+      category: 'Pairs',
+      size: '2× 12"×12"',
+      w_mm: 305,
+      h_mm: 305,
+      price_inr: 1099,
+      price_led_inr: 1499,
+      price_myr: 109,
+      price_led_myr: 149,
+      image: '/images/allah-muhammad-pair.jpg',
+      badge: 'Bestseller',
+      active: 1
+    },
+    {
+      id: 6,
+      slug: 'allah-muhammad-white-black',
+      template_id: 'allah_muhammad_pair',
+      title: 'Allah & Muhammad · White & Black',
+      category: 'Pairs',
+      size: '2× 12"×12"',
+      w_mm: 305,
+      h_mm: 305,
+      price_inr: 1099,
+      price_led_inr: 1499,
+      price_myr: 109,
+      price_led_myr: 149,
+      image: '/images/allah-muhammad-white-black.jpg',
+      badge: 'White & Black',
+      active: 1
+    },
+    {
+      id: 7,
+      slug: 'allah-muhammad-black-white',
+      template_id: 'allah_muhammad_pair',
+      title: 'Allah & Muhammad · Black & White',
+      category: 'Pairs',
+      size: '2× 12"×12"',
+      w_mm: 305,
+      h_mm: 305,
+      price_inr: 1099,
+      price_led_inr: 1499,
+      price_myr: 109,
+      price_led_myr: 149,
+      image: '/images/allah-muhammad-black-white.jpg',
+      badge: 'Black & White',
+      active: 1
+    },
+    {
+      id: 15,
+      slug: 'makkah-kaaba-single-999',
+      template_id: 'makkah_madinah_pair',
+      title: 'Makkah Kaaba Wall Frame',
+      category: 'Makkah & Madinah',
+      size: '12"×16"',
+      w_mm: 305,
+      h_mm: 406,
+      price_inr: 899,
+      price_led_inr: 1199,
+      price_myr: 89,
+      price_led_myr: 119,
+      image: '/images/makkah-kaaba-single-999.jpg',
+      badge: 'Under ₹999',
+      active: 1
+    },
+    {
+      id: 16,
+      slug: 'madinah-dome-single-999',
+      template_id: 'makkah_madinah_pair',
+      title: 'Madinah Green Dome Frame',
+      category: 'Makkah & Madinah',
+      size: '12"×16"',
+      w_mm: 305,
+      h_mm: 406,
+      price_inr: 899,
+      price_led_inr: 1199,
+      price_myr: 89,
+      price_led_myr: 119,
+      image: '/images/madinah-dome-single-999.jpg',
+      badge: 'Under ₹999',
+      active: 1
+    },
+    {
+      id: 11,
+      slug: 'makkah-madinah-teak-gold',
+      template_id: 'makkah_madinah_pair',
+      title: 'Makkah & Madinah · Teak & Gold',
+      category: 'Makkah & Madinah',
+      size: '2× 12"×16"',
+      w_mm: 305,
+      h_mm: 406,
+      price_inr: 1399,
+      price_led_inr: 1799,
+      price_myr: 139,
+      price_led_myr: 179,
+      image: '/images/makkah-madinah-teak-gold.jpg',
+      badge: 'Bestseller',
+      active: 1
+    },
+    {
+      id: 10,
+      slug: 'makkah-madinah-white-black',
+      template_id: 'makkah_madinah_pair',
+      title: 'Makkah & Madinah · White & Black',
+      category: 'Makkah & Madinah',
+      size: '2× 12"×16"',
+      w_mm: 305,
+      h_mm: 406,
+      price_inr: 1299,
+      price_led_inr: 1699,
+      price_myr: 129,
+      price_led_myr: 169,
+      image: '/images/makkah-madinah-white-black.jpg',
+      badge: 'Popular',
+      active: 1
+    },
+    {
+      id: 8,
+      slug: 'allah-muhammad-arch-white',
+      template_id: 'allah_muhammad_arch',
+      title: 'Allah & Muhammad · Arched Cream',
+      category: 'Pairs',
+      size: '2× 12"×16"',
+      w_mm: 305,
+      h_mm: 406,
+      price_inr: 1199,
+      price_led_inr: 1599,
+      price_myr: 119,
+      price_led_myr: 159,
+      image: '/images/allah-muhammad-arch-white.jpg',
+      badge: 'Arch Pair',
+      active: 1
+    },
+    {
+      id: 9,
+      slug: 'allah-muhammad-round-minimal',
+      template_id: 'allah_muhammad_round',
+      title: 'Allah & Muhammad · Round Pair',
+      category: 'Pairs',
+      size: '2× 14" Round',
+      w_mm: 355,
+      h_mm: 355,
+      price_inr: 1299,
+      price_led_inr: 1699,
+      price_myr: 129,
+      price_led_myr: 169,
+      image: '/images/allah-muhammad-round-minimal.jpg',
+      badge: 'Round Pair',
+      active: 1
+    },
+    {
+      id: 17,
+      slug: 'subhanallah-compact-white',
+      template_id: 'bismillah_foyer',
+      title: 'SubhanAllah Frame · White & Black',
+      category: 'Frames',
+      size: '12"×8"',
+      w_mm: 305,
+      h_mm: 203,
+      price_inr: 799,
+      price_led_inr: 1099,
+      price_myr: 79,
+      price_led_myr: 109,
+      image: '/images/subhanallah-compact-white.jpg',
+      badge: 'Under ₹999',
+      active: 1
+    },
+    {
+      id: 18,
+      slug: 'allahu-akbar-black-gold',
+      template_id: 'bismillah_foyer',
+      title: 'Allahu Akbar · Black & Gold',
+      category: 'Frames',
+      size: '12"×8"',
+      w_mm: 305,
+      h_mm: 203,
+      price_inr: 799,
+      price_led_inr: 1099,
+      price_myr: 79,
+      price_led_myr: 109,
+      image: '/images/allahu-akbar-black-gold.jpg',
+      badge: 'New',
+      active: 1
+    },
+    {
+      id: 12,
+      slug: 'alhamdulillah-minimal-white',
+      template_id: 'bismillah_foyer',
+      title: 'Alhamdulillah · White & Black',
+      category: 'Frames',
+      size: '18"×9"',
+      w_mm: 457,
+      h_mm: 228,
+      price_inr: 899,
+      price_led_inr: 1199,
+      price_myr: 89,
+      price_led_myr: 119,
+      image: '/images/alhamdulillah-minimal-white.jpg',
+      badge: 'Popular',
+      active: 1
+    },
+    {
+      id: 2,
+      slug: 'bismillah-foyer-frame',
+      template_id: 'bismillah_foyer',
+      title: 'Bismillah Entry Frame',
+      category: 'Frames',
+      size: '16"×8"',
+      w_mm: 406,
+      h_mm: 203,
+      price_inr: 899,
+      price_led_inr: 1199,
+      price_myr: 89,
+      price_led_myr: 119,
+      image: '/images/bismillah-foyer-frame.jpg',
+      badge: 'Popular',
+      active: 1
+    },
+    {
+      id: 19,
+      slug: 'bismillah-door-strip',
+      template_id: 'bismillah_foyer',
+      title: 'Bismillah Main Door Strip',
+      category: 'Main Door',
+      size: '12"×4"',
+      w_mm: 305,
+      h_mm: 102,
+      price_inr: 699,
+      price_led_inr: 999,
+      price_myr: 69,
+      price_led_myr: 99,
+      image: '/images/bismillah-door-strip.jpg',
+      badge: 'Main Door',
+      active: 1
+    },
+    {
+      id: 3,
+      slug: 'masyaallah-entrance-plaque',
+      template_id: 'custom_nameplate',
+      title: 'MasyaAllah Door Nameplate',
+      category: 'Main Door',
+      size: '14"×8"',
+      w_mm: 355,
+      h_mm: 203,
+      price_inr: 899,
+      price_led_inr: 1199,
+      price_myr: 89,
+      price_led_myr: 119,
+      image: '/images/entrance-nameplate-led.jpg',
+      badge: 'Custom Name',
+      active: 1
+    },
+    {
+      id: 4,
+      slug: 'nikah-eid-gift-stand',
+      template_id: 'nikah_gift_stand',
+      title: 'Nikah & Eid Gift Stand',
+      category: 'Gifts',
+      size: '6"×6"',
+      w_mm: 152,
+      h_mm: 152,
+      price_inr: 499,
+      price_led_inr: 749,
+      price_myr: 49,
+      price_led_myr: 74,
+      image: '/images/nikah-gift-stand.jpg',
+      badge: 'Starts ₹499',
+      active: 1
+    },
+    {
+      id: 13,
+      slug: 'zikr-3pc-triptych-white',
+      template_id: 'bismillah_foyer',
+      title: 'Zikr 3-Piece Wall Set',
+      category: 'Frames',
+      size: '3× 12"×16"',
+      w_mm: 305,
+      h_mm: 406,
+      price_inr: 1999,
+      price_led_inr: 2599,
+      price_myr: 199,
+      price_led_myr: 259,
+      image: '/images/subhanallah-triptych-white.jpg',
+      badge: '3-Piece Set',
+      active: 1
+    },
+    {
+      id: 5,
+      slug: 'mihrab-wall-feature',
+      template_id: 'bismillah_foyer',
+      title: 'Mihrab Prayer Corner Wall',
+      category: 'Frames',
+      size: '24"×36"',
+      w_mm: 610,
+      h_mm: 914,
+      price_inr: 4999,
+      price_led_inr: 6499,
+      price_myr: 499,
+      price_led_myr: 649,
+      image: '/images/mihrab-wall-concept.jpg',
+      badge: 'Custom Wall',
+      active: 1
+    }
+  ];
+
+  /* Nameplate 6 Color Presets */
+  const NAMEPLATE_PRESETS = {
+    'teak-gold': {
+      label: 'Teak & Gold',
+      bg: '#242120',
+      fg: '#E5BC70',
+      border: '#8A5B2F',
+      bandA: '#8E5A2B',
+      bandB: '#B47B43',
+      bandC: '#6B411C',
+      crestBg: 'rgba(20, 15, 11, 0.48)',
+      chain: '#D9AF67'
+    },
+    'white-black': {
+      label: 'White & Black',
+      bg: '#F6F4EF',
+      fg: '#181615',
+      border: '#1D1B1A',
+      bandA: '#1D1B1A',
+      bandB: '#312E2C',
+      bandC: '#111010',
+      crestBg: 'rgba(255, 255, 255, 0.10)',
+      chain: '#3A3632'
+    },
+    'black-white': {
+      label: 'Black & White',
+      bg: '#171615',
+      fg: '#F8F6F1',
+      border: '#3D3935',
+      bandA: '#151413',
+      bandB: '#292725',
+      bandC: '#0C0B0B',
+      crestBg: 'rgba(255, 255, 255, 0.08)',
+      chain: '#DFDBD3'
+    },
+    'emerald-gold': {
+      label: 'Emerald & Gold',
+      bg: '#0F3D2E',
+      fg: '#E0B865',
+      border: '#C89E4A',
+      bandA: '#0B2E22',
+      bandB: '#16523E',
+      bandC: '#072018',
+      crestBg: 'rgba(7, 28, 20, 0.50)',
+      chain: '#E0B865'
+    },
+    'navy-gold': {
+      label: 'Royal Navy & Gold',
+      bg: '#12243A',
+      fg: '#E0B865',
+      border: '#C89E4A',
+      bandA: '#0C1A2B',
+      bandB: '#1B3452',
+      bandC: '#08111D',
+      crestBg: 'rgba(8, 17, 29, 0.52)',
+      chain: '#E0B865'
+    },
+    'cream-walnut': {
+      label: 'Cream & Walnut',
+      bg: '#F5EFE4',
+      fg: '#4A2E1B',
+      border: '#5E3B23',
+      bandA: '#5B3A24',
+      bandB: '#774E32',
+      bandC: '#3F2616',
+      crestBg: 'rgba(245, 239, 228, 0.16)',
+      chain: '#7D5538'
+    }
+  };
+
+  const NAMEPLATE_SHAPES = {
+    'wood-star': 'Wood & Star',
+    'arch': 'Arch Door Plate',
+    'modern-bar': 'Modern Clean Bar',
+    'hanging-2part': 'Hanging 2-Part'
+  };
+
+  const NAMEPLATE_FONTS = {
+    'bold-clean': 'Bold Clean',
+    'classic-serif': 'Classic Serif',
+    'royal-caps': 'Royal Caps'
+  };
+
+  const NAMEPLATE_SIZES = {
+    '12x7': { label: '12"×7"', w_mm: 305, h_mm: 178, price_inr: 899, price_myr: 89 },
+    '14x8': { label: '14"×8"', w_mm: 355, h_mm: 203, price_inr: 999, price_myr: 99 }
+  };
+
+  const ROOM_REFERENCES = {
+    sofa: { label: 'Sofa · 7 ft', rule: 'Sofa · 7 ft (210 cm)' },
+    console: { label: 'Hall Table · 4 ft', rule: 'Hall Table · 4 ft (120 cm)' },
+    door: { label: 'Main Door · 3 ft', rule: 'Main Door · 3 ft (90 cm)' }
+  };
+
+  const BUNDLE_MAIN_OPTIONS = [
+    {
+      slug: 'allah-muhammad-compact-999',
+      shortTitle: 'Allah & Muhammad Compact',
+      size: '2× 10"×10"',
+      image: '/images/allah-muhammad-compact-999.jpg',
+      price_inr: 999,
+      price_led_inr: 1299,
+      price_myr: 99,
+      price_led_myr: 129
+    },
+    {
+      slug: 'allah-muhammad-pair',
+      shortTitle: 'Allah & Muhammad · Teak & Gold',
+      size: '2× 12"×12"',
+      image: '/images/allah-muhammad-night.jpg',
+      price_inr: 1099,
+      price_led_inr: 1499,
+      price_myr: 109,
+      price_led_myr: 149
+    },
+    {
+      slug: 'allah-muhammad-white-black',
+      shortTitle: 'Allah & Muhammad · White & Black',
+      size: '2× 12"×12"',
+      image: '/images/allah-muhammad-white-black.jpg',
+      price_inr: 1099,
+      price_led_inr: 1499,
+      price_myr: 109,
+      price_led_myr: 149
+    },
+    {
+      slug: 'allah-muhammad-black-white',
+      shortTitle: 'Allah & Muhammad · Black & White',
+      size: '2× 12"×12"',
+      image: '/images/allah-muhammad-black-white.jpg',
+      price_inr: 1099,
+      price_led_inr: 1499,
+      price_myr: 109,
+      price_led_myr: 149
+    },
+    {
+      slug: 'allah-muhammad-arch-white',
+      shortTitle: 'Allah & Muhammad · Arched',
+      size: '2× 12"×16"',
+      image: '/images/allah-muhammad-arch-white.jpg',
+      price_inr: 1199,
+      price_led_inr: 1599,
+      price_myr: 119,
+      price_led_myr: 159
+    },
+    {
+      slug: 'allah-muhammad-round-minimal',
+      shortTitle: 'Allah & Muhammad · Round',
+      size: '2× 14" Round',
+      image: '/images/allah-muhammad-round-minimal.jpg',
+      price_inr: 1299,
+      price_led_inr: 1699,
+      price_myr: 129,
+      price_led_myr: 169
+    }
+  ];
+
+  const BUNDLE_COMPANION_OPTIONS = [
+    {
+      slug: 'makkah-kaaba-single-999',
+      shortTitle: 'Makkah Kaaba Single',
+      size: '12"×16"',
+      image: '/images/makkah-kaaba-single-999.jpg',
+      price_inr: 899,
+      price_led_inr: 1199,
+      price_myr: 89,
+      price_led_myr: 119
+    },
+    {
+      slug: 'madinah-dome-single-999',
+      shortTitle: 'Madinah Dome Single',
+      size: '12"×16"',
+      image: '/images/madinah-dome-single-999.jpg',
+      price_inr: 899,
+      price_led_inr: 1199,
+      price_myr: 89,
+      price_led_myr: 119
+    },
+    {
+      slug: 'alhamdulillah-minimal-white',
+      shortTitle: 'Alhamdulillah · White & Black',
+      size: '18"×9"',
+      image: '/images/alhamdulillah-minimal-white.jpg',
+      price_inr: 899,
+      price_led_inr: 1199,
+      price_myr: 89,
+      price_led_myr: 119
+    },
+    {
+      slug: 'bismillah-foyer-frame',
+      shortTitle: 'Bismillah Entry Frame',
+      size: '16"×8"',
+      image: '/images/bismillah-foyer-frame.jpg',
+      price_inr: 899,
+      price_led_inr: 1199,
+      price_myr: 89,
+      price_led_myr: 119
+    },
+    {
+      slug: 'makkah-madinah-teak-gold',
+      shortTitle: 'Makkah & Madinah Pair',
+      size: '2× 12"×16"',
+      image: '/images/makkah-madinah-teak-gold.jpg',
+      price_inr: 1399,
+      price_led_inr: 1799,
+      price_myr: 139,
+      price_led_myr: 179
+    },
+    {
+      slug: 'bismillah-door-strip',
+      shortTitle: 'Bismillah Door Strip',
+      size: '12"×4"',
+      image: '/images/bismillah-door-strip.jpg',
+      price_inr: 699,
+      price_led_inr: 999,
+      price_myr: 69,
+      price_led_myr: 99
+    }
+  ];
+
+  /* Top 14 designs for Visual Photo Thumbnail Strip in Wall Preview */
+  const WALL_PIECES = [
+    {
+      key: 'allah-muhammad-compact-999',
+      shortLabel: 'Compact ₹999 Pair',
+      label: 'Allah & Muhammad Compact Pair',
+      dayImg: '/images/allah-muhammad-compact-999.jpg',
+      nightImg: '/images/allah-muhammad-compact-999.jpg',
+      matchSlug: 'allah-muhammad-compact-999'
+    },
+    {
+      key: 'allah-muhammad-pair',
+      shortLabel: 'Teak & Gold',
+      label: 'Allah & Muhammad · Teak & Gold',
+      dayImg: PAIR_DAY_IMG,
+      nightImg: PAIR_NIGHT_IMG,
+      matchSlug: 'allah-muhammad-pair',
+      usePairCutout: true
+    },
+    {
+      key: 'allah-muhammad-white-black',
+      shortLabel: 'White & Black',
+      label: 'Allah & Muhammad · White & Black',
+      dayImg: '/images/allah-muhammad-white-black.jpg',
+      nightImg: '/images/allah-muhammad-white-black.jpg',
+      matchSlug: 'allah-muhammad-white-black'
+    },
+    {
+      key: 'allah-muhammad-black-white',
+      shortLabel: 'Black & White',
+      label: 'Allah & Muhammad · Black & White',
+      dayImg: '/images/allah-muhammad-black-white.jpg',
+      nightImg: '/images/allah-muhammad-black-white.jpg',
+      matchSlug: 'allah-muhammad-black-white'
+    },
+    {
+      key: 'allah-muhammad-arch-white',
+      shortLabel: 'Arched Pair',
+      label: 'Allah & Muhammad · Arched Cream',
+      dayImg: '/images/allah-muhammad-arch-white.jpg',
+      nightImg: '/images/allah-muhammad-arch-white.jpg',
+      matchSlug: 'allah-muhammad-arch-white'
+    },
+    {
+      key: 'allah-muhammad-round-minimal',
+      shortLabel: 'Round Pair',
+      label: 'Allah & Muhammad · Round Pair',
+      dayImg: '/images/allah-muhammad-round-minimal.jpg',
+      nightImg: '/images/allah-muhammad-round-minimal.jpg',
+      matchSlug: 'allah-muhammad-round-minimal'
+    },
+    {
+      key: 'makkah-kaaba-single-999',
+      shortLabel: 'Makkah Single',
+      label: 'Makkah Kaaba Wall Frame',
+      dayImg: '/images/makkah-kaaba-single-999.jpg',
+      nightImg: '/images/makkah-kaaba-single-999.jpg',
+      matchSlug: 'makkah-kaaba-single-999'
+    },
+    {
+      key: 'madinah-dome-single-999',
+      shortLabel: 'Madinah Single',
+      label: 'Madinah Green Dome Frame',
+      dayImg: '/images/madinah-dome-single-999.jpg',
+      nightImg: '/images/madinah-dome-single-999.jpg',
+      matchSlug: 'madinah-dome-single-999'
+    },
+    {
+      key: 'makkah-madinah-teak-gold',
+      shortLabel: 'Makkah & Madinah',
+      label: 'Makkah & Madinah Pair',
+      dayImg: '/images/makkah-madinah-teak-gold.jpg',
+      nightImg: '/images/makkah-madinah-teak-gold.jpg',
+      matchSlug: 'makkah-madinah-teak-gold'
+    },
+    {
+      key: 'subhanallah-compact-white',
+      shortLabel: 'SubhanAllah',
+      label: 'SubhanAllah Frame',
+      dayImg: '/images/subhanallah-compact-white.jpg',
+      nightImg: '/images/subhanallah-compact-white.jpg',
+      matchSlug: 'subhanallah-compact-white'
+    },
+    {
+      key: 'allahu-akbar-black-gold',
+      shortLabel: 'Allahu Akbar',
+      label: 'Allahu Akbar · Black & Gold',
+      dayImg: '/images/allahu-akbar-black-gold.jpg',
+      nightImg: '/images/allahu-akbar-black-gold.jpg',
+      matchSlug: 'allahu-akbar-black-gold'
+    },
+    {
+      key: 'alhamdulillah-minimal-white',
+      shortLabel: 'Alhamdulillah',
+      label: 'Alhamdulillah · White & Black',
+      dayImg: '/images/alhamdulillah-minimal-white.jpg',
+      nightImg: '/images/alhamdulillah-minimal-white.jpg',
+      matchSlug: 'alhamdulillah-minimal-white'
+    },
+    {
+      key: 'bismillah-door-strip',
+      shortLabel: 'Bismillah Door',
+      label: 'Bismillah Main Door Strip',
+      dayImg: '/images/bismillah-door-strip.jpg',
+      nightImg: '/images/bismillah-door-strip.jpg',
+      matchSlug: 'bismillah-door-strip'
+    },
+    {
+      key: 'zikr-3pc-triptych-white',
+      shortLabel: 'Zikr 3-Pc Set',
+      label: 'Zikr 3-Piece Wall Set',
+      dayImg: '/images/subhanallah-triptych-white.jpg',
+      nightImg: '/images/subhanallah-triptych-white.jpg',
+      matchSlug: 'zikr-3pc-triptych-white'
+    }
+  ];
+
+  const state = {
+    settings: { ...FALLBACK_SETTINGS },
+    products: [...FALLBACK_PRODUCTS],
+    currency: 'INR',
+    category: 'All',
+    curtainPct: 50,
+    craftTab: 'front',
+    nameplate: {
+      shape: 'wood-star',
+      blessing: 'ما شاء الله',
+      flatNo: 'B-402',
+      familyName: 'BAITUL RAHMAN',
+      subtitle: 'As Allah Wills · Bless This Home',
+      showSubtitle: true,
+      subtitleEdited: false,
+      colorway: 'teak-gold',
+      finishLabel: 'Teak & Gold',
+      customBg: '#242120',
+      customFg: '#E5BC70',
+      font: 'bold-clean',
+      sizeKey: '14x8',
+      led: true
+    },
+    bundle: {
+      mainSlug: 'allah-muhammad-compact-999',
+      companionSlug: 'makkah-kaaba-single-999',
+      ledOn: false,
+      giftBox: false
+    },
+    wall: {
+      tone: '#F4EFE6',
+      toneName: 'Cream Wall',
+      userPhotoUrl: '',
+      roomRef: 'sofa',
+      pieceKey: 'allah-muhammad-compact-999',
+      scale: 50,
+      haloOn: true,
+      dx: 0,
+      dy: 0
+    },
+    drawer: {
+      product: null,
+      finish: 'Teak Wood & Gold',
+      power: 'nonled',
+      night: false
+    }
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function escapeHtml(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function escapeAttr(val) {
+    return escapeHtml(val).replace(/'/g, '&#39;');
+  }
+
+  function showToast(message) {
+    const el = $('storeToast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('is-visible');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => el.classList.remove('is-visible'), 2800);
+  }
+
+  function cleanPhone(raw) {
+    return String(raw || '919840000000').replace(/[^\d]/g, '') || '919840000000';
+  }
+
+  function buildWhatsAppUrl(text) {
+    const phone = cleanPhone(state.settings.whatsapp_number || state.settings.whatsapp);
+    return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+  }
+
+  function formatMoney(amount, currency = state.currency) {
+    const n = Math.round(Number(amount) || 0);
+    if (currency === 'MYR') {
+      return `RM ${n.toLocaleString('en-MY')}`;
+    }
+    return `₹${n.toLocaleString('en-IN')}`;
+  }
+
+  function hexToRgb(hex) {
+    const clean = String(hex || '#242120').replace('#', '').trim();
+    const full = clean.length === 3
+      ? clean.split('').map((c) => c + c).join('')
+      : clean.padEnd(6, '0').slice(0, 6);
+    const num = parseInt(full, 16);
+    return {
+      r: (num >> 16) & 255,
+      g: (num >> 8) & 255,
+      b: num & 255
+    };
+  }
+
+  function shadeHex(hex, delta) {
+    const { r, g, b } = hexToRgb(hex);
+    const clamp = (v) => Math.max(0, Math.min(255, Math.round(v + delta)));
+    return '#' + [clamp(r), clamp(g), clamp(b)]
+      .map((n) => n.toString(16).padStart(2, '0'))
+      .join('');
+  }
+
+  function hexWithAlpha(hex, alpha) {
+    const { r, g, b } = hexToRgb(hex);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
+  function isLightColor(hex) {
+    const { r, g, b } = hexToRgb(hex);
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 158;
+  }
+
+  function normalizeCategory(raw) {
+    const v = String(raw || '').trim().toLowerCase();
+    if (v.includes('makkah') || v.includes('mecca') || v.includes('madinah') || v.includes('medina') || v.includes('kaaba')) {
+      return 'Makkah & Madinah';
+    }
+    if (v.includes('pair') || v.includes('allah')) return 'Pairs';
+    if (v.includes('door') || v.includes('plaque') || v.includes('nameplate') || v.includes('entrance')) {
+      return 'Main Door';
+    }
+    if (v.includes('gift') || v.includes('stand') || v.includes('nikah') || v.includes('eid')) return 'Gifts';
+    return 'Frames';
+  }
+
+  function isPairProduct(product) {
+    if (!product) return false;
+    const slug = String(product.slug || '').toLowerCase();
+    const img = String(product.image || product.image_url || '').toLowerCase();
+    return slug === 'allah-muhammad-pair' || img.includes('allah-muhammad-pair') || img.includes('allah-muhammad-night');
+  }
+
+  function getClassicPrice(product, currency = state.currency) {
+    const inr = Number(product.price_inr ?? 999);
+    const myr = Number(product.price_myr ?? Math.round(inr / 10));
+    return currency === 'MYR' ? myr : inr;
+  }
+
+  function getLedPrice(product, currency = state.currency) {
+    const classicInr = Number(product.price_inr ?? 999);
+    const ledInr = Number(product.price_led_inr ?? (classicInr + 300));
+    const classicMyr = Number(product.price_myr ?? Math.round(classicInr / 10));
+    const ledMyr = Number(product.price_led_myr ?? (classicMyr + 30));
+    return currency === 'MYR' ? ledMyr : ledInr;
+  }
+
+  function getPriceForPower(product, power, currency = state.currency) {
+    const classic = getClassicPrice(product, currency);
+    const led = getLedPrice(product, currency);
+    const cordlessExtra = currency === 'MYR' ? 35 : 450;
+
+    if (power === 'nonled') return classic;
+    if (power === 'cordless') return led + cordlessExtra;
+    return led;
+  }
+
+  function getPowerLabel(power) {
+    if (power === 'cordless') return 'Cordless Battery LED';
+    if (power === 'plug_in') return 'With Warm LED Light';
+    return 'Without Light (Classic)';
+  }
+
+  function getAdvanceWord(currency = state.currency) {
+    return currency === 'MYR' ? '50% DuitNow to Order' : '50% UPI to Order';
+  }
+
+  /* ========================================================================
+     1. Settings & Currency Hydration
+     ======================================================================== */
+
+  function applySettings() {
+    const s = state.settings;
+    const rawAnnouncement = String(s.announcement || '').trim();
+    const announcement = !rawAnnouncement || LEGACY_ANNOUNCEMENTS.has(rawAnnouncement)
+      ? FALLBACK_SETTINGS.announcement
+      : rawAnnouncement;
+
+    const rawSubline = String(s.hero_subline || '').trim();
+    const subline = !rawSubline || LEGACY_SUBLINES.has(rawSubline)
+      ? FALLBACK_SETTINGS.hero_subline
+      : rawSubline;
+
+    $('announcementBar').textContent = state.currency === 'MYR'
+      ? 'Starts at RM 49 · Most Frames Under RM 119 · Pay 50% DuitNow to Order'
+      : announcement;
+
+    $('heroHeadline').textContent = s.hero_headline || FALLBACK_SETTINGS.hero_headline;
+    $('heroSubline').textContent = state.currency === 'MYR'
+      ? 'Starts at RM 49 · Made in Chennai · Ships to KL'
+      : subline;
+
+    const specFrom = $('heroSpecFrom');
+    if (specFrom) {
+      specFrom.textContent = state.currency === 'MYR' ? 'From RM 49' : 'From ₹499';
+    }
+
+    const underTab = $('tabUnder999');
+    if (underTab) {
+      underTab.textContent = state.currency === 'MYR' ? 'Under RM 99' : 'Under ₹999';
+    }
+
+    const wallMsg = 'Assalamu Alaikum Salma Designs! Please share frame sizes and prices for my home wall.';
+    const waHref = buildWhatsAppUrl(wallMsg);
+    $('headerWaBtn').href = waHref;
+    $('heroWaBtn').href = waHref;
+    $('mobileWaBtn').href = waHref;
+
+    const igRaw = String(s.instagram_handle || s.instagram || '@salmadesigns.chennai').replace(/^@/, '');
+    const igLink = $('footerIgLink');
+    igLink.href = `https://instagram.com/${encodeURIComponent(igRaw)}`;
+    igLink.textContent = `Instagram @${igRaw}`;
+
+    const fbRaw = String(s.facebook_page || s.facebook || 'SalmaDesignsChennai');
+    const fbLink = $('footerFbLink');
+    fbLink.href = fbRaw.startsWith('http') ? fbRaw : `https://facebook.com/search/top?q=${encodeURIComponent(fbRaw)}`;
+    fbLink.textContent = 'Facebook';
+  }
+
+  function updateCurrencyUI() {
+    document.querySelectorAll('.currency-switch button').forEach((btn) => {
+      const active = btn.dataset.currency === state.currency;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    applySettings();
+    renderProducts();
+    renderNameplateStudio();
+    renderBundleBuilder();
+    if (state.drawer.product) updateDrawerTotals();
+  }
+
+  /* ========================================================================
+     2. Interactive Hero Daylight <-> Warm LED Drag Curtain
+     ======================================================================== */
+
+  function setCurtainSplit(pct, animate = false) {
+    const clamped = Math.max(0, Math.min(100, pct));
+    state.curtainPct = clamped;
+
+    const stage = $('heroCurtain');
+    const handle = $('curtainHandle');
+    const badgeDay = $('curtainBadgeDay');
+    const badgeNight = $('curtainBadgeNight');
+
+    stage.classList.toggle('is-animating', animate);
+    stage.style.setProperty('--split', `${clamped}%`);
+
+    const rounded = Math.round(clamped);
+    handle.setAttribute('aria-valuenow', String(rounded));
+    handle.setAttribute(
+      'aria-valuetext',
+      rounded >= 95 ? 'Full daylight view' : rounded <= 5 ? 'Full warm LED view' : `${rounded}% split view`
+    );
+
+    badgeDay.style.opacity = clamped < 18 ? '0' : '1';
+    badgeNight.style.opacity = clamped > 82 ? '0' : '1';
+
+    document.querySelectorAll('.snap-btn').forEach((btn) => {
+      const target = Number(btn.dataset.snap);
+      btn.classList.toggle('is-active', Math.abs(target - clamped) < 6);
+    });
+  }
+
+  function initHeroCurtain() {
+    const stage = $('heroCurtain');
+    const handle = $('curtainHandle');
+    if (!stage || !handle) return;
+
+    let dragging = false;
+    let activePointerId = null;
+
+    const updateFromClientX = (clientX, animate = false) => {
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      setCurtainSplit(pct, animate);
+    };
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      dragging = true;
+      activePointerId = e.pointerId;
+      stage.classList.add('is-dragging');
+      try {
+        stage.setPointerCapture(e.pointerId);
+      } catch (_) {}
+      updateFromClientX(e.clientX, false);
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (!dragging || e.pointerId !== activePointerId) return;
+      updateFromClientX(e.clientX, false);
+    });
+
+    const endDrag = (e) => {
+      if (!dragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+      dragging = false;
+      activePointerId = null;
+      stage.classList.remove('is-dragging');
+    };
+
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    handle.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setCurtainSplit(state.curtainPct - 8, true);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setCurtainSplit(state.curtainPct + 8, true);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        setCurtainSplit(0, true);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        setCurtainSplit(100, true);
+      }
+    });
+
+    document.querySelectorAll('.snap-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setCurtainSplit(Number(btn.dataset.snap), true);
+      });
+    });
+
+    setCurtainSplit(50, false);
+  }
+
+  /* ========================================================================
+     3. 19-Design Volume Collection Grid
+     ======================================================================== */
+
+  function renderProducts() {
+    const grid = $('productGrid');
+    if (!grid) return;
+
+    const visible = state.products.filter((p) => {
+      const active = p.active !== 0 && p.active !== false;
+      if (!active) return false;
+      if (state.category === 'All') return true;
+      if (state.category === 'Under999') {
+        return state.currency === 'MYR'
+          ? getClassicPrice(p, 'MYR') <= 99
+          : getClassicPrice(p, 'INR') <= 999;
+      }
+      return normalizeCategory(p.category) === state.category;
+    });
+
+    if (!visible.length) {
+      grid.innerHTML = '<div class="empty-state">No frames in this section right now. Tap All to see every design.</div>';
+      return;
+    }
+
+    grid.innerHTML = visible.map((p) => {
+      const title = p.title || p.name || 'Wall Frame';
+      const size = p.size || p.size_label || '';
+      const basePrice = getClassicPrice(p);
+      const ledPrice = getLedPrice(p);
+      const ledExtra = Math.max(0, Math.round(ledPrice - basePrice));
+      const badgeHtml = p.badge ? `<span class="product-badge">${escapeHtml(p.badge)}</span>` : '';
+      const pair = isPairProduct(p);
+      const baseImg = pair ? PAIR_DAY_IMG : (p.image || p.image_url || PAIR_NIGHT_IMG);
+      const nightOverlay = pair
+        ? `<img src="${PAIR_NIGHT_IMG}" alt="" class="img-night" width="1152" height="864" loading="lazy">`
+        : '';
+
+      return `
+        <article class="product-card" data-product-id="${escapeAttr(p.id)}">
+          <div class="product-media" data-open-id="${escapeAttr(p.id)}" role="button" tabindex="0" aria-label="Order ${escapeAttr(title)}">
+            <img src="${escapeAttr(baseImg)}" alt="${escapeAttr(title)}" width="1152" height="864" loading="lazy">
+            ${nightOverlay}
+            ${badgeHtml}
+          </div>
+          <div class="product-meta">
+            <div>
+              <h3 class="product-title">${escapeHtml(title)}</h3>
+              <div class="product-size">${escapeHtml(size)}</div>
+            </div>
+            <div class="product-foot">
+              <div class="product-price-stack">
+                <span class="product-price">${formatMoney(basePrice)}</span>
+                ${ledExtra > 0 ? `<span class="product-led-note">+${formatMoney(ledExtra)} LED</span>` : ''}
+              </div>
+              <button type="button" class="configure-pill" data-open-id="${escapeAttr(p.id)}">Order Now</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-open-id]').forEach((el) => {
+      const openHandler = () => {
+        const prod = state.products.find((item) => String(item.id) === el.dataset.openId);
+        if (prod) openDrawer(prod);
+      };
+      el.addEventListener('click', openHandler);
+      if (el.getAttribute('role') === 'button') {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openHandler();
+          }
+        });
+      }
+    });
+  }
+
+  /* ========================================================================
+     4. Build Quality & Back-Side Switcher (#craft)
+     ======================================================================== */
+
+  function setCraftTab(tab) {
+    state.craftTab = tab === 'backside' ? 'backside' : 'front';
+    const isBack = state.craftTab === 'backside';
+    const frame = $('craftFrame');
+    if (frame) frame.dataset.view = state.craftTab;
+
+    const frontPanel = $('craftPanelFront');
+    const backPanel = $('craftPanelBack');
+    if (frontPanel) frontPanel.hidden = isBack;
+    if (backPanel) backPanel.hidden = !isBack;
+
+    const caption = $('craftCaption');
+    if (caption) {
+      caption.textContent = isBack
+        ? 'Back side · 2 keyhole hooks, battery pocket, foam corners & strong box'
+        : 'Close-up · Fluted teak wood, dark felt & 3mm mirror gold acrylic';
+    }
+
+    document.querySelectorAll('.craft-tab').forEach((btn) => {
+      const active = btn.dataset.craftTab === state.craftTab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
+  function initCraftSwitcher() {
+    document.querySelectorAll('.craft-tab').forEach((btn) => {
+      btn.addEventListener('click', () => setCraftTab(btn.dataset.craftTab));
+    });
+    setCraftTab('front');
+  }
+
+  /* ========================================================================
+     5. SUPERCHARGED Custom Family Nameplate Studio (#nameplate-studio)
+     ======================================================================== */
+
+  function getActiveNameplatePalette() {
+    const np = state.nameplate;
+    if (np.colorway !== 'custom' && NAMEPLATE_PRESETS[np.colorway]) {
+      return NAMEPLATE_PRESETS[np.colorway];
+    }
+    const bg = np.customBg || '#242120';
+    const fg = np.customFg || '#E5BC70';
+    const lightBg = isLightColor(bg);
+    return {
+      label: `Custom (${bg.toUpperCase()} / ${fg.toUpperCase()})`,
+      bg,
+      fg,
+      border: lightBg ? fg : shadeHex(fg, -14),
+      bandA: lightBg ? shadeHex(fg, -8) : shadeHex(bg, -14),
+      bandB: lightBg ? shadeHex(fg, 16) : shadeHex(bg, 18),
+      bandC: lightBg ? shadeHex(fg, -26) : shadeHex(bg, -28),
+      crestBg: lightBg ? 'rgba(255, 255, 255, 0.14)' : 'rgba(0, 0, 0, 0.34)',
+      chain: fg
+    };
+  }
+
+  function getNameplatePricing(currency = state.currency) {
+    const sizeInfo = NAMEPLATE_SIZES[state.nameplate.sizeKey] || NAMEPLATE_SIZES['14x8'];
+    const base = currency === 'MYR' ? sizeInfo.price_myr : sizeInfo.price_inr;
+    const ledAdd = currency === 'MYR' ? 30 : 300;
+    const total = state.nameplate.led ? base + ledAdd : base;
+    return {
+      sizeInfo,
+      base,
+      ledAdd,
+      total,
+      advance: Math.ceil(total * 0.5)
+    };
+  }
+
+  function renderNameplateStudio() {
+    const stage = $('npStage');
+    if (!stage) return;
+
+    const np = state.nameplate;
+    const pal = getActiveNameplatePalette();
+    const price = getNameplatePricing(state.currency);
+    const advLabel = getAdvanceWord(state.currency);
+    const shapeLabel = NAMEPLATE_SHAPES[np.shape] || 'Wood & Star';
+    const fontLabel = NAMEPLATE_FONTS[np.font] || 'Bold Clean';
+
+    stage.dataset.shape = np.shape;
+    stage.dataset.colorway = np.colorway;
+    stage.dataset.font = np.font;
+    stage.classList.toggle('is-led-on', np.led);
+
+    // Apply palette CSS variables (supports all 6 presets + any custom hex colors)
+    stage.style.setProperty('--np-bg', pal.bg);
+    stage.style.setProperty('--np-fg', pal.fg);
+    stage.style.setProperty('--np-sub', hexWithAlpha(pal.fg, 0.84));
+    stage.style.setProperty('--np-border', pal.border);
+    stage.style.setProperty('--np-band-a', pal.bandA);
+    stage.style.setProperty('--np-band-b', pal.bandB);
+    stage.style.setProperty('--np-band-c', pal.bandC);
+    stage.style.setProperty('--np-crest-bg', pal.crestBg);
+    stage.style.setProperty('--np-rule', hexWithAlpha(pal.fg, 0.72));
+    stage.style.setProperty('--np-inner-border', hexWithAlpha(pal.fg, 0.46));
+    stage.style.setProperty('--np-chain', pal.chain);
+
+    const blessingEl = $('npPreviewBlessing');
+    const ruleEl = $('npPreviewRule');
+    const hasBlessing = Boolean(np.blessing);
+    blessingEl.hidden = !hasBlessing;
+    ruleEl.hidden = !hasBlessing;
+    if (hasBlessing) blessingEl.textContent = np.blessing;
+
+    const flatText = (np.flatNo || '').trim() || 'B-402';
+    const familyText = (np.familyName || '').trim() || 'BAITUL RAHMAN';
+    const subText = (np.subtitle || '').trim();
+
+    $('npPreviewFlat').textContent = flatText;
+    $('npPreviewLowerFlat').textContent = flatText;
+    $('npHangingLower').hidden = np.shape !== 'hanging-2part';
+
+    const famEl = $('npPreviewFamily');
+    famEl.textContent = familyText;
+    famEl.classList.toggle('is-long', familyText.length > 16);
+
+    const subEl = $('npPreviewSubtitle');
+    const showSub = np.showSubtitle && Boolean(subText);
+    subEl.hidden = !showSub;
+    if (showSub) subEl.textContent = subText;
+
+    $('npStageTag').textContent = `${price.sizeInfo.label} · ${shapeLabel} · ${pal.label} · ${np.led ? 'Warm LED' : 'Without Light'}`;
+    const glowBtn = $('npPreviewGlowBtn');
+    glowBtn.classList.toggle('is-on', np.led);
+    glowBtn.setAttribute('aria-pressed', np.led ? 'true' : 'false');
+    $('npPreviewGlowLabel').textContent = np.led ? 'Warm LED ON' : 'Daylight View';
+
+    // Sync color pickers + hex labels (without fighting active color picker dialog)
+    const bgInput = $('npCustomBgInput');
+    const fgInput = $('npCustomFgInput');
+    if (bgInput && bgInput.value.toLowerCase() !== pal.bg.toLowerCase()) bgInput.value = pal.bg;
+    if (fgInput && fgInput.value.toLowerCase() !== pal.fg.toLowerCase()) fgInput.value = pal.fg;
+    $('npCustomBgHex').textContent = pal.bg.toUpperCase();
+    $('npCustomFgHex').textContent = pal.fg.toUpperCase();
+    document.querySelectorAll('.np-color-picker-pill').forEach((pill) => {
+      pill.classList.toggle('is-custom-active', np.colorway === 'custom');
+    });
+
+    // Prices
+    const smallP = state.currency === 'MYR' ? NAMEPLATE_SIZES['12x7'].price_myr : NAMEPLATE_SIZES['12x7'].price_inr;
+    const largeP = state.currency === 'MYR' ? NAMEPLATE_SIZES['14x8'].price_myr : NAMEPLATE_SIZES['14x8'].price_inr;
+    $('npSizeSmallPrice').textContent = formatMoney(smallP);
+    $('npSizeLargePrice').textContent = formatMoney(largeP);
+    $('npLedDeltaTag').textContent = `+${formatMoney(price.ledAdd)}`;
+
+    const ledBar = $('btnNpLedToggle');
+    ledBar.classList.toggle('is-on', np.led);
+    ledBar.setAttribute('aria-checked', np.led ? 'true' : 'false');
+    $('npLedSwitch').classList.toggle('is-on', np.led);
+
+    $('npSummaryLabel').textContent = `Custom ${price.sizeInfo.label} Nameplate (${np.led ? 'Warm LED' : 'Without Light'})`;
+    $('npTotal').textContent = formatMoney(price.total);
+    $('npAdvanceLabel').textContent = advLabel;
+    $('npAdvance').textContent = formatMoney(price.advance);
+    $('btnNpSave').textContent = state.currency === 'MYR' ? 'Book Order (50% DuitNow)' : 'Book Order (50% UPI)';
+
+    // Active button states
+    document.querySelectorAll('#npShapeGroup .np-shape-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.shape === np.shape);
+    });
+    document.querySelectorAll('#npBlessingGroup .np-pill').forEach((btn) => {
+      btn.classList.toggle('is-active', (btn.dataset.blessing || '') === np.blessing);
+    });
+    document.querySelectorAll('#npColorGroup .np-color-chip').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.colorway === np.colorway);
+    });
+    document.querySelectorAll('#npFontGroup .np-font-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.font === np.font);
+    });
+    document.querySelectorAll('#npSizeGroup .np-light-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.size === np.sizeKey);
+    });
+
+    const waLines = [
+      `Assalamu Alaikum Salma Designs! I designed my Custom Family Nameplate (${price.sizeInfo.label}):`,
+      `• Style: ${shapeLabel}`,
+      `• Blessing: ${np.blessing || 'Name Only'}`,
+      `• Flat / Door No.: ${flatText}`,
+      `• Family Name: ${familyText}`,
+      showSub ? `• Small Line: ${subText}` : null,
+      `• Colors: ${pal.label}`,
+      `• Font: ${fontLabel}`,
+      `• Lighting: ${np.led ? 'Warm Yellow LED' : 'Without Light'}`,
+      `• Total: ${formatMoney(price.total)} (${advLabel}: ${formatMoney(price.advance)})`
+    ].filter(Boolean).join('\n');
+    $('btnNpWhatsApp').href = buildWhatsAppUrl(waLines);
+  }
+
+  /* Canvas helper: rounded rectangle path */
+  function traceRoundRect(ctx, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+  }
+
+  /* Canvas helper: Mihrab Arch door plate path */
+  function traceArchPath(ctx, x, y, w, h, bottomRadius = 18) {
+    const archR = w / 2;
+    const archCenterY = y + archR * 0.86;
+    ctx.beginPath();
+    ctx.moveTo(x, y + h - bottomRadius);
+    ctx.lineTo(x, archCenterY);
+    ctx.ellipse(x + w / 2, archCenterY, w / 2, archR * 0.86, 0, Math.PI, 0, false);
+    ctx.lineTo(x + w, y + h - bottomRadius);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - bottomRadius, y + h);
+    ctx.lineTo(x + bottomRadius, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - bottomRadius);
+    ctx.closePath();
+  }
+
+  /* Canvas helper: draw text auto-fitted inside maxWidth */
+  function drawFittedText(ctx, text, x, y, maxWidth, fontWeight, baseSize, fontFamily, letterSpacing = 0) {
+    let size = baseSize;
+    while (size > 16) {
+      ctx.font = `${fontWeight} ${size}px ${fontFamily}`;
+      const rawW = ctx.measureText(text).width + Math.max(0, text.length - 1) * letterSpacing;
+      if (rawW <= maxWidth) break;
+      size -= 2;
+    }
+    ctx.font = `${fontWeight} ${size}px ${fontFamily}`;
+    if (!letterSpacing) {
+      ctx.fillText(text, x, y);
+      return;
+    }
+    const chars = Array.from(text);
+    const totalW = chars.reduce((acc, ch) => acc + ctx.measureText(ch).width, 0) + (chars.length - 1) * letterSpacing;
+    let cursor = x - totalW / 2;
+    const prevAlign = ctx.textAlign;
+    ctx.textAlign = 'left';
+    chars.forEach((ch) => {
+      ctx.fillText(ch, cursor, y);
+      cursor += ctx.measureText(ch).width + letterSpacing;
+    });
+    ctx.textAlign = prevAlign;
+  }
+
+  /* Export crisp 1200x720 Nameplate Preview PNG for WhatsApp sharing */
+  async function downloadNameplatePng() {
+    const btn = $('btnNpDownloadPng');
+    if (btn) btn.disabled = true;
+
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
+      const np = state.nameplate;
+      const pal = getActiveNameplatePalette();
+      const sizeInfo = NAMEPLATE_SIZES[np.sizeKey] || NAMEPLATE_SIZES['14x8'];
+      const shapeLabel = NAMEPLATE_SHAPES[np.shape] || 'Wood & Star';
+      const flatText = ((np.flatNo || '').trim() || 'B-402').toUpperCase();
+      const familyText = ((np.familyName || '').trim() || 'BAITUL RAHMAN').toUpperCase();
+      const subText = (np.subtitle || '').trim();
+      const showSub = np.showSubtitle && Boolean(subText);
+      const hasBlessing = Boolean(np.blessing);
+
+      const W = 1200;
+      const H = 720;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // 1. Backdrop (Evening Warm LED room vs Daylight sandstone)
+      if (np.led) {
+        const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.46, 60, W * 0.5, H * 0.5, W * 0.68);
+        bgGrad.addColorStop(0, '#2C231C');
+        bgGrad.addColorStop(1, '#14100D');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Warm yellow ambient wall glow behind plaque
+        const halo = ctx.createRadialGradient(W * 0.5, H * 0.47, 80, W * 0.5, H * 0.47, 470);
+        halo.addColorStop(0, 'rgba(246, 194, 102, 0.58)');
+        halo.addColorStop(0.55, 'rgba(226, 156, 62, 0.24)');
+        halo.addColorStop(1, 'rgba(226, 156, 62, 0)');
+        ctx.fillStyle = halo;
+        ctx.fillRect(0, 0, W, H);
+      } else {
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, '#F3EDE3');
+        bgGrad.addColorStop(1, '#E3D9C9');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Font family selection
+      const primaryFont = np.font === 'classic-serif'
+        ? '"Cormorant Garamond", Georgia, serif'
+        : '"Plus Jakarta Sans", -apple-system, sans-serif';
+      const flatFont = np.font === 'classic-serif' || np.font === 'royal-caps'
+        ? '"Cormorant Garamond", Georgia, serif'
+        : '"JetBrains Mono", monospace';
+      const famSpacing = np.font === 'royal-caps' ? 9 : (np.font === 'classic-serif' ? 3 : 5);
+      const flatSpacing = np.font === 'royal-caps' ? 10 : 6;
+
+      // Helper to render centered text stack inside a face box
+      const drawTextStack = (cx, topY, boxH, maxW, includeFlat) => {
+        const items = [];
+        if (hasBlessing) items.push({ kind: 'blessing' });
+        if (hasBlessing) items.push({ kind: 'rule' });
+        if (includeFlat) items.push({ kind: 'flat' });
+        items.push({ kind: 'family' });
+        if (showSub) items.push({ kind: 'sub' });
+
+        // Spacing weights
+        const heights = {
+          blessing: np.shape === 'hanging-2part' ? 68 : 74,
+          rule: 22,
+          flat: 58,
+          family: 52,
+          sub: 32
+        };
+        const totalH = items.reduce((s, it) => s + heights[it.kind], 0);
+        let y = topY + (boxH - totalH) / 2;
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        items.forEach((it) => {
+          const h = heights[it.kind];
+          const midY = y + h / 2;
+          if (it.kind === 'blessing') {
+            ctx.fillStyle = pal.fg;
+            ctx.font = '700 58px "Amiri", Georgia, serif';
+            ctx.fillText(np.blessing, cx, midY);
+          } else if (it.kind === 'rule') {
+            const rGrad = ctx.createLinearGradient(cx - 75, midY, cx + 75, midY);
+            rGrad.addColorStop(0, 'rgba(0,0,0,0)');
+            rGrad.addColorStop(0.5, hexWithAlpha(pal.fg, 0.80));
+            rGrad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = rGrad;
+            ctx.fillRect(cx - 75, midY - 1, 150, 2);
+          } else if (it.kind === 'flat') {
+            ctx.fillStyle = pal.fg;
+            drawFittedText(ctx, flatText, cx, midY, maxW, '700', 50, flatFont, flatSpacing);
+          } else if (it.kind === 'family') {
+            ctx.fillStyle = pal.fg;
+            const famSize = np.font === 'classic-serif' ? 44 : 38;
+            drawFittedText(ctx, familyText, cx, midY, maxW, '700', famSize, primaryFont, famSpacing);
+          } else if (it.kind === 'sub') {
+            ctx.fillStyle = hexWithAlpha(pal.fg, 0.84);
+            const subDisp = np.font === 'royal-caps' ? subText.toUpperCase() : subText;
+            const subFont = np.font === 'classic-serif'
+              ? 'italic 600 24px "Cormorant Garamond", Georgia, serif'
+              : '500 19px "Plus Jakarta Sans", sans-serif';
+            ctx.font = subFont;
+            ctx.fillText(subDisp, cx, midY, maxW);
+          }
+          y += h;
+        });
+      };
+
+      // 2. Render Exact Selected Shape
+      ctx.save();
+      ctx.shadowColor = np.led ? 'rgba(244, 189, 98, 0.45)' : 'rgba(18, 12, 6, 0.34)';
+      ctx.shadowBlur = np.led ? 42 : 36;
+      ctx.shadowOffsetY = np.led ? 12 : 18;
+
+      if (np.shape === 'wood-star') {
+        const pw = 840;
+        const ph = 480;
+        const px = (W - pw) / 2;
+        const py = (H - ph) / 2 - 18;
+        const bandW = Math.round(pw * 0.24);
+
+        traceRoundRect(ctx, px, py, pw, ph, 22);
+        ctx.fillStyle = pal.bg;
+        ctx.fill();
+        ctx.restore();
+
+        // Clip interior to draw fluted side strip + 8-point star crest
+        ctx.save();
+        traceRoundRect(ctx, px, py, pw, ph, 22);
+        ctx.clip();
+
+        // Left fluted wood slats
+        const stripeW = 14;
+        for (let sx = px; sx < px + bandW; sx += stripeW) {
+          const g = ctx.createLinearGradient(sx, py, sx + stripeW, py);
+          g.addColorStop(0, pal.bandA);
+          g.addColorStop(0.45, pal.bandB);
+          g.addColorStop(0.75, pal.bandC);
+          g.addColorStop(1, pal.bandA);
+          ctx.fillStyle = g;
+          ctx.fillRect(sx, py, stripeW, ph);
+        }
+        ctx.fillStyle = 'rgba(0,0,0,0.32)';
+        ctx.fillRect(px + bandW - 2, py, 2, ph);
+
+        // Star crest medallion
+        const scx = px + bandW / 2;
+        const scy = py + ph / 2;
+        ctx.beginPath();
+        ctx.arc(scx, scy, 44, 0, Math.PI * 2);
+        ctx.fillStyle = pal.crestBg;
+        ctx.fill();
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = pal.fg;
+        ctx.stroke();
+
+        // 8-point Rub el Hizb star (2 rotated squares + center dot)
+        ctx.save();
+        ctx.translate(scx, scy);
+        ctx.strokeStyle = pal.fg;
+        ctx.lineWidth = 2.4;
+        ctx.strokeRect(-20, -20, 40, 40);
+        ctx.rotate(Math.PI / 4);
+        ctx.strokeRect(-20, -20, 40, 40);
+        ctx.beginPath();
+        ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = pal.fg;
+        ctx.fill();
+        ctx.restore();
+        ctx.restore();
+
+        // Outer plaque border
+        traceRoundRect(ctx, px, py, pw, ph, 22);
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = pal.border;
+        ctx.stroke();
+
+        drawTextStack(px + bandW + (pw - bandW) / 2, py + 24, ph - 48, pw - bandW - 76, true);
+      } else if (np.shape === 'arch') {
+        const pw = 540;
+        const ph = 496;
+        const px = (W - pw) / 2;
+        const py = (H - ph) / 2 - 14;
+
+        traceArchPath(ctx, px, py, pw, ph, 20);
+        ctx.fillStyle = pal.bg;
+        ctx.fill();
+        ctx.restore();
+
+        // Outer border
+        traceArchPath(ctx, px, py, pw, ph, 20);
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = pal.border;
+        ctx.stroke();
+
+        // Inner arched hairline
+        traceArchPath(ctx, px + 18, py + 18, pw - 36, ph - 36, 12);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = hexWithAlpha(pal.fg, 0.50);
+        ctx.stroke();
+
+        drawTextStack(W / 2, py + 74, ph - 104, pw - 96, true);
+      } else if (np.shape === 'modern-bar') {
+        const pw = 880;
+        const ph = 436;
+        const px = (W - pw) / 2;
+        const py = (H - ph) / 2 - 18;
+
+        traceRoundRect(ctx, px, py, pw, ph, 16);
+        ctx.fillStyle = pal.bg;
+        ctx.fill();
+        ctx.restore();
+
+        traceRoundRect(ctx, px, py, pw, ph, 16);
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = pal.border;
+        ctx.stroke();
+
+        // Crisp double inner border
+        traceRoundRect(ctx, px + 16, py + 16, pw - 32, ph - 32, 9);
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = hexWithAlpha(pal.fg, 0.56);
+        ctx.stroke();
+
+        traceRoundRect(ctx, px + 24, py + 24, pw - 48, ph - 48, 6);
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = hexWithAlpha(pal.fg, 0.36);
+        ctx.stroke();
+
+        drawTextStack(W / 2, py + 34, ph - 68, pw - 110, true);
+      } else {
+        // Hanging 2-Part: Main Family Plaque + Chains + Lower Door Number Bar
+        const pw = 820;
+        const ph = 330;
+        const px = (W - pw) / 2;
+        const py = 104;
+
+        traceRoundRect(ctx, px, py, pw, ph, 18);
+        ctx.fillStyle = pal.bg;
+        ctx.fill();
+        ctx.restore();
+
+        traceRoundRect(ctx, px, py, pw, ph, 18);
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = pal.border;
+        ctx.stroke();
+
+        traceRoundRect(ctx, px + 16, py + 16, pw - 32, ph - 32, 10);
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = hexWithAlpha(pal.fg, 0.45);
+        ctx.stroke();
+
+        drawTextStack(W / 2, py + 24, ph - 48, pw - 96, false);
+
+        // Two metallic brass chains
+        const chainXs = [W / 2 - 190, W / 2 + 190];
+        chainXs.forEach((cx) => {
+          ctx.strokeStyle = pal.chain;
+          ctx.lineWidth = 4;
+          traceRoundRect(ctx, cx - 6, py + ph - 4, 12, 32, 6);
+          ctx.stroke();
+          traceRoundRect(ctx, cx - 6, py + ph + 20, 12, 32, 6);
+          ctx.stroke();
+        });
+
+        // Lower hanging door number bar
+        const lw = 540;
+        const lh = 94;
+        const lx = (W - lw) / 2;
+        const ly = py + ph + 46;
+
+        ctx.save();
+        ctx.shadowColor = np.led ? 'rgba(244, 189, 98, 0.36)' : 'rgba(18, 12, 6, 0.30)';
+        ctx.shadowBlur = 26;
+        ctx.shadowOffsetY = 10;
+        traceRoundRect(ctx, lx, ly, lw, lh, 16);
+        ctx.fillStyle = pal.bg;
+        ctx.fill();
+        ctx.restore();
+
+        traceRoundRect(ctx, lx, ly, lw, lh, 16);
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = pal.border;
+        ctx.stroke();
+
+        ctx.fillStyle = pal.fg;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        drawFittedText(ctx, flatText, W / 2, ly + lh / 2 + 1, lw - 60, '700', 42, flatFont, flatSpacing + 2);
+      }
+
+      // 3. Clean footer label
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '500 18px "JetBrains Mono", monospace';
+      ctx.fillStyle = np.led ? 'rgba(245, 239, 230, 0.65)' : 'rgba(27, 23, 20, 0.56)';
+      ctx.fillText(
+        `Salma Designs · Chennai · ${sizeInfo.label} · ${shapeLabel} · ${pal.label}`,
+        W / 2,
+        H - 36
+      );
+
+      const safeFlat = flatText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'door-plate';
+      const link = document.createElement('a');
+      link.download = `salma-nameplate-${safeFlat}.png`;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast('Nameplate PNG saved — ready to share on WhatsApp!');
+    } catch (_) {
+      showToast('Could not export PNG in this browser.');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function saveCustomNameplateRequest() {
+    const btn = $('btnNpSave');
+    const fb = $('npFeedback');
+    const np = state.nameplate;
+    const pal = getActiveNameplatePalette();
+    const shapeLabel = NAMEPLATE_SHAPES[np.shape] || 'Wood & Star';
+    const fontLabel = NAMEPLATE_FONTS[np.font] || 'Bold Clean';
+    const flatText = (np.flatNo || '').trim() || 'B-402';
+    const familyText = (np.familyName || '').trim() || 'BAITUL RAHMAN';
+    const subText = np.showSubtitle ? (np.subtitle || '').trim() : '';
+
+    const currPrice = getNameplatePricing(state.currency);
+    const inrPrice = getNameplatePricing('INR');
+    const plaqueProd = state.products.find((p) => p.slug === 'masyaallah-entrance-plaque');
+
+    const inscription = [np.blessing, flatText, familyText, subText].filter(Boolean).join(' · ');
+    const colorwayValue = np.colorway === 'custom'
+      ? `custom:${pal.bg}/${pal.fg}`
+      : np.colorway;
+
+    const payload = {
+      customer_name: `${familyText} (${flatText})`,
+      city: state.currency === 'MYR' ? 'Kuala Lumpur' : 'Chennai',
+      product_id: plaqueProd && typeof plaqueProd.id === 'number' ? plaqueProd.id : null,
+      product_name: `Custom Nameplate (${shapeLabel}) · ${flatText}`,
+      template_id: 'custom_nameplate',
+      flat_no: flatText,
+      family_name: familyText,
+      blessing: np.blessing || '',
+      colorway: colorwayValue,
+      w_mm: currPrice.sizeInfo.w_mm,
+      h_mm: currPrice.sizeInfo.h_mm,
+      size: currPrice.sizeInfo.label,
+      finish: pal.label,
+      power_mode: np.led ? 'With Warm LED Light' : 'Without Light (Classic)',
+      total_amount: currPrice.total,
+      total_inr: inrPrice.total,
+      currency: state.currency,
+      inscription,
+      led_enabled: np.led ? 1 : 0,
+      led_power: np.led ? 'plug_in' : 'none',
+      stage: 'Inquiry',
+      notes: `Style: ${shapeLabel} | Blessing: ${np.blessing || 'Name Only'} | Flat: ${flatText} | Family: ${familyText}${subText ? ` | Line: ${subText}` : ''} | Colors: ${pal.label} | Font: ${fontLabel}`,
+      cad_params_json: {
+        template_id: 'custom_nameplate',
+        w_mm: currPrice.sizeInfo.w_mm,
+        h_mm: currPrice.sizeInfo.h_mm,
+        qty: 1,
+        include_led: np.led,
+        led_power: np.led ? 'plug_in' : 'none',
+        flat_no: flatText,
+        family_name: familyText,
+        blessing: np.blessing || '',
+        colorway: colorwayValue,
+        shape: np.shape,
+        font: np.font,
+        subtitle: subText,
+        bg_hex: pal.bg,
+        fg_hex: pal.fg
+      }
+    };
+
+    const origText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Booking...';
+
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const created = await res.json();
+      const orderId = created.id || 'NEW';
+      fb.hidden = false;
+      fb.className = 'cfg-feedback is-pass';
+      fb.textContent = `Order ${orderId} booked for ${flatText} · ${familyText}. Tap Order on WhatsApp to pay 50% and confirm your layout.`;
+      showToast(`Booked nameplate order ${orderId}`);
+    } catch (_) {
+      fb.hidden = false;
+      fb.className = 'cfg-feedback is-error';
+      fb.textContent = 'Could not reach server right now. Tap Order on WhatsApp to send directly.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = origText;
+    }
+  }
+
+  function initNameplateStudio() {
+    if (!$('npStage')) return;
+
+    document.querySelectorAll('#npShapeGroup .np-shape-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.nameplate.shape = btn.dataset.shape;
+        renderNameplateStudio();
+      });
+    });
+
+    document.querySelectorAll('#npBlessingGroup .np-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.nameplate.blessing = btn.dataset.blessing || '';
+        const suggestion = btn.dataset.suggest || '';
+        if (!state.nameplate.subtitleEdited && suggestion) {
+          state.nameplate.subtitle = suggestion;
+          $('npSubtitleInput').value = suggestion;
+        }
+        renderNameplateStudio();
+      });
+    });
+
+    $('npShowSubCheck').addEventListener('change', (e) => {
+      state.nameplate.showSubtitle = Boolean(e.target.checked);
+      renderNameplateStudio();
+    });
+
+    $('npFlatInput').addEventListener('input', (e) => {
+      state.nameplate.flatNo = e.target.value;
+      renderNameplateStudio();
+    });
+
+    $('npFamilyInput').addEventListener('input', (e) => {
+      state.nameplate.familyName = e.target.value;
+      renderNameplateStudio();
+    });
+
+    $('npSubtitleInput').addEventListener('input', (e) => {
+      state.nameplate.subtitle = e.target.value;
+      state.nameplate.subtitleEdited = true;
+      renderNameplateStudio();
+    });
+
+    document.querySelectorAll('#npColorGroup .np-color-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.colorway;
+        const pal = NAMEPLATE_PRESETS[key];
+        state.nameplate.colorway = key;
+        state.nameplate.finishLabel = btn.dataset.finish;
+        if (pal) {
+          state.nameplate.customBg = pal.bg;
+          state.nameplate.customFg = pal.fg;
+        }
+        renderNameplateStudio();
+      });
+    });
+
+    $('npCustomBgInput').addEventListener('input', (e) => {
+      state.nameplate.colorway = 'custom';
+      state.nameplate.customBg = e.target.value;
+      renderNameplateStudio();
+    });
+
+    $('npCustomFgInput').addEventListener('input', (e) => {
+      state.nameplate.colorway = 'custom';
+      state.nameplate.customFg = e.target.value;
+      renderNameplateStudio();
+    });
+
+    document.querySelectorAll('#npFontGroup .np-font-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.nameplate.font = btn.dataset.font;
+        renderNameplateStudio();
+      });
+    });
+
+    document.querySelectorAll('#npSizeGroup .np-light-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.nameplate.sizeKey = btn.dataset.size;
+        renderNameplateStudio();
+      });
+    });
+
+    const toggleLed = () => {
+      state.nameplate.led = !state.nameplate.led;
+      renderNameplateStudio();
+    };
+    $('btnNpLedToggle').addEventListener('click', toggleLed);
+    $('npPreviewGlowBtn').addEventListener('click', toggleLed);
+
+    $('btnNpDownloadPng').addEventListener('click', downloadNameplatePng);
+    $('btnNpSave').addEventListener('click', saveCustomNameplateRequest);
+
+    renderNameplateStudio();
+  }
+
+  /* ========================================================================
+     6. Combo Sets — Save 12% (#bundle-builder)
+     ======================================================================== */
+
+  function resolveBundleItem(opt, currency = state.currency) {
+    const live = state.products.find((p) => p.slug === opt.slug);
+    const classicInr = Number(live?.price_inr ?? opt.price_inr);
+    const ledInr = Number(live?.price_led_inr ?? opt.price_led_inr);
+    const classicMyr = Number(live?.price_myr ?? opt.price_myr);
+    const ledMyr = Number(live?.price_led_myr ?? opt.price_led_myr);
+    const activeInr = state.bundle.ledOn ? ledInr : classicInr;
+    const activeMyr = state.bundle.ledOn ? ledMyr : classicMyr;
+
+    return {
+      ...opt,
+      product_id: live && typeof live.id === 'number' ? live.id : null,
+      template_id: live?.template_id || 'allah_muhammad_pair',
+      w_mm: Number(live?.w_mm) || 305,
+      h_mm: Number(live?.h_mm) || 305,
+      classicPrice: currency === 'MYR' ? classicMyr : classicInr,
+      ledPrice: currency === 'MYR' ? ledMyr : ledInr,
+      price: currency === 'MYR' ? activeMyr : activeInr
+    };
+  }
+
+  function computeBundlePricing(currency = state.currency) {
+    const mainOpt = BUNDLE_MAIN_OPTIONS.find((o) => o.slug === state.bundle.mainSlug) || BUNDLE_MAIN_OPTIONS[0];
+    const compOpt = BUNDLE_COMPANION_OPTIONS.find((o) => o.slug === state.bundle.companionSlug) || BUNDLE_COMPANION_OPTIONS[0];
+    const main = resolveBundleItem(mainOpt, currency);
+    const comp = resolveBundleItem(compOpt, currency);
+    const regular = main.price + comp.price;
+    const savings = Math.round(regular * 0.12);
+    const ledDeltaBoth = Math.max(0, (main.ledPrice - main.classicPrice) + (comp.ledPrice - comp.classicPrice));
+    const giftUnit = currency === 'MYR' ? 20 : 250;
+    const giftCost = state.bundle.giftBox ? giftUnit : 0;
+    const total = regular - savings + giftCost;
+    const advance = Math.ceil(total * 0.5);
+    return { main, comp, regular, savings, ledDeltaBoth, giftUnit, giftCost, total, advance };
+  }
+
+  function renderBundleBuilder() {
+    const mainList = $('bundleMainList');
+    const compList = $('bundleCompanionList');
+    if (!mainList || !compList) return;
+
+    mainList.innerHTML = BUNDLE_MAIN_OPTIONS.map((opt) => {
+      const item = resolveBundleItem(opt);
+      const active = opt.slug === state.bundle.mainSlug;
+      return `
+        <button type="button" class="bundle-option${active ? ' is-active' : ''}" role="radio" aria-checked="${active}" data-bundle-main="${escapeAttr(opt.slug)}">
+          <span class="bundle-option-thumb">
+            <img src="${escapeAttr(opt.image)}" alt="" width="112" height="84" loading="lazy">
+          </span>
+          <span class="bundle-option-info">
+            <strong>${escapeHtml(opt.shortTitle)}</strong>
+            <small>${escapeHtml(opt.size)}</small>
+          </span>
+          <span class="bundle-option-price">${formatMoney(item.price)}</span>
+        </button>
+      `;
+    }).join('');
+
+    compList.innerHTML = BUNDLE_COMPANION_OPTIONS.map((opt) => {
+      const item = resolveBundleItem(opt);
+      const active = opt.slug === state.bundle.companionSlug;
+      return `
+        <button type="button" class="bundle-option${active ? ' is-active' : ''}" role="radio" aria-checked="${active}" data-bundle-comp="${escapeAttr(opt.slug)}">
+          <span class="bundle-option-thumb">
+            <img src="${escapeAttr(opt.image)}" alt="" width="112" height="84" loading="lazy">
+          </span>
+          <span class="bundle-option-info">
+            <strong>${escapeHtml(opt.shortTitle)}</strong>
+            <small>${escapeHtml(opt.size)}</small>
+          </span>
+          <span class="bundle-option-price">${formatMoney(item.price)}</span>
+        </button>
+      `;
+    }).join('');
+
+    mainList.querySelectorAll('[data-bundle-main]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.bundle.mainSlug = btn.dataset.bundleMain;
+        renderBundleBuilder();
+      });
+    });
+
+    compList.querySelectorAll('[data-bundle-comp]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.bundle.companionSlug = btn.dataset.bundleComp;
+        renderBundleBuilder();
+      });
+    });
+
+    const calc = computeBundlePricing(state.currency);
+    const advLabel = getAdvanceWord(state.currency);
+
+    $('bundleMainImg').src = calc.main.image;
+    $('bundleMainImg').alt = calc.main.shortTitle;
+    $('bundleMainTitle').textContent = calc.main.shortTitle;
+    $('bundleMainMeta').textContent = calc.main.size;
+
+    $('bundleCompImg').src = calc.comp.image;
+    $('bundleCompImg').alt = calc.comp.shortTitle;
+    $('bundleCompTitle').textContent = calc.comp.shortTitle;
+    $('bundleCompMeta').textContent = calc.comp.size;
+
+    const ledBtn = $('btnBundleLed');
+    ledBtn.classList.toggle('is-on', state.bundle.ledOn);
+    ledBtn.setAttribute('aria-checked', state.bundle.ledOn ? 'true' : 'false');
+    $('bundleLedSwitch').classList.toggle('is-on', state.bundle.ledOn);
+    $('bundleLedDelta').textContent = `+${formatMoney(calc.ledDeltaBoth)}`;
+
+    const giftBtn = $('btnBundleGift');
+    giftBtn.classList.toggle('is-on', state.bundle.giftBox);
+    giftBtn.setAttribute('aria-checked', state.bundle.giftBox ? 'true' : 'false');
+    $('bundleGiftSwitch').classList.toggle('is-on', state.bundle.giftBox);
+    $('bundleGiftDelta').textContent = `+${formatMoney(calc.giftUnit)}`;
+    $('bundleGiftPill').hidden = !state.bundle.giftBox;
+
+    $('bundleRegularTotal').textContent = formatMoney(calc.regular);
+    $('bundleSavings').textContent = `-${formatMoney(calc.savings)}`;
+    $('bundleGiftRow').hidden = !state.bundle.giftBox;
+    $('bundleGiftCost').textContent = `+${formatMoney(calc.giftUnit)}`;
+    $('bundleTotalLabel').textContent = state.bundle.ledOn
+      ? 'Combo Total (With Warm LED)'
+      : 'Combo Total (Without Light)';
+    $('bundleFinalTotal').textContent = formatMoney(calc.total);
+    $('bundleAdvanceLabel').textContent = advLabel;
+    $('bundleAdvance').textContent = formatMoney(calc.advance);
+    $('btnBundleLock').textContent = state.currency === 'MYR' ? 'Book Combo (50% DuitNow)' : 'Book Combo (50% UPI)';
+
+    const waLines = [
+      'Assalamu Alaikum Salma Designs! I want to order a Combo Set (Save 12%):',
+      `• Main Pair: ${calc.main.shortTitle} (${calc.main.size})`,
+      `• Second Piece: ${calc.comp.shortTitle} (${calc.comp.size})`,
+      `• Lighting: ${state.bundle.ledOn ? 'Warm Yellow LED on both' : 'Without Light (Classic)'}`,
+      state.bundle.giftBox ? `• Add-on: Nikah / Housewarming Gift Box + Dua Card (+${formatMoney(calc.giftUnit)})` : null,
+      `• Regular Total: ${formatMoney(calc.regular)}`,
+      `• 12% Combo Savings: -${formatMoney(calc.savings)}`,
+      `• Combo Total: ${formatMoney(calc.total)} (${advLabel}: ${formatMoney(calc.advance)})`
+    ].filter(Boolean).join('\n');
+    $('btnBundleWhatsApp').href = buildWhatsAppUrl(waLines);
+  }
+
+  async function lockBundleOrder() {
+    const btn = $('btnBundleLock');
+    const fb = $('bundleFeedback');
+    const calcCurr = computeBundlePricing(state.currency);
+    const calcInr = computeBundlePricing('INR');
+
+    const giftNote = state.bundle.giftBox ? ' + Nikah/Housewarming Gift Box & Card' : '';
+    const payload = {
+      customer_name: 'Combo Set Buyer',
+      city: state.currency === 'MYR' ? 'Kuala Lumpur' : 'Chennai',
+      product_id: calcCurr.main.product_id,
+      product_name: `Combo (12% Off): ${calcCurr.main.shortTitle} + ${calcCurr.comp.shortTitle}`,
+      template_id: calcCurr.main.template_id,
+      w_mm: calcCurr.main.w_mm,
+      h_mm: calcCurr.main.h_mm,
+      qty: 2,
+      size: `${calcCurr.main.size} + ${calcCurr.comp.size}`,
+      finish: 'Matched Combo Set',
+      power_mode: state.bundle.ledOn ? 'With Warm LED Light' : 'Without Light (Classic)',
+      total_amount: calcCurr.total,
+      total_inr: calcInr.total,
+      currency: state.currency,
+      led_enabled: state.bundle.ledOn ? 1 : 0,
+      led_power: state.bundle.ledOn ? 'plug_in' : 'none',
+      stage: 'Inquiry',
+      notes: `Combo Set (Save 12%: -${formatMoney(calcCurr.savings)}) | Main: ${calcCurr.main.shortTitle} | Second: ${calcCurr.comp.shortTitle}${giftNote}`
+    };
+
+    const origText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Booking...';
+
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const created = await res.json();
+      const orderId = created.id || 'NEW';
+      fb.hidden = false;
+      fb.className = 'cfg-feedback is-pass';
+      fb.textContent = `Combo order ${orderId} booked (12% off applied). Tap Order Combo on WhatsApp to confirm.`;
+      showToast(`Booked combo order ${orderId}`);
+    } catch (_) {
+      fb.hidden = false;
+      fb.className = 'cfg-feedback is-error';
+      fb.textContent = 'Could not reach server right now. Tap Order Combo on WhatsApp to send directly.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = origText;
+    }
+  }
+
+  function initBundleBuilder() {
+    if (!$('bundleMainList')) return;
+    $('btnBundleLed').addEventListener('click', () => {
+      state.bundle.ledOn = !state.bundle.ledOn;
+      renderBundleBuilder();
+    });
+    $('btnBundleGift').addEventListener('click', () => {
+      state.bundle.giftBox = !state.bundle.giftBox;
+      renderBundleBuilder();
+    });
+    $('btnBundleLock').addEventListener('click', lockBundleOrder);
+    renderBundleBuilder();
+  }
+
+  /* ========================================================================
+     7. UPGRADED "See It On Your Wall" Room Preview Studio (#wall-preview)
+     ======================================================================== */
+
+  function getWallPieceMeta(key) {
+    return WALL_PIECES.find((p) => p.key === key) || WALL_PIECES[0];
+  }
+
+  function getWallScaleDescriptor(val) {
+    if (val < 34) return { code: 'Small', label: 'Small · Compact Wall' };
+    if (val > 66) return { code: 'Large', label: 'Large · Wide Hall Wall' };
+    return { code: 'Medium', label: 'Medium · Living Hall' };
+  }
+
+  function renderWallThumbStrip() {
+    const strip = $('wallPiecePicker');
+    if (!strip) return;
+
+    strip.innerHTML = WALL_PIECES.map((item) => {
+      const active = item.key === state.wall.pieceKey;
+      return `
+        <button type="button" class="wall-thumb-btn${active ? ' is-active' : ''}" data-piece="${escapeAttr(item.key)}">
+          <img src="${escapeAttr(item.nightImg)}" alt="${escapeAttr(item.shortLabel)}" width="160" height="120" loading="lazy">
+          <span>${escapeHtml(item.shortLabel)}</span>
+        </button>
+      `;
+    }).join('');
+
+    strip.querySelectorAll('.wall-thumb-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.wall.pieceKey = btn.dataset.piece;
+        renderWallStudio();
+      });
+    });
+  }
+
+  function renderWallStudio() {
+    const w = state.wall;
+    const piece = getWallPieceMeta(w.pieceKey);
+    const canvas = $('wallCanvas');
+    const pieceEl = $('wallPiece');
+    const pieceImg = $('wallPieceImg');
+    const userBg = $('wallUserBg');
+    const scaleDesc = getWallScaleDescriptor(w.scale);
+
+    const widthPct = 36 + (w.scale / 100) * 40; // 36% to 76%
+    const refMeta = ROOM_REFERENCES[w.roomRef] || ROOM_REFERENCES.sofa;
+    canvas.style.setProperty('--wall-color', w.tone);
+    canvas.style.setProperty('--piece-scale', `${widthPct.toFixed(1)}%`);
+    canvas.classList.toggle('is-halo-on', w.haloOn);
+    canvas.classList.toggle('is-dark-wall', w.tone.toLowerCase() === '#2b2520');
+    canvas.classList.toggle('has-user-photo', Boolean(w.userPhotoUrl));
+
+    const roomRefEl = $('wallRoomRef');
+    if (roomRefEl) {
+      roomRefEl.dataset.ref = w.roomRef;
+      const sofaSvg = roomRefEl.querySelector('.room-svg-sofa');
+      const consoleSvg = roomRefEl.querySelector('.room-svg-console');
+      const doorSvg = roomRefEl.querySelector('.room-svg-door');
+      if (sofaSvg) sofaSvg.toggleAttribute('hidden', w.roomRef !== 'sofa');
+      if (consoleSvg) consoleSvg.toggleAttribute('hidden', w.roomRef !== 'console');
+      if (doorSvg) doorSvg.toggleAttribute('hidden', w.roomRef !== 'door');
+      $('wallRoomScaleText').textContent = refMeta.label;
+    }
+    const roomRefLabel = $('wallRoomRefLabel');
+    if (roomRefLabel) roomRefLabel.textContent = refMeta.label;
+    document.querySelectorAll('#wallRoomRefGroup .room-ref-pill').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.ref === w.roomRef);
+    });
+
+    pieceEl.style.setProperty('--dx', `${w.dx}px`);
+    pieceEl.style.setProperty('--dy', `${w.dy}px`);
+
+    const isPairCutout = Boolean(piece.usePairCutout);
+    $('wallPairFrames').hidden = !isPairCutout;
+    $('wallSingleUnit').hidden = isPairCutout;
+
+    if (!isPairCutout) {
+      const targetSrc = w.haloOn ? piece.nightImg : piece.dayImg;
+      if (pieceImg.getAttribute('src') !== targetSrc) {
+        pieceImg.src = targetSrc;
+      }
+      pieceImg.alt = `${piece.label} on wall`;
+    }
+
+    if (w.userPhotoUrl) {
+      userBg.src = w.userPhotoUrl;
+      userBg.hidden = false;
+      $('btnResetWallPhoto').hidden = false;
+      $('wallToneName').textContent = 'Your Room Photo';
+    } else {
+      userBg.hidden = true;
+      userBg.removeAttribute('src');
+      $('btnResetWallPhoto').hidden = true;
+      $('wallToneName').textContent = w.toneName;
+    }
+
+    const pickedEl = $('wallPickedName');
+    if (pickedEl) pickedEl.textContent = piece.shortLabel;
+    $('wallScaleLabel').textContent = scaleDesc.label;
+    $('wallReadout').textContent = `${piece.shortLabel} · ${scaleDesc.code} · Warm LED ${w.haloOn ? 'ON' : 'OFF'}`;
+
+    const haloBtn = $('btnWallHalo');
+    haloBtn.classList.toggle('is-on', w.haloOn);
+    haloBtn.setAttribute('aria-checked', w.haloOn ? 'true' : 'false');
+    $('haloStateText').textContent = w.haloOn ? 'Evening wall glow ON' : 'Daylight view (LED OFF)';
+
+    document.querySelectorAll('.tone-swatch').forEach((btn) => {
+      btn.classList.toggle('is-active', !w.userPhotoUrl && btn.dataset.tone === w.tone);
+    });
+
+    document.querySelectorAll('#wallPiecePicker .wall-thumb-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.piece === w.pieceKey);
+    });
+
+    document.querySelectorAll('.scale-marks button').forEach((btn) => {
+      const target = Number(btn.dataset.scale);
+      const isMatch =
+        (target <= 25 && scaleDesc.code === 'Small') ||
+        (target > 25 && target < 75 && scaleDesc.code === 'Medium') ||
+        (target >= 75 && scaleDesc.code === 'Large');
+      btn.classList.toggle('is-active', isMatch);
+    });
+
+    const surfaceDesc = w.userPhotoUrl ? 'my room photo' : w.toneName;
+    const waLines = [
+      'Assalamu Alaikum Salma Designs! I tried the Wall Preview:',
+      `• Design: ${piece.label}`,
+      `• Room View: ${refMeta.label}`,
+      `• Wall Color: ${surfaceDesc}`,
+      `• Size: ${scaleDesc.label}`,
+      `• Warm Yellow LED: ${w.haloOn ? 'Yes' : 'Without Light'}`,
+      'Please share exact price and Chennai delivery time.'
+    ].join('\n');
+    $('btnWallSendWa').href = buildWhatsAppUrl(waLines);
+  }
+
+  function loadImageObj(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+
+  /* Save crisp 1200x900 Room Wall Preview PNG */
+  async function downloadWallPreviewPng() {
+    const btn = $('btnWallDownloadPng');
+    if (btn) btn.disabled = true;
+
+    try {
+      const w = state.wall;
+      const piece = getWallPieceMeta(w.pieceKey);
+      const refMeta = ROOM_REFERENCES[w.roomRef] || ROOM_REFERENCES.sofa;
+      const W = 1200;
+      const H = 900;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // 1. Background (Uploaded room photo or sunlit painted wall + baseboard + furniture)
+      if (w.userPhotoUrl) {
+        const bgImg = await loadImageObj(w.userPhotoUrl);
+        const scale = Math.max(W / bgImg.width, H / bgImg.height);
+        const dw = bgImg.width * scale;
+        const dh = bgImg.height * scale;
+        ctx.drawImage(bgImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      } else {
+        ctx.fillStyle = w.tone;
+        ctx.fillRect(0, 0, W, H);
+
+        // Diagonal sunlight wash
+        const sun = ctx.createLinearGradient(0, 0, W * 0.72, H * 0.65);
+        sun.addColorStop(0, 'rgba(255, 250, 238, 0.36)');
+        sun.addColorStop(0.5, 'rgba(255, 250, 238, 0.10)');
+        sun.addColorStop(1, 'rgba(255, 250, 238, 0)');
+        ctx.fillStyle = sun;
+        ctx.fillRect(0, 0, W, H);
+
+        // Floor baseboard
+        ctx.fillStyle = w.haloOn || w.tone.toLowerCase() === '#2b2520'
+          ? 'rgba(0, 0, 0, 0.28)'
+          : 'rgba(27, 23, 20, 0.08)';
+        ctx.fillRect(0, H - 36, W, 36);
+        ctx.fillStyle = w.haloOn || w.tone.toLowerCase() === '#2b2520'
+          ? 'rgba(245, 239, 230, 0.15)'
+          : 'rgba(27, 23, 20, 0.14)';
+        ctx.fillRect(0, H - 36, W, 2);
+      }
+
+      if (w.haloOn) {
+        const dim = ctx.createRadialGradient(W * 0.5, H * 0.42, 120, W * 0.5, H * 0.48, W * 0.65);
+        dim.addColorStop(0, 'rgba(28, 19, 10, 0.08)');
+        dim.addColorStop(1, 'rgba(16, 12, 9, 0.45)');
+        ctx.fillStyle = dim;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Simple minimalist furniture scale guide when no user photo
+      if (!w.userPhotoUrl) {
+        const strokeClr = (w.haloOn || w.tone.toLowerCase() === '#2b2520')
+          ? 'rgba(245, 239, 230, 0.46)'
+          : 'rgba(27, 23, 20, 0.36)';
+        const fillClr = (w.haloOn || w.tone.toLowerCase() === '#2b2520')
+          ? 'rgba(245, 239, 230, 0.07)'
+          : 'rgba(27, 23, 20, 0.06)';
+        ctx.strokeStyle = strokeClr;
+        ctx.fillStyle = fillClr;
+        ctx.lineWidth = 2.2;
+
+        if (w.roomRef === 'sofa') {
+          traceRoundRect(ctx, 210, H - 185, 780, 122, 18);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(470, H - 185);
+          ctx.lineTo(470, H - 96);
+          ctx.moveTo(730, H - 185);
+          ctx.lineTo(730, H - 96);
+          ctx.moveTo(210, H - 96);
+          ctx.lineTo(990, H - 96);
+          ctx.stroke();
+        } else if (w.roomRef === 'console') {
+          traceRoundRect(ctx, 350, H - 175, 500, 42, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(395, H - 133);
+          ctx.lineTo(395, H - 62);
+          ctx.moveTo(805, H - 133);
+          ctx.lineTo(805, H - 62);
+          ctx.stroke();
+        } else {
+          traceRoundRect(ctx, 410, H - 196, 380, 160, 8);
+          ctx.fill();
+          ctx.stroke();
+          traceRoundRect(ctx, 444, H - 168, 312, 132, 4);
+          ctx.stroke();
+        }
+
+        ctx.font = '600 17px "JetBrains Mono", monospace';
+        ctx.fillStyle = strokeClr;
+        ctx.textAlign = 'center';
+        ctx.fillText(refMeta.rule, W / 2, H - 44);
+      }
+
+      // 2. Positioned Artwork Frame
+      const stageRect = $('wallCanvas').getBoundingClientRect();
+      const dxNorm = stageRect.width ? (w.dx / stageRect.width) * W : 0;
+      const dyNorm = stageRect.height ? (w.dy / stageRect.height) * H : 0;
+      const widthFrac = (36 + (w.scale / 100) * 40) / 100;
+      const drawW = W * widthFrac * (piece.usePairCutout ? 0.96 : 0.82);
+      const drawH = drawW * 0.75;
+      const cx = W / 2 + dxNorm;
+      const cy = H * (w.userPhotoUrl ? 0.50 : 0.39) + dyNorm;
+
+      if (w.haloOn) {
+        const glow = ctx.createRadialGradient(cx, cy, drawW * 0.16, cx, cy, drawW * 0.72);
+        glow.addColorStop(0, 'rgba(248, 198, 108, 0.70)');
+        glow.addColorStop(0.58, 'rgba(235, 165, 68, 0.25)');
+        glow.addColorStop(1, 'rgba(235, 165, 68, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(cx - drawW, cy - drawH, drawW * 2, drawH * 2);
+      }
+
+      const artImg = await loadImageObj(w.haloOn ? piece.nightImg : piece.dayImg);
+      ctx.save();
+      ctx.shadowColor = w.haloOn ? 'rgba(243, 187, 98, 0.50)' : 'rgba(18, 12, 7, 0.44)';
+      ctx.shadowBlur = 38;
+      ctx.shadowOffsetY = 18;
+      traceRoundRect(ctx, cx - drawW / 2, cy - drawH / 2, drawW, drawH, 14);
+      ctx.fillStyle = '#1B1714';
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      traceRoundRect(ctx, cx - drawW / 2, cy - drawH / 2, drawW, drawH, 14);
+      ctx.clip();
+      ctx.drawImage(artImg, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
+      ctx.restore();
+
+      traceRoundRect(ctx, cx - drawW / 2, cy - drawH / 2, drawW, drawH, 14);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+      ctx.stroke();
+
+      // Top corner badge watermark
+      ctx.fillStyle = 'rgba(22, 18, 15, 0.76)';
+      traceRoundRect(ctx, 28, 26, 480, 44, 22);
+      ctx.fill();
+      ctx.fillStyle = '#F5EFE6';
+      ctx.font = '600 17px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`Salma Designs · ${piece.shortLabel}`, 48, 48);
+
+      const link = document.createElement('a');
+      link.download = `salma-wall-preview-${piece.key}.png`;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast('Wall preview PNG saved!');
+    } catch (_) {
+      showToast('Could not save wall preview PNG.');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function initWallStudio() {
+    if (!$('wallCanvas')) return;
+    renderWallThumbStrip();
+
+    document.querySelectorAll('#wallRoomRefGroup .room-ref-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.wall.roomRef = btn.dataset.ref;
+        renderWallStudio();
+      });
+    });
+
+    document.querySelectorAll('.tone-swatch').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.wall.userPhotoUrl) {
+          URL.revokeObjectURL(state.wall.userPhotoUrl);
+          state.wall.userPhotoUrl = '';
+        }
+        state.wall.tone = btn.dataset.tone;
+        state.wall.toneName = btn.dataset.name;
+        state.wall.dx = 0;
+        state.wall.dy = 0;
+        renderWallStudio();
+      });
+    });
+
+    $('wallUploadInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (state.wall.userPhotoUrl) URL.revokeObjectURL(state.wall.userPhotoUrl);
+      state.wall.userPhotoUrl = URL.createObjectURL(file);
+      state.wall.dx = 0;
+      state.wall.dy = 0;
+      renderWallStudio();
+      showToast('Room photo added — drag the frame to place it');
+      e.target.value = '';
+    });
+
+    $('btnResetWallPhoto').addEventListener('click', () => {
+      if (state.wall.userPhotoUrl) {
+        URL.revokeObjectURL(state.wall.userPhotoUrl);
+        state.wall.userPhotoUrl = '';
+      }
+      state.wall.dx = 0;
+      state.wall.dy = 0;
+      renderWallStudio();
+    });
+
+    $('wallScaleRange').addEventListener('input', (e) => {
+      state.wall.scale = Number(e.target.value);
+      renderWallStudio();
+    });
+
+    document.querySelectorAll('.scale-marks button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = Number(btn.dataset.scale);
+        state.wall.scale = val;
+        $('wallScaleRange').value = String(val);
+        renderWallStudio();
+      });
+    });
+
+    $('btnWallHalo').addEventListener('click', () => {
+      state.wall.haloOn = !state.wall.haloOn;
+      renderWallStudio();
+    });
+
+    $('btnWallDownloadPng').addEventListener('click', downloadWallPreviewPng);
+
+    $('btnWallConfigure').addEventListener('click', () => {
+      const piece = getWallPieceMeta(state.wall.pieceKey);
+      const match =
+        state.products.find((p) => p.slug === piece.matchSlug) ||
+        state.products.find((p) => (p.title || p.name || '').toLowerCase().includes(piece.shortLabel.split(' ')[0].toLowerCase())) ||
+        state.products[0];
+      if (match) {
+        openDrawer(match, {
+          power: state.wall.haloOn ? 'plug_in' : 'nonled',
+          night: state.wall.haloOn
+        });
+      }
+    });
+
+    // Drag repositioning of artwork on the wall
+    const pieceEl = $('wallPiece');
+    const canvasEl = $('wallCanvas');
+    let moving = false;
+    let startX = 0;
+    let startY = 0;
+    let originDx = 0;
+    let originDy = 0;
+
+    pieceEl.addEventListener('pointerdown', (e) => {
+      moving = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      originDx = state.wall.dx;
+      originDy = state.wall.dy;
+      try {
+        pieceEl.setPointerCapture(e.pointerId);
+      } catch (_) {}
+    });
+
+    pieceEl.addEventListener('pointermove', (e) => {
+      if (!moving) return;
+      const rect = canvasEl.getBoundingClientRect();
+      const maxX = rect.width * 0.24;
+      const maxY = rect.height * 0.22;
+      state.wall.dx = Math.max(-maxX, Math.min(maxX, originDx + (e.clientX - startX)));
+      state.wall.dy = Math.max(-maxY, Math.min(maxY, originDy + (e.clientY - startY)));
+      pieceEl.style.setProperty('--dx', `${state.wall.dx}px`);
+      pieceEl.style.setProperty('--dy', `${state.wall.dy}px`);
+    });
+
+    const stopMove = () => {
+      moving = false;
+    };
+    pieceEl.addEventListener('pointerup', stopMove);
+    pieceEl.addEventListener('pointercancel', stopMove);
+
+    renderWallStudio();
+  }
+
+  /* ========================================================================
+     8. Slide-Over 100dvh Order Drawer
+     ======================================================================== */
+
+  function openDrawer(product, preset = {}) {
+    state.drawer.product = product;
+    state.drawer.finish = preset.finish || 'Teak Wood & Gold';
+    state.drawer.power = preset.power || 'nonled';
+    state.drawer.night = typeof preset.night === 'boolean' ? preset.night : state.drawer.power !== 'nonled';
+
+    $('drawerTitle').textContent = product.title || product.name || 'Order Frame';
+    $('drawerSize').textContent = product.size || product.size_label || '';
+    $('cfgInscription').value = '';
+    const fb = $('cfgFeedback');
+    fb.hidden = true;
+    fb.className = 'cfg-feedback';
+    fb.textContent = '';
+
+    syncDrawerUI();
+    updateDrawerTotals();
+
+    $('drawerBackdrop').classList.add('is-open');
+    $('drawerBackdrop').setAttribute('aria-hidden', 'false');
+    $('configDrawer').classList.add('is-open');
+    $('configDrawer').setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    $('drawerBackdrop').classList.remove('is-open');
+    $('drawerBackdrop').setAttribute('aria-hidden', 'true');
+    $('configDrawer').classList.remove('is-open');
+    $('configDrawer').setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function syncDrawerUI() {
+    const p = state.drawer.product;
+    if (!p) return;
+
+    const pair = isPairProduct(p);
+    const photo = $('drawerPhoto');
+    const preview = $('drawerPreview');
+
+    if (pair) {
+      photo.src = state.drawer.night ? PAIR_NIGHT_IMG : PAIR_DAY_IMG;
+      preview.classList.remove('is-simulated');
+    } else {
+      photo.src = p.image || p.image_url || PAIR_NIGHT_IMG;
+      preview.classList.add('is-simulated');
+    }
+    photo.alt = p.title || p.name || '';
+
+    preview.classList.toggle('is-evening', state.drawer.night);
+    $('btnDrawerDay').classList.toggle('is-active', !state.drawer.night);
+    $('btnDrawerNight').classList.toggle('is-active', state.drawer.night);
+
+    document.querySelectorAll('#finishOptions .finish-card').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.finish === state.drawer.finish);
+    });
+
+    document.querySelectorAll('#powerOptions .power-row').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.power === state.drawer.power);
+    });
+  }
+
+  function updateDrawerTotals() {
+    const p = state.drawer.product;
+    if (!p) return;
+
+    const classicPrice = getPriceForPower(p, 'nonled');
+    const ledPrice = getPriceForPower(p, 'plug_in');
+    const cordlessPrice = getPriceForPower(p, 'cordless');
+
+    const deltaNonLed = document.querySelector('[data-power-delta="nonled"]');
+    const deltaPlug = document.querySelector('[data-power-delta="plug_in"]');
+    const deltaCordless = document.querySelector('[data-power-delta="cordless"]');
+    if (deltaNonLed) deltaNonLed.textContent = formatMoney(classicPrice);
+    if (deltaPlug) deltaPlug.textContent = `+${formatMoney(Math.max(0, ledPrice - classicPrice))}`;
+    if (deltaCordless) deltaCordless.textContent = `+${formatMoney(Math.max(0, cordlessPrice - classicPrice))}`;
+
+    const total = getPriceForPower(p, state.drawer.power);
+    const advance = Math.ceil(total * 0.5);
+    const advLabel = getAdvanceWord(state.currency);
+
+    $('cfgTotal').textContent = formatMoney(total);
+    $('cfgAdvanceLabel').textContent = advLabel;
+    $('cfgAdvance').textContent = formatMoney(advance);
+    $('drawerHeaderPrice').textContent = formatMoney(total);
+    $('drawerHeaderAdvance').textContent = `${advLabel} · ${formatMoney(advance)}`;
+    $('btnSaveRequest').textContent = state.currency === 'MYR' ? 'Book Order (50% DuitNow)' : 'Book Order (50% UPI)';
+
+    const title = p.title || p.name;
+    const size = p.size || p.size_label || 'Standard';
+    const inscription = $('cfgInscription').value.trim();
+    const city = $('cfgArea').value.trim() || (state.currency === 'MYR' ? 'Kuala Lumpur' : 'Chennai');
+
+    const waText = [
+      'Assalamu Alaikum Salma Designs! I would like to order:',
+      `• Design: ${title} (${size})`,
+      `• Color / Finish: ${state.drawer.finish}`,
+      `• Lighting: ${getPowerLabel(state.drawer.power)}`,
+      inscription ? `• Custom Name / Door No.: ${inscription}` : null,
+      `• City / Area: ${city}`,
+      `• Total: ${formatMoney(total)} (${advLabel}: ${formatMoney(advance)})`
+    ].filter(Boolean).join('\n');
+
+    $('btnOrderWa').href = buildWhatsAppUrl(waText);
+  }
+
+  async function saveOrderRequest() {
+    const p = state.drawer.product;
+    if (!p) return;
+
+    const btn = $('btnSaveRequest');
+    const fb = $('cfgFeedback');
+
+    const customerName = $('cfgCustomer').value.trim() || 'Storefront Buyer';
+    const city = $('cfgArea').value.trim() || (state.currency === 'MYR' ? 'Kuala Lumpur' : 'Chennai');
+    const phone = $('cfgPhone').value.trim();
+    const inscription = $('cfgInscription').value.trim();
+
+    const totalInr = getPriceForPower(p, state.drawer.power, 'INR');
+    const totalMyr = getPriceForPower(p, state.drawer.power, 'MYR');
+    const totalAmount = state.currency === 'MYR' ? totalMyr : totalInr;
+    const ledEnabled = state.drawer.power !== 'nonled';
+    const ledPower = state.drawer.power === 'cordless' ? 'cordless' : (ledEnabled ? 'plug_in' : 'none');
+
+    const payload = {
+      customer_name: customerName,
+      phone,
+      city,
+      product_id: typeof p.id === 'number' ? p.id : null,
+      product_name: p.title || p.name,
+      template_id: p.template_id || 'allah_muhammad_pair',
+      w_mm: Number(p.w_mm) || 305,
+      h_mm: Number(p.h_mm) || 305,
+      size: p.size || p.size_label || '12"×12"',
+      finish: state.drawer.finish,
+      power_mode: getPowerLabel(state.drawer.power),
+      total_amount: totalAmount,
+      total_inr: totalInr,
+      currency: state.currency,
+      inscription,
+      led_enabled: ledEnabled ? 1 : 0,
+      led_power: ledPower,
+      stage: 'Inquiry',
+      notes: inscription ? `Custom text: ${inscription}` : 'Booked from Salma Designs storefront'
+    };
+
+    const origText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Booking...';
+
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const created = await res.json();
+      const orderId = created.id || 'NEW';
+      fb.hidden = false;
+      fb.className = 'cfg-feedback is-pass';
+      fb.textContent = `Order ${orderId} booked! Tap Order on WhatsApp to confirm delivery and 50% UPI.`;
+      showToast(`Order ${orderId} booked`);
+    } catch (_) {
+      fb.hidden = false;
+      fb.className = 'cfg-feedback is-error';
+      fb.textContent = 'Could not reach server right now. Tap Order on WhatsApp to send directly.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = origText;
+    }
+  }
+
+  /* ========================================================================
+     9. Global Bindings & Bootstrap
+     ======================================================================== */
+
+  function bindGlobalEvents() {
+    document.querySelectorAll('.currency-switch button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.currency = btn.dataset.currency;
+        updateCurrencyUI();
+      });
+    });
+
+    document.querySelectorAll('#categoryTabs .cat-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#categoryTabs .cat-tab').forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        state.category = tab.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    $('drawerBackdrop').addEventListener('click', closeDrawer);
+    $('drawerClose').addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && $('configDrawer').classList.contains('is-open')) {
+        closeDrawer();
+      }
+    });
+
+    $('btnDrawerDay').addEventListener('click', () => {
+      state.drawer.night = false;
+      syncDrawerUI();
+    });
+
+    $('btnDrawerNight').addEventListener('click', () => {
+      state.drawer.night = true;
+      syncDrawerUI();
+    });
+
+    document.querySelectorAll('#finishOptions .finish-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.drawer.finish = btn.dataset.finish;
+        syncDrawerUI();
+        updateDrawerTotals();
+      });
+    });
+
+    document.querySelectorAll('#powerOptions .power-row').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.drawer.power = btn.dataset.power;
+        state.drawer.night = state.drawer.power !== 'nonled';
+        syncDrawerUI();
+        updateDrawerTotals();
+      });
+    });
+
+    ['cfgInscription', 'cfgArea', 'cfgCustomer'].forEach((id) => {
+      $(id).addEventListener('input', updateDrawerTotals);
+    });
+
+    $('btnSaveRequest').addEventListener('click', saveOrderRequest);
+  }
+
+  async function init() {
+    initHeroCurtain();
+    initCraftSwitcher();
+    initNameplateStudio();
+    initBundleBuilder();
+    initWallStudio();
+    bindGlobalEvents();
+
+    try {
+      const res = await fetch('/api/bootstrap');
+      if (res.ok) {
+        const data = await res.json();
+        if (data.settings) {
+          state.settings = { ...FALLBACK_SETTINGS, ...data.settings };
+          const defCurr = String(data.settings.default_currency || data.settings.currency || 'INR').toUpperCase();
+          if (defCurr === 'MYR' || defCurr === 'INR') {
+            state.currency = defCurr;
+          }
+        }
+        if (Array.isArray(data.products) && data.products.length) {
+          state.products = data.products;
+        }
+      }
+    } catch (_) {
+      // Fallback 19-design catalog & settings remain active
+    }
+
+    updateCurrencyUI();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();

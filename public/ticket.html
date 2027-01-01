@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Production Job Ticket — Salma Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       SALMA STUDIO — SWISS INDUSTRIAL PRODUCTION TICKET (A4 / SCREEN)
+       Self-contained stylesheet. Crisp screen toolbar + museum-clean A4 print.
+       ========================================================================== */
+    :root {
+      --obsidian: #14110F;
+      --obsidian-soft: #1F1B18;
+      --obsidian-line: #362F2A;
+      --paper: #FFFFFF;
+      --paper-tint: #F7F4EE;
+      --desk: #E7E2D9;
+      --desk-dot: #C9C1B4;
+      --ink: #14110F;
+      --ink-2: #3A342E;
+      --muted: #665E55;
+      --rule: #14110F;
+      --rule-light: #DCD5C9;
+
+      --brass: #C69749;
+      --brass-hi: #DFBA72;
+      --brass-lo: #A47629;
+
+      /* CNC Layer Signal Palette */
+      --sig-blue: #1D4ED8;
+      --sig-blue-bg: #EFF6FF;
+      --sig-green: #15803D;
+      --sig-green-bg: #ECFDF5;
+      --sig-orange: #C2410C;
+      --sig-orange-bg: #FFF7ED;
+      --sig-red: #B91C1C;
+      --sig-red-bg: #FEF2F2;
+      --sig-amber: #B45309;
+      --sig-amber-bg: #FFFBEB;
+
+      --font-serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--desk);
+      background-image: radial-gradient(var(--desk-dot) 0.9px, transparent 0.9px);
+      background-size: 18px 18px;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, select, a {
+      font: inherit;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* ==========================================================================
+       SCREEN TOP UTILITY BAR (Obsidian #14110F)
+       ========================================================================== */
+    .utility-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--obsidian);
+      color: #F4EFE7;
+      border-bottom: 1px solid rgba(198, 151, 73, 0.35);
+      box-shadow: 0 8px 24px rgba(20, 17, 15, 0.24);
+    }
+
+    .utility-inner {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .utility-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .utility-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bar-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .bar-btn:active {
+      transform: translateY(1px);
+    }
+
+    .bar-btn-back {
+      background: transparent;
+      color: #EFE9DF;
+      border-color: var(--obsidian-line);
+    }
+
+    .bar-btn-back:hover {
+      background: var(--obsidian-soft);
+      border-color: rgba(198, 151, 73, 0.55);
+      color: #FFFFFF;
+    }
+
+    .order-switcher-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--obsidian-soft);
+      border: 1px solid var(--obsidian-line);
+      border-radius: 4px;
+      padding: 0 10px 0 11px;
+      min-height: 40px;
+    }
+
+    .order-switcher-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass);
+      user-select: none;
+    }
+
+    .order-select {
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      appearance: none !important;
+      background-color: transparent;
+      border: 0;
+      color: #FAF7F2;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 22px 8px 2px;
+      cursor: pointer;
+      outline: none;
+      max-width: 240px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C69749' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 2px center;
+    }
+
+    .order-select option {
+      background: #1B1714;
+      color: #FAF7F2;
+    }
+
+    .bar-btn-wa {
+      background: #186441;
+      color: #FFFFFF;
+      border-color: #218054;
+    }
+
+    .bar-btn-wa:hover {
+      background: #1D784E;
+    }
+
+    .bar-btn-brass {
+      background: linear-gradient(180deg, var(--brass-hi) 0%, var(--brass) 52%, var(--brass-lo) 100%);
+      color: #14110F;
+      border-color: #8E6420;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .bar-btn-brass:hover {
+      filter: brightness(1.06);
+    }
+
+    /* ==========================================================================
+       A4 SHEET CONTAINER
+       ========================================================================== */
+    .sheet-stage {
+      max-width: 900px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    .ticket-sheet {
+      background: var(--paper);
+      border: 1.5px solid var(--rule);
+      border-radius: 2px;
+      box-shadow: 0 22px 54px rgba(20, 17, 15, 0.14), 0 2px 8px rgba(20, 17, 15, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Top Technical Registration Strip */
+    .reg-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 18px;
+      background: var(--paper-tint);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .reg-strip strong {
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       HEADER BAND
+       ========================================================================== */
+    .header-band {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: stretch;
+      padding: 16px 20px;
+      border-bottom: 1.5px solid var(--rule);
+      background: #FFFFFF;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .arch-emblem {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      background: var(--obsidian);
+      border: 1px solid var(--obsidian);
+      border-radius: 3px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .order-id-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .order-id-display {
+      font-family: var(--font-mono);
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.98;
+      color: var(--ink);
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 2px;
+      border: 1.25px solid var(--ink);
+      background: var(--paper-tint);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .stage-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brass);
+      flex: 0 0 7px;
+    }
+
+    .stage-pill[data-tone="green"] {
+      background: var(--sig-green-bg);
+      border-color: var(--sig-green);
+      color: var(--sig-green);
+    }
+    .stage-pill[data-tone="green"] .stage-dot { background: var(--sig-green); }
+
+    .stage-pill[data-tone="orange"] {
+      background: var(--sig-orange-bg);
+      border-color: var(--sig-orange);
+      color: var(--sig-orange);
+    }
+    .stage-pill[data-tone="orange"] .stage-dot { background: var(--sig-orange); }
+
+    .stage-pill[data-tone="blue"] {
+      background: var(--sig-blue-bg);
+      border-color: var(--sig-blue);
+      color: var(--sig-blue);
+    }
+    .stage-pill[data-tone="blue"] .stage-dot { background: var(--sig-blue); }
+
+    .stage-pill[data-tone="amber"] {
+      background: var(--sig-amber-bg);
+      border-color: var(--sig-amber);
+      color: var(--sig-amber);
+    }
+    .stage-pill[data-tone="amber"] .stage-dot { background: var(--sig-amber); }
+
+    .qty-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 2px;
+      background: var(--obsidian);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .qty-chip.is-single {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--rule-light);
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+      padding-left: 18px;
+      border-left: 1px solid var(--rule-light);
+      min-width: 235px;
+    }
+
+    .barcode-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .barcode-svg-wrap {
+      width: 100%;
+      max-width: 240px;
+      background: #FFFFFF;
+      padding: 2px 0;
+    }
+
+    .barcode-svg-wrap svg {
+      width: 100%;
+      height: 46px;
+      display: block;
+    }
+
+    .barcode-caption {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      color: var(--ink);
+      margin-top: 3px;
+      text-align: center;
+      width: 100%;
+      max-width: 240px;
+    }
+
+    .dates-grid {
+      width: 100%;
+      max-width: 240px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--rule);
+      background: var(--paper-tint);
+    }
+
+    .date-cell {
+      padding: 5px 8px;
+    }
+
+    .date-cell + .date-cell {
+      border-left: 1px solid var(--rule);
+      background: #FFFFFF;
+    }
+
+    .date-label {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .date-value {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+
+    .date-value.due-accent {
+      color: var(--sig-orange);
+    }
+
+    /* ==========================================================================
+       SECTION MICRO-HEADERS
+       ========================================================================== */
+    .sec-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .sec-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .sec-index {
+      color: var(--brass-lo);
+      margin-right: 4px;
+    }
+
+    .sec-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--rule-light);
+      border-radius: 2px;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       PRODUCT & SPECS 2-COL GRID
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 40% 60%;
+      border-bottom: 1.5px solid var(--rule);
+    }
+
+    .visual-col {
+      padding: 15px 18px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #FCFBF8;
+    }
+
+    .specs-col {
+      padding: 15px 20px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-frame {
+      border: 1px solid var(--rule);
+      background: var(--obsidian);
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 158px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .photo-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 9px;
+      background: var(--paper-tint);
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+
+    /* 4-Layer Material Stack Cross-Section Card */
+    .stack-card {
+      border: 1px solid var(--rule);
+      background: #FFFFFF;
+    }
+
+    .stack-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 9px;
+      background: var(--paper-tint);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .stack-head-tag {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stack-svg-wrap {
+      padding: 8px 8px 6px;
+    }
+
+    .stack-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Spec Table */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      flex: 1;
+    }
+
+    .spec-table tr {
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .spec-table tr:last-child {
+      border-bottom: 0;
+    }
+
+    .spec-table th {
+      width: 37%;
+      text-align: left;
+      vertical-align: top;
+      padding: 8.5px 10px 8.5px 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .spec-table td {
+      vertical-align: top;
+      padding: 8.5px 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+
+    .spec-piece-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .spec-inline-group {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 3px 8px;
+    }
+
+    .spec-customer-name {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .spec-phone {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .dim-primary {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .dim-mm {
+      display: inline-block;
+      padding: 1px 6px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule-light);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .power-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .power-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #D97706;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.22);
+      flex: 0 0 8px;
+    }
+
+    .power-dot.off {
+      background: #948B80;
+      box-shadow: none;
+    }
+
+    .inscription-box {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--ink-2);
+      background: var(--paper-tint);
+      border-left: 2.5px solid var(--brass);
+      padding: 6px 9px;
+    }
+
+    .proof-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .proof-pill.approved {
+      background: var(--sig-green-bg);
+      color: var(--sig-green);
+      border: 1.5px solid var(--sig-green);
+    }
+
+    .proof-pill.verify {
+      background: var(--sig-amber-bg);
+      color: var(--sig-amber);
+      border: 1.5px solid #D97706;
+    }
+
+    .proof-sub {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       CHECKLISTS 2-COL GRID (Interactive Screen + Crisp Print)
+       ========================================================================== */
+    .checklists-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1.5px solid var(--rule);
+    }
+
+    .checklist-col {
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .checklist-col:first-child {
+      border-right: 1px solid var(--rule);
+    }
+
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 9px;
+      border: 1px solid var(--rule-light);
+      border-radius: 2px;
+      background: #FFFFFF;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .step-item:hover {
+      border-color: var(--ink);
+      background: #FAF8F4;
+    }
+
+    .step-item:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 1px;
+    }
+
+    .step-item.is-checked {
+      background: var(--sig-green-bg);
+      border-color: var(--sig-green);
+    }
+
+    .check-square {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      margin-top: 1px;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      background: #FFFFFF;
+      display: grid;
+      place-items: center;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .check-square svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .step-item.is-checked .check-square {
+      background: var(--sig-green);
+      border-color: var(--sig-green);
+    }
+
+    .step-item.is-checked .check-square svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .step-body {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .step-item.is-checked .step-body {
+      color: #14532D;
+    }
+
+    .layer-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 1px 6px;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-right: 4px;
+      vertical-align: baseline;
+    }
+
+    .layer-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex: 0 0 6px;
+    }
+
+    .layer-blue {
+      background: var(--sig-blue-bg);
+      color: var(--sig-blue);
+      border: 1px solid rgba(29, 78, 216, 0.35);
+    }
+    .layer-blue .layer-dot { background: var(--sig-blue); }
+
+    .layer-green {
+      background: var(--sig-green-bg);
+      color: var(--sig-green);
+      border: 1px solid rgba(21, 128, 61, 0.35);
+    }
+    .layer-green .layer-dot { background: var(--sig-green); }
+
+    .layer-orange {
+      background: var(--sig-orange-bg);
+      color: var(--sig-orange);
+      border: 1px solid rgba(194, 65, 12, 0.35);
+    }
+    .layer-orange .layer-dot { background: var(--sig-orange); }
+
+    .layer-red {
+      background: var(--sig-red-bg);
+      color: var(--sig-red);
+      border: 1px solid rgba(185, 28, 28, 0.35);
+    }
+    .layer-red .layer-dot { background: var(--sig-red); }
+
+    .qc-num {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--brass-lo);
+      margin-right: 4px;
+    }
+
+    .step-emph {
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .step-warn {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--sig-orange);
+    }
+
+    .cnc-tooling-note {
+      margin-top: 9px;
+      padding: 6px 9px;
+      background: var(--paper-tint);
+      border: 1px dashed var(--rule-light);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-2);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       PAYMENT & DISPATCH FOOTER
+       ========================================================================== */
+    .payment-ledger {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1.35fr;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .ledger-cell {
+      padding: 13px 18px;
+      background: var(--paper-tint);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .ledger-cell + .ledger-cell {
+      border-left: 1px solid var(--rule);
+    }
+
+    .ledger-cell.balance-cell {
+      background: var(--obsidian);
+      color: #FFFFFF;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .ledger-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .balance-cell .ledger-label {
+      color: var(--brass-hi);
+    }
+
+    .ledger-val-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ledger-amount {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .balance-amount {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+
+    .adv-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .adv-badge.received {
+      background: var(--sig-green-bg);
+      color: var(--sig-green);
+      border: 1px solid var(--sig-green);
+    }
+
+    .adv-badge.pending {
+      background: var(--sig-amber-bg);
+      color: var(--sig-amber);
+      border: 1px solid #D97706;
+    }
+
+    .currency-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 1px 5px;
+      border: 1px solid var(--rule-light);
+      background: #FFFFFF;
+      border-radius: 2px;
+    }
+
+    /* Operator Sign-Off Strip */
+    .signoff-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 18px;
+      align-items: end;
+      padding: 14px 20px 13px;
+      background: #FFFFFF;
+    }
+
+    .signoff-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .signoff-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .signoff-line {
+      border-bottom: 1px solid var(--rule);
+      height: 1px;
+    }
+
+    .signoff-stamp {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.45;
+      padding-left: 12px;
+      border-left: 1px solid var(--rule-light);
+    }
+
+    .signoff-stamp strong {
+      color: var(--ink);
+      display: block;
+    }
+
+    /* Screen-only helper hint below sheet */
+    .screen-hint {
+      max-width: 900px;
+      margin: 12px auto 0;
+      padding: 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE MOBILE (<= 760px / 375-390px)
+       ========================================================================== */
+    @media (max-width: 760px) {
+      .utility-inner {
+        padding: 10px 12px;
+      }
+
+      .bar-btn,
+      .order-switcher-wrap {
+        min-height: 44px;
+      }
+
+      .utility-left {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .utility-right {
+        width: 100%;
+      }
+
+      .order-switcher-wrap {
+        flex: 1 1 100%;
+        justify-content: space-between;
+      }
+
+      .order-select {
+        flex: 1;
+        max-width: none;
+      }
+
+      .bar-btn-wa,
+      .bar-btn-brass {
+        flex: 1;
+      }
+
+      .sheet-stage {
+        margin-top: 14px;
+        padding: 0 10px;
+      }
+
+      .reg-strip {
+        padding: 6px 12px;
+        font-size: 8.5px;
+      }
+
+      .reg-strip .reg-hide-sm {
+        display: none;
+      }
+
+      .header-band {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+
+      .order-id-display {
+        font-size: 34px;
+      }
+
+      .header-right {
+        align-items: flex-start;
+        padding-left: 0;
+        padding-top: 12px;
+        border-left: 0;
+        border-top: 1px solid var(--rule-light);
+        min-width: 0;
+      }
+
+      .barcode-box {
+        align-items: flex-start;
+      }
+
+      .barcode-svg-wrap,
+      .barcode-caption,
+      .dates-grid {
+        max-width: 100%;
+      }
+
+      .main-grid,
+      .checklists-grid,
+      .payment-ledger {
+        grid-template-columns: 1fr;
+      }
+
+      .visual-col,
+      .checklist-col:first-child {
+        border-right: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .ledger-cell + .ledger-cell {
+        border-left: 0;
+        border-top: 1px solid var(--rule);
+      }
+
+      .ledger-cell.balance-cell {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .signoff-strip {
+        grid-template-columns: 1fr 1fr;
+        padding: 14px;
+      }
+
+      .signoff-stamp {
+        grid-column: 1 / -1;
+        text-align: left;
+        border-left: 0;
+        border-top: 1px solid var(--rule-light);
+        padding-left: 0;
+        padding-top: 10px;
+      }
+
+      .step-item {
+        min-height: 44px;
+        padding: 10px;
+      }
+    }
+
+    /* ==========================================================================
+       A4 PRINT RULES (Single-Page Swiss Industrial PDF)
+       ========================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        padding: 0 !important;
+        min-height: auto;
+      }
+
+      .utility-bar,
+      .screen-hint,
+      .reset-btn {
+        display: none !important;
+      }
+
+      .sheet-stage {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .ticket-sheet {
+        border: 1.5px solid #14110F;
+        border-radius: 0;
+        box-shadow: none;
+        width: 100%;
+      }
+
+      .reg-strip {
+        padding: 4px 12px;
+        font-size: 8.5px;
+      }
+
+      .header-band {
+        grid-template-columns: 1fr auto;
+        padding: 11px 14px;
+        gap: 12px;
+      }
+
+      .arch-emblem {
+        width: 30px;
+        height: 30px;
+        flex: 0 0 30px;
+      }
+
+      .order-id-display {
+        font-size: 33px;
+      }
+
+      .header-right {
+        min-width: 210px;
+        padding-left: 14px;
+      }
+
+      .barcode-svg-wrap svg {
+        height: 38px;
+      }
+
+      .main-grid {
+        grid-template-columns: 40% 60%;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .visual-col {
+        padding: 11px 13px;
+        gap: 9px;
+      }
+
+      .specs-col {
+        padding: 11px 14px;
+      }
+
+      .photo-frame img {
+        height: 128px;
+      }
+
+      .spec-table th,
+      .spec-table td {
+        padding: 6.5px 6px 6.5px 0;
+      }
+
+      .spec-table td {
+        font-size: 11.5px;
+      }
+
+      .spec-piece-title {
+        font-size: 17px;
+      }
+
+      .inscription-box {
+        font-size: 10.5px;
+        padding: 4px 7px;
+      }
+
+      .checklists-grid {
+        grid-template-columns: 1fr 1fr;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .checklist-col {
+        padding: 11px 13px;
+      }
+
+      .sec-bar {
+        margin-bottom: 8px;
+        padding-bottom: 4px;
+      }
+
+      .step-list {
+        gap: 5px;
+      }
+
+      .step-item {
+        padding: 6px 7px;
+      }
+
+      .step-body {
+        font-size: 10.8px;
+        line-height: 1.33;
+      }
+
+      .check-square {
+        width: 15px;
+        height: 15px;
+        flex: 0 0 15px;
+      }
+
+      .cnc-tooling-note {
+        margin-top: 7px;
+        padding: 4px 7px;
+        font-size: 9px;
+      }
+
+      .payment-ledger {
+        grid-template-columns: 1fr 1.15fr 1.35fr;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .ledger-cell {
+        padding: 10px 14px;
+      }
+
+      .ledger-amount {
+        font-size: 17px;
+      }
+
+      .balance-amount {
+        font-size: 26px;
+      }
+
+      .signoff-strip {
+        grid-template-columns: 1fr 1fr 1fr auto;
+        padding: 10px 14px 10px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .signoff-slot {
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- SCREEN TOP UTILITY BAR -->
+  <nav class="utility-bar" aria-label="Ticket controls">
+    <div class="utility-inner">
+      <div class="utility-left">
+        <a href="/studio#orders" class="bar-btn bar-btn-back">&larr; Back to Studio OS</a>
+      </div>
+
+      <div class="utility-right">
+        <div class="order-switcher-wrap">
+          <span class="order-switcher-label">ORDER</span>
+          <select id="ticketOrderSelect" class="order-select" aria-label="Switch order"></select>
+        </div>
+
+        <a id="btnWhatsApp" href="#" target="_blank" rel="noopener" class="bar-btn bar-btn-wa">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <span>WhatsApp Customer</span>
+        </a>
+
+        <button type="button" id="btnPrintTicket" class="bar-btn bar-btn-brass">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>Print / Save PDF</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- A4 SWISS INDUSTRIAL JOB SHEET -->
+  <div class="sheet-stage">
+    <main class="ticket-sheet" id="ticketSheet">
+      <!-- Micro Registration Strip -->
+      <div class="reg-strip">
+        <span><strong>DOC</strong> // PROD-SHEET-A4</span>
+        <span class="reg-hide-sm">SALMA DESIGNS · CHENNAI CNC SHOP FLOOR</span>
+        <span>TOL <strong>&plusmn;0.2MM</strong> · UNITS MM</span>
+      </div>
+
+      <!-- HEADER BAND -->
+      <header class="header-band">
+        <div class="header-left">
+          <div class="brand-lockup">
+            <div class="arch-emblem" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M4.5 20.5V11a7.5 7.5 0 0 1 15 0v9.5" stroke="#C69749" stroke-width="2" stroke-linecap="round"/>
+                <path d="M8.5 20.5V12a3.5 3.5 0 0 1 7 0v8.5" stroke="#FAF7F2" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="12" cy="11.2" r="1.2" fill="#C69749"/>
+              </svg>
+            </div>
+            <div>
+              <div class="brand-kicker">SALMA STUDIO &middot; PRODUCTION TICKET</div>
+              <div class="brand-sub">Chennai CNC Workshop</div>
+            </div>
+          </div>
+
+          <div class="order-id-row">
+            <div class="order-id-display" id="tkOrderId">SLM-1001</div>
+            <div class="header-badges">
+              <span class="stage-pill" id="tkStagePill" data-tone="orange">
+                <span class="stage-dot" aria-hidden="true"></span>
+                <span id="tkStage">Cutting</span>
+              </span>
+              <span class="qty-chip is-single" id="tkQtyBadge">QTY &times;1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="barcode-box" aria-label="Order ID Barcode">
+            <div class="barcode-svg-wrap" id="tkBarcode"></div>
+            <div class="barcode-caption" id="tkBarcodeText">*SLM-1001*</div>
+          </div>
+          <div class="dates-grid">
+            <div class="date-cell">
+              <div class="date-label">Logged</div>
+              <div class="date-value" id="tkLoggedDate">—</div>
+            </div>
+            <div class="date-cell">
+              <div class="date-label">Due Date</div>
+              <div class="date-value due-accent" id="tkDueDate">48h Std</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- VISUAL PRODUCT & ENGINEERING SPECS (2 COLS) -->
+      <section class="main-grid">
+        <!-- Left: Photo + 4-Layer Material Stack Cross-Section -->
+        <div class="visual-col">
+          <div>
+            <div class="sec-bar">
+              <h2 class="sec-title"><span class="sec-index">01</span>Reference &amp; Stack</h2>
+              <span class="sec-meta" id="tkTemplateCode">ALLAH_MUHAMMAD</span>
+            </div>
+            <div class="photo-frame">
+              <img src="/images/allah-muhammad-pair.jpg" alt="Order product reference" id="tkPhoto">
+              <div class="photo-caption">
+                <span>FIG 1.1 &middot; PIECE PHOTO</span>
+                <span id="tkPhotoDim">305 &times; 305 MM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <div class="stack-head">
+              <span>FIG 1.2 &middot; 4-LAYER MATERIAL STACK</span>
+              <span class="stack-head-tag" id="tkStackTag">30MM TOTAL</span>
+            </div>
+            <div class="stack-svg-wrap">
+              <svg viewBox="0 0 360 158" role="img" aria-label="4-layer material stack cross-section: 3mm Mirror Gold Cast Acrylic, 9mm Charcoal PET Felt, 18mm Green HDHMR, and Rear 3000K COB LED Channel">
+                <defs>
+                  <linearGradient id="goldAcrylicGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#E7C472"/>
+                    <stop offset="48%" stop-color="#C8963E"/>
+                    <stop offset="100%" stop-color="#A87826"/>
+                  </linearGradient>
+                  <pattern id="hdhmrHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+                    <line x1="0" y1="0" x2="0" y2="7" stroke="#264C39" stroke-width="1.1"/>
+                  </pattern>
+                  <pattern id="feltDots" width="5" height="5" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="0.65" fill="#4B4743"/>
+                  </pattern>
+                  <linearGradient id="cobGlow" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.65"/>
+                    <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Left Total Thickness Dimension Bracket -->
+                <g stroke="#14110F" stroke-width="0.9" fill="none">
+                  <line x1="16" y1="20" x2="16" y2="112"/>
+                  <line x1="12" y1="20" x2="21" y2="20"/>
+                  <line x1="12" y1="112" x2="21" y2="112"/>
+                </g>
+                <text x="11" y="69" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#14110F" text-anchor="middle" transform="rotate(-90 11 69)">30MM</text>
+
+                <!-- Front / Wall Orientation Micro Labels -->
+                <text x="30" y="13" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" fill="#665E55" letter-spacing="0.8">FRONT FACE &uarr;</text>
+                <text x="30" y="150" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" fill="#665E55" letter-spacing="0.8">WALL PLANE &darr;</text>
+                <line x1="28" y1="138" x2="166" y2="138" stroke="#14110F" stroke-width="1" stroke-dasharray="3 2.5"/>
+
+                <!-- LAYER 1: 3mm Mirror Gold Cast Acrylic (seated 1.0mm into felt pocket) -->
+                <rect x="44" y="20" width="106" height="12" fill="url(#goldAcrylicGrad)" stroke="#14110F" stroke-width="1.15"/>
+                <line x1="56" y1="20" x2="50" y2="32" stroke="#FFF4D1" stroke-width="1.1" opacity="0.75"/>
+                <line x1="62" y1="20" x2="56" y2="32" stroke="#FFF4D1" stroke-width="0.7" opacity="0.55"/>
+                <line x1="118" y1="20" x2="112" y2="32" stroke="#FFF4D1" stroke-width="1.1" opacity="0.7"/>
+
+                <!-- LAYER 2: 9mm Charcoal PET Felt (with 1.0mm alignment recess under acrylic) -->
+                <path d="M 30 28 H 44 V 32 H 150 V 28 H 164 V 56 H 30 Z" fill="#2A2826" stroke="#14110F" stroke-width="1.15"/>
+                <path d="M 30 28 H 44 V 32 H 150 V 28 H 164 V 56 H 30 Z" fill="url(#feltDots)"/>
+
+                <!-- LAYER 3: 18mm Green HDHMR (with rear 10.5x6.5mm milled COB channel) -->
+                <path d="M 30 56 H 164 V 112 H 124 V 94 H 70 V 112 H 30 Z" fill="#3B6E52" stroke="#14110F" stroke-width="1.15"/>
+                <path d="M 30 56 H 164 V 112 H 124 V 94 H 70 V 112 H 30 Z" fill="url(#hdhmrHatch)"/>
+
+                <!-- LAYER 4: Rear 3000K COB LED Channel & Warm Halo Glow -->
+                <g id="svgLedLayer">
+                  <rect x="70" y="94" width="54" height="18" fill="#1A1613" stroke="#14110F" stroke-width="1"/>
+                  <!-- Soft warm wall wash -->
+                  <polygon points="72,111 122,111 142,137 52,137" fill="url(#cobGlow)"/>
+                  <!-- Dotless 3000K COB LED Emitter Strip -->
+                  <rect x="74" y="102" width="46" height="6" rx="1" fill="#F59E0B" stroke="#92400E" stroke-width="0.8"/>
+                  <line x1="77" y1="105" x2="117" y2="105" stroke="#FEF3C7" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
+
+                <!-- Non-LED Omit Overlay (hidden when LED enabled) -->
+                <g id="svgNoLedTag" style="display:none;">
+                  <rect x="70" y="94" width="54" height="18" fill="#E7E2D9" stroke="#14110F" stroke-width="1" stroke-dasharray="2 2"/>
+                  <text x="97" y="106" font-family="JetBrains Mono, monospace" font-size="7" font-weight="800" fill="#665E55" text-anchor="middle">NO LED</text>
+                </g>
+
+                <!-- Leader Lines + Right Technical Callouts -->
+                <!-- Callout 1: Acrylic -->
+                <polyline points="150,25 180,25" fill="none" stroke="#14110F" stroke-width="0.9"/>
+                <circle cx="150" cy="25" r="2" fill="#C8963E" stroke="#14110F" stroke-width="0.8"/>
+                <text x="185" y="24" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="800" fill="#14110F">3mm Mirror Gold Cast Acrylic</text>
+                <text x="185" y="34" font-family="Plus Jakarta Sans, sans-serif" font-size="7.3" font-weight="600" fill="#665E55">Cut face-down &middot; 1.0mm pocket seat</text>
+
+                <!-- Callout 2: Felt -->
+                <polyline points="164,45 180,45 180,55 183,55" fill="none" stroke="#14110F" stroke-width="0.9"/>
+                <circle cx="164" cy="45" r="2" fill="#2A2826" stroke="#14110F" stroke-width="0.8"/>
+                <text x="185" y="54" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="800" fill="#14110F">9mm Charcoal PET Felt</text>
+                <text x="185" y="64" font-family="Plus Jakarta Sans, sans-serif" font-size="7.3" font-weight="600" fill="#665E55">Matte dark acoustic backdrop core</text>
+
+                <!-- Callout 3: HDHMR -->
+                <polyline points="164,82 180,82 180,85 183,85" fill="none" stroke="#14110F" stroke-width="0.9"/>
+                <circle cx="164" cy="82" r="2" fill="#3B6E52" stroke="#14110F" stroke-width="0.8"/>
+                <text x="185" y="84" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="800" fill="#14110F">18mm Green HDHMR</text>
+                <text x="185" y="94" font-family="Plus Jakarta Sans, sans-serif" font-size="7.3" font-weight="600" fill="#665E55">Moisture-resistant structural panel</text>
+
+                <!-- Callout 4: COB LED -->
+                <polyline points="124,106 176,106 176,118 183,118" fill="none" stroke="#14110F" stroke-width="0.9"/>
+                <circle cx="124" cy="106" r="2" fill="#F59E0B" stroke="#14110F" stroke-width="0.8"/>
+                <text x="185" y="116" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="800" fill="#14110F">Rear 3000K COB LED Channel</text>
+                <text x="185" y="126" font-family="Plus Jakarta Sans, sans-serif" font-size="7.3" font-weight="600" fill="#665E55" id="svgLedNote">10.5 &times; 6.5mm recess + 8mm wire exit</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Engineering Spec Table -->
+        <div class="specs-col">
+          <div class="sec-bar">
+            <h2 class="sec-title"><span class="sec-index">02</span>Job Specifications</h2>
+            <span class="sec-meta" id="tkSpecCurrency">INR &middot; SHOP COPY</span>
+          </div>
+
+          <table class="spec-table">
+            <tbody>
+              <tr>
+                <th>Customer &amp; Phone</th>
+                <td>
+                  <div class="spec-inline-group">
+                    <span class="spec-customer-name" id="tkCustomer">—</span>
+                    <span class="spec-phone" id="tkPhone"></span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th>Delivery Area</th>
+                <td id="tkArea">—</td>
+              </tr>
+              <tr>
+                <th>Piece</th>
+                <td>
+                  <div class="spec-piece-title" id="tkProduct">—</div>
+                </td>
+              </tr>
+              <tr>
+                <th>Cut Dimensions</th>
+                <td>
+                  <div class="spec-inline-group">
+                    <span class="dim-primary" id="tkSize">—</span>
+                    <span class="dim-mm" id="tkMetric">305 &times; 305 mm</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th>Wood Finish</th>
+                <td id="tkFinish">Burmese Teak &middot; 18mm HDHMR + 9mm Felt</td>
+              </tr>
+              <tr>
+                <th>Lighting / Power</th>
+                <td>
+                  <span class="power-inline">
+                    <span class="power-dot" id="tkPowerDot" aria-hidden="true"></span>
+                    <span id="tkPower">Warm 3000K Plug-In LED</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <th>Custom Inscription</th>
+                <td>
+                  <div class="inscription-box" id="tkInscription">Standard verified script</div>
+                </td>
+              </tr>
+              <tr>
+                <th>Arabic / Proof Sign-Off</th>
+                <td>
+                  <span class="proof-pill verify" id="tkProofPill">VERIFY BEFORE CUT</span>
+                  <span class="proof-sub" id="tkProofSub">Confirm script &amp; layout on WhatsApp before routing</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE SHOP-FLOOR CHECKLISTS (2 COLS) -->
+      <section class="checklists-grid">
+        <!-- Left: CNC Router Sequence -->
+        <div class="checklist-col">
+          <div class="sec-bar">
+            <h2 class="sec-title"><span class="sec-index">03</span>CNC Router Sequence (ArtCAM / Vectric)</h2>
+            <div class="sec-meta">
+              <span id="cncProgress">0/4</span>
+              <button type="button" class="reset-btn" data-reset-group="cnc">Reset</button>
+            </div>
+          </div>
+
+          <ul class="step-list" id="cncChecklist">
+            <li class="step-item" role="checkbox" aria-checked="false" tabindex="0" data-group="cnc" data-step="cnc-1">
+              <span class="check-square" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+              </span>
+              <span class="step-body">
+                <span class="layer-tag layer-blue"><span class="layer-dot"></span>01_POCKET_ALIGN</span>
+                <span class="mono step-emph">1.0mm</span> alignment recess (<span class="mono">+0.2mm</span> clearance)
+              </span>
+            </li>
+
+            <li class="step-item" role="checkbox" aria-checked="false" tabindex="0" data-group="cnc" data-step="cnc-2">
+              <span class="check-square" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+              </span>
+              <span class="step-body">
+                <span class="layer-tag layer-green"><span class="layer-dot"></span>02_LED_CHANNEL</span>
+                Rear <span class="mono step-emph">10.5mm &times; 6.5mm</span> COB channel + <span class="mono">8mm</span> wire exit
+              </span>
+            </li>
+
+            <li class="step-item" role="checkbox" aria-checked="false" tabindex="0" data-group="cnc" data-step="cnc-3">
+              <span class="check-square" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+              </span>
+              <span class="step-body">
+                <span class="layer-tag layer-orange"><span class="layer-dot"></span>03_INNER_CUT</span>
+                <span class="mono step-emph">3mm</span> Cast Mirror Gold Acrylic (<span class="mono">2mm/3.175mm</span> O-Flute, <span class="step-warn">FACE-DOWN MIRRORED</span>)
+              </span>
+            </li>
+
+            <li class="step-item" role="checkbox" aria-checked="false" tabindex="0" data-group="cnc" data-step="cnc-4">
+              <span class="check-square" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+              </span>
+              <span class="step-body">
+                <span class="layer-tag layer-red"><span class="layer-dot"></span>04_OUTER_PROFILE</span>
+                Final perimeter + keyhole slots + <span class="mono step-emph">3mm</span> MDF glue jig
+              </span>
+            </li>
+          </ul>
+
+          <div class="cnc-tooling-note">
+            <span>HDHMR: 3.175mm Down-Cut</span>
+            <span>ACRYLIC: Single O-Flute &middot; Film Down</span>
+          </div>
+        </div>
+
+        <!-- Right: Bench Assembly & Final QC -->
+        <div class="checklist-col">
+          <div class="sec-bar">
+            <h2 class="sec-title"><span class="sec-index">04</span>Bench Assembly &amp; Final QC</h2>
+            <div class="sec-meta">
+              <span id="qcProgress">0/5</span>
+              <button type="button" class="reset-btn" data-reset-group="qc">Reset</button>
+            </div>
+          </div>
+
+          <ul class="step-list" id="qcChecklist">
+            <li class="step-item" role="checkbox" aria-checked="false" tabindex="0" data-group="qc" data-step="qc-1">
+              <span class="check-square" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+              </span>
+              <span class="step-body">
+                <span class="qc-num">01</span>Lightly scuff acrylic reverse with <span class="mono">220-grit</span> before CA + silicone bonding
+              </span>
+            </li>
+
+            <li class="step-item" role="checkbox" aria-checked="false" tabindex="0" data-group="qc" data-step="qc-2">
+              <span class="check-square" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+              </span>
+              <span class="step-body">
+                <span class="qc-num">02</span>Drop <span class="mono">3mm</span> MDF locating stencil over panel &amp; seat all letters/dots flush
+              </span>
+            </li>
+
+            <li class="step-item" role="checkbox" aria-checked="false" tabindex="0" data-group="qc" data-step="qc-3">
+              <span class="check-square" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+              </span>
+              <span class="step-body">
+                <span class="qc-num">03</span>Lay <span class="mono">12V</span> dotless <span class="mono">3000K</span> COB strip cleanly in rear channel with strain relief
+              </span>
+            </li>
+
+            <li class="step-item" role="checkbox" aria-checked="false" tabindex="0" data-group="qc" data-step="qc-4">
+              <span class="check-square" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+              </span>
+              <span class="step-body">
+                <span class="qc-num">04</span>Run <span class="mono">15-minute</span> burn-in test &mdash; verify uniform warm halo &amp; zero pinholes
+              </span>
+            </li>
+
+            <li class="step-item" role="checkbox" aria-checked="false" tabindex="0" data-group="qc" data-step="qc-5">
+              <span class="check-square" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+              </span>
+              <span class="step-body">
+                <span class="qc-num">05</span><strong class="step-emph">Peel mirror-gold protective film LAST</strong> before EPE foam + double-wall box seal
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PAYMENT & DISPATCH FOOTER -->
+      <footer class="ticket-footer">
+        <div class="payment-ledger">
+          <div class="ledger-cell">
+            <div class="ledger-label">Piece Total</div>
+            <div class="ledger-val-row">
+              <span class="ledger-amount" id="tkTotal">&#8377;0</span>
+              <span class="currency-tag" id="tkCurrencyTag">INR</span>
+            </div>
+          </div>
+
+          <div class="ledger-cell">
+            <div class="ledger-label">50% Advance</div>
+            <div class="ledger-val-row">
+              <span class="ledger-amount" id="tkAdvance">&#8377;0</span>
+              <span class="adv-badge pending" id="tkAdvanceStatus">PENDING</span>
+            </div>
+          </div>
+
+          <div class="ledger-cell balance-cell">
+            <div class="ledger-label">Balance Due on Delivery</div>
+            <div class="balance-amount" id="tkBalance">&#8377;0</div>
+          </div>
+        </div>
+
+        <div class="signoff-strip">
+          <div class="signoff-slot">
+            <span class="signoff-label">Cut By</span>
+            <span class="signoff-line"></span>
+          </div>
+          <div class="signoff-slot">
+            <span class="signoff-label">QC By</span>
+            <span class="signoff-line"></span>
+          </div>
+          <div class="signoff-slot">
+            <span class="signoff-label">Date</span>
+            <span class="signoff-line"></span>
+          </div>
+          <div class="signoff-stamp">
+            <strong>SALMA DESIGNS</strong>
+            <span>CHENNAI &middot; KEEP WITH PIECE</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="screen-hint" aria-hidden="true">
+    <span>Click any checklist step to mark complete (saved per order &amp; printed on PDF).</span>
+    <span>A4 Portrait &middot; 12mm Margins</span>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+
+      let orders = [];
+      let products = [];
+      let settings = {};
+      let currentOrder = null;
+
+      const TEMPLATE_PHOTOS = {
+        allah_muhammad_pair: '/images/allah-muhammad-pair.jpg',
+        bismillah_foyer: '/images/bismillah-foyer-frame.jpg',
+        masyaallah_entrance: '/images/entrance-nameplate-led.jpg',
+        nikah_gift_stand: '/images/nikah-gift-stand.jpg',
+      };
+
+      /* ----------------------------------------------------------------------
+         ISO/IEC 16388 Code 39 Pure-SVG Barcode Generator (Scannable)
+         ---------------------------------------------------------------------- */
+      const CODE39_BARS = [
+        'wnnnw', 'nwnnw', 'wwnnn', 'nnwnw', 'wnwnn',
+        'nwwnn', 'nnnww', 'wnnwn', 'nwnwn', 'nnwwn',
+      ];
+      const CODE39_GROUPS = [
+        { chars: '1234567890', spaces: 'nwnn' },
+        { chars: 'ABCDEFGHIJ', spaces: 'nnwn' },
+        { chars: 'KLMNOPQRST', spaces: 'nnnw' },
+        { chars: 'UVWXYZ-. *', spaces: 'wnnn' },
+      ];
+      const CODE39_MAP = {};
+      CODE39_GROUPS.forEach((grp) => {
+        for (let i = 0; i < grp.chars.length; i += 1) {
+          const b = CODE39_BARS[i];
+          const s = grp.spaces;
+          CODE39_MAP[grp.chars[i]] =
+            b[0] + s[0] + b[1] + s[1] + b[2] + s[2] + b[3] + s[3] + b[4];
+        }
+      });
+
+      function renderCode39SVG(rawText) {
+        const clean = String(rawText || 'SLM-1001')
+          .toUpperCase()
+          .replace(/[^A-Z0-9\-. ]/g, '-');
+        const encoded = `*${clean}*`;
+        const narrow = 2;
+        const wide = 6;
+        const gap = 2;
+        const quiet = 12;
+        const height = 46;
+
+        let x = quiet;
+        const rects = [];
+
+        for (let c = 0; c < encoded.length; c += 1) {
+          const pattern = CODE39_MAP[encoded[c]] || CODE39_MAP['-'];
+          for (let i = 0; i < pattern.length; i += 1) {
+            const w = pattern[i] === 'w' ? wide : narrow;
+            if (i % 2 === 0) {
+              rects.push(`<rect x="${x}" y="0" width="${w}" height="${height}" fill="#14110F"/>`);
+            }
+            x += w;
+          }
+          if (c < encoded.length - 1) x += gap;
+        }
+
+        const totalW = x + quiet;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalW} ${height}" preserveAspectRatio="none" shape-rendering="crispEdges">${rects.join('')}</svg>`;
+      }
+
+      /* ----------------------------------------------------------------------
+         Formatting Helpers (INR / MYR + Dates + WhatsApp)
+         ---------------------------------------------------------------------- */
+      function resolveCurrency(order) {
+        const curr = String(order.currency || settings.currency || 'INR').toUpperCase();
+        return curr === 'MYR' ? 'MYR' : 'INR';
+      }
+
+      function formatMoney(amount, currency) {
+        const val = Math.max(0, Number(amount) || 0);
+        const rounded = Math.round(val);
+        if (currency === 'MYR') {
+          return 'RM ' + rounded.toLocaleString('en-MY');
+        }
+        return '₹' + rounded.toLocaleString('en-IN');
+      }
+
+      function formatShortDate(raw) {
+        if (!raw) return '—';
+        const str = String(raw).trim();
+        const match = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (!match) return str;
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const mIdx = parseInt(match[2], 10) - 1;
+        const day = parseInt(match[3], 10);
+        return `${String(day).padStart(2, '0')} ${months[mIdx] || match[2]} ${match[1]}`;
+      }
+
+      function sanitizePhoneForWhatsApp(rawPhone) {
+        const digits = String(rawPhone || '').replace(/\D+/g, '');
+        if (!digits) return String(settings.whatsapp || settings.whatsapp_number || '919840000000').replace(/\D+/g, '');
+        if (digits.length === 10) return '91' + digits;
+        return digits;
+      }
+
+      function stageTone(stage) {
+        const s = String(stage || '').toLowerCase();
+        if (s.includes('dispatch')) return 'green';
+        if (s.includes('led') || s.includes('glue')) return 'orange';
+        if (s.includes('cut')) return 'blue';
+        if (s.includes('advance')) return 'green';
+        return 'amber';
+      }
+
+      function resolvePhoto(order) {
+        if (order.image) return order.image;
+        if (order.image_url) return order.image_url;
+        const byId = products.find((p) => order.product_id != null && String(p.id) === String(order.product_id));
+        if (byId && (byId.image || byId.image_url)) return byId.image || byId.image_url;
+        const pTitle = String(order.product_title || order.product_name || order.product || '').toLowerCase();
+        const byTitle = products.find((p) => String(p.title || p.name || '').toLowerCase() === pTitle);
+        if (byTitle && (byTitle.image || byTitle.image_url)) return byTitle.image || byTitle.image_url;
+        const byTpl = products.find((p) => order.template_id && p.template_id === order.template_id);
+        if (byTpl && (byTpl.image || byTpl.image_url)) return byTpl.image || byTpl.image_url;
+        return TEMPLATE_PHOTOS[order.template_id] || '/images/allah-muhammad-pair.jpg';
+      }
+
+      /* ----------------------------------------------------------------------
+         Interactive Checklist State (Persisted per Order ID)
+         ---------------------------------------------------------------------- */
+      function storageKey(orderId) {
+        return `salma_ticket_checks_v1_${orderId || 'default'}`;
+      }
+
+      function loadChecks(orderId) {
+        try {
+          const raw = localStorage.getItem(storageKey(orderId));
+          const parsed = raw ? JSON.parse(raw) : {};
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveChecks(orderId, state) {
+        try {
+          localStorage.setItem(storageKey(orderId), JSON.stringify(state));
+        } catch (_) {
+          // Storage unavailable
+        }
+      }
+
+      function updateChecklistProgress() {
+        ['cnc', 'qc'].forEach((group) => {
+          const items = document.querySelectorAll(`.step-item[data-group="${group}"]`);
+          const done = document.querySelectorAll(`.step-item[data-group="${group}"].is-checked`).length;
+          const counter = $(`${group}Progress`);
+          if (counter) counter.textContent = `${done}/${items.length}`;
+        });
+      }
+
+      function applyChecksForOrder(orderId) {
+        const state = loadChecks(orderId);
+        document.querySelectorAll('.step-item').forEach((item) => {
+          const checked = Boolean(state[item.dataset.step]);
+          item.classList.toggle('is-checked', checked);
+          item.setAttribute('aria-checked', String(checked));
+        });
+        updateChecklistProgress();
+      }
+
+      function toggleStep(item) {
+        if (!currentOrder) return;
+        const next = !item.classList.contains('is-checked');
+        item.classList.toggle('is-checked', next);
+        item.setAttribute('aria-checked', String(next));
+        const state = loadChecks(currentOrder.id);
+        state[item.dataset.step] = next;
+        saveChecks(currentOrder.id, state);
+        updateChecklistProgress();
+      }
+
+      function resetGroup(group) {
+        if (!currentOrder) return;
+        const state = loadChecks(currentOrder.id);
+        document.querySelectorAll(`.step-item[data-group="${group}"]`).forEach((item) => {
+          item.classList.remove('is-checked');
+          item.setAttribute('aria-checked', 'false');
+          delete state[item.dataset.step];
+        });
+        saveChecks(currentOrder.id, state);
+        updateChecklistProgress();
+      }
+
+      /* ----------------------------------------------------------------------
+         Render Order onto A4 Job Sheet
+         ---------------------------------------------------------------------- */
+      function renderTicket(order) {
+        if (!order) return;
+        currentOrder = order;
+
+        const orderId = order.id || 'SLM-1001';
+        const stage = order.stage || order.status || 'Inquiry';
+        const qty = Math.max(1, parseInt(order.qty || 1, 10) || 1);
+        const currency = resolveCurrency(order);
+
+        // Accurate total & advance calculation for both INR and MYR
+        const hasTotalAmount = order.total_amount !== undefined && order.total_amount !== null && order.total_amount !== '';
+        let total = 0;
+        if (currency === 'MYR') {
+          total = hasTotalAmount
+            ? Number(order.total_amount)
+            : Number(order.total_myr || (order.total_inr ? Math.round(Number(order.total_inr) / 10) : 0));
+        } else {
+          total = hasTotalAmount
+            ? Number(order.total_amount)
+            : Number(order.total_inr ?? order.price_inr ?? 0);
+        }
+        if (!Number.isFinite(total)) total = 0;
+
+        const expectedAdvance = Math.ceil(total * 0.5);
+        let advanceReceived = 0;
+        let isAdvancePaid = false;
+
+        if (typeof order.advance_paid === 'boolean') {
+          isAdvancePaid = order.advance_paid;
+          advanceReceived = isAdvancePaid ? expectedAdvance : 0;
+        } else {
+          const numAdv = Number(order.advance_paid) || 0;
+          isAdvancePaid = numAdv > 0;
+          advanceReceived = numAdv;
+        }
+
+        const balanceDue = Math.max(0, total - advanceReceived);
+        const displayAdvance = isAdvancePaid ? advanceReceived : expectedAdvance;
+
+        // Dimensions & LED check
+        const wMm = Math.round(Number(order.w_mm) || 305);
+        const hMm = Math.round(Number(order.h_mm) || 305);
+        const powerText = order.power_mode || (order.led_enabled === 0 || order.led === false
+          ? 'Classic Non-LED'
+          : (order.led_power === 'cordless' ? 'Cordless Battery Pack' : 'Warm 3000K Plug-In LED'));
+        const ledOff = order.led_enabled === 0 || order.led === false || /non-led/i.test(powerText);
+
+        // Header Band
+        $('tkOrderId').textContent = orderId;
+        $('tkStage').textContent = stage;
+        $('tkStagePill').setAttribute('data-tone', stageTone(stage));
+
+        const qtyBadge = $('tkQtyBadge');
+        qtyBadge.textContent = `QTY ×${qty}`;
+        qtyBadge.classList.toggle('is-single', qty <= 1);
+
+        $('tkBarcode').innerHTML = renderCode39SVG(orderId);
+        $('tkBarcodeText').textContent = `*${String(orderId).toUpperCase()}*`;
+        $('tkLoggedDate').textContent = formatShortDate(order.created_at) || 'Today';
+        $('tkDueDate').textContent = order.due_date ? formatShortDate(order.due_date) : '48h Std';
+
+        // Visuals & 4-Layer Diagram
+        $('tkPhoto').src = resolvePhoto(order);
+        $('tkPhoto').alt = `${order.product_title || order.product_name || 'Piece'} reference photo`;
+        $('tkPhotoDim').textContent = `${wMm} × ${hMm} MM`;
+        $('tkTemplateCode').textContent = String(order.template_id || 'CUSTOM').toUpperCase();
+
+        $('svgLedLayer').style.display = ledOff ? 'none' : '';
+        $('svgNoLedTag').style.display = ledOff ? '' : 'none';
+        $('tkStackTag').textContent = ledOff ? '30MM · NON-LED' : '30MM TOTAL';
+        $('svgLedNote').textContent = ledOff
+          ? 'Omit rear channel & strip (Non-LED)'
+          : '10.5 × 6.5mm recess + 8mm wire exit';
+
+        // Engineering Spec Table
+        const customerName = order.customer || order.customer_name || 'Customer';
+        const customerPhone = order.phone || '';
+        const area = order.area || order.city || 'Chennai';
+        const pieceTitle = order.product_title || order.product_name || order.product || 'Custom Piece';
+        const finishLabel = order.finish || 'Burmese Teak';
+        const inscription = String(order.inscription || order.notes || '').trim() || 'Standard verified script';
+        const proofOk = Boolean(order.proof_approved);
+
+        $('tkSpecCurrency').textContent = `${currency} · SHOP COPY`;
+        $('tkCustomer').textContent = customerName;
+        $('tkPhone').textContent = customerPhone ? `· ${customerPhone}` : '';
+        $('tkArea').textContent = area;
+        $('tkProduct').textContent = qty > 1 ? `${pieceTitle} (×${qty})` : pieceTitle;
+        $('tkSize').textContent = order.size || `${Math.round(wMm / 25.4)}" × ${Math.round(hMm / 25.4)}"`;
+        $('tkMetric').textContent = `${wMm} × ${hMm} mm`;
+        $('tkFinish').textContent = `${finishLabel} · 18mm HDHMR + 9mm Felt`;
+        $('tkPower').textContent = powerText;
+        $('tkPowerDot').classList.toggle('off', ledOff);
+        $('tkInscription').textContent = inscription;
+
+        const proofPill = $('tkProofPill');
+        const proofSub = $('tkProofSub');
+        if (proofOk) {
+          proofPill.textContent = '✓ APPROVED';
+          proofPill.className = 'proof-pill approved';
+          proofSub.textContent = 'Customer sign-off logged — cleared for CNC cut';
+        } else {
+          proofPill.textContent = '▲ VERIFY BEFORE CUT';
+          proofPill.className = 'proof-pill verify';
+          proofSub.textContent = 'Hold cutting until Arabic script proof is confirmed on WhatsApp';
+        }
+
+        // Payment & Dispatch Footer
+        $('tkTotal').textContent = formatMoney(total, currency);
+        $('tkCurrencyTag').textContent = currency;
+        $('tkAdvance').textContent = formatMoney(displayAdvance, currency);
+
+        const advStatus = $('tkAdvanceStatus');
+        if (total > 0 && balanceDue === 0) {
+          advStatus.textContent = 'PAID FULL';
+          advStatus.className = 'adv-badge received';
+        } else if (isAdvancePaid) {
+          advStatus.textContent = 'RECEIVED';
+          advStatus.className = 'adv-badge received';
+        } else {
+          advStatus.textContent = 'PENDING';
+          advStatus.className = 'adv-badge pending';
+        }
+        $('tkBalance').textContent = formatMoney(balanceDue, currency);
+
+        // WhatsApp Customer Quick Button
+        const waPhone = sanitizePhoneForWhatsApp(customerPhone);
+        const waMsg = `Salam ${customerName}, quick update from Salma Designs on order ${orderId} (${pieceTitle}): currently in ${stage} stage. Balance on delivery: ${formatMoney(balanceDue, currency)}.`;
+        const waBtn = $('btnWhatsApp');
+        waBtn.href = `https://wa.me/${waPhone}?text=${encodeURIComponent(waMsg)}`;
+        waBtn.title = customerPhone ? `Message ${customerName} (${customerPhone})` : 'Open WhatsApp';
+
+        // Checklist state & document title
+        applyChecksForOrder(orderId);
+        document.title = `Job Ticket ${orderId} — Salma Studio`;
+      }
+
+      /* ----------------------------------------------------------------------
+         Bootstrap & Events
+         ---------------------------------------------------------------------- */
+      function populateOrderSelect(list) {
+        const sel = $('ticketOrderSelect');
+        sel.innerHTML = '';
+        list.forEach((o) => {
+          const opt = document.createElement('option');
+          opt.value = o.id;
+          const name = o.customer || o.customer_name || 'Buyer';
+          const stage = o.stage || o.status || '';
+          opt.textContent = stage ? `${o.id} — ${name} (${stage})` : `${o.id} — ${name}`;
+          sel.appendChild(opt);
+        });
+      }
+
+      async function init() {
+        $('btnPrintTicket').addEventListener('click', () => window.print());
+
+        document.querySelectorAll('.step-item').forEach((item) => {
+          item.addEventListener('click', () => toggleStep(item));
+          item.addEventListener('keydown', (e) => {
+            if (e.key === ' ' || e.key === 'Enter') {
+              e.preventDefault();
+              toggleStep(item);
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-reset-group]').forEach((btn) => {
+          btn.addEventListener('click', () => resetGroup(btn.dataset.resetGroup));
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        const requestedId = params.get('id');
+
+        try {
+          const [ordRes, bootRes] = await Promise.all([
+            fetch('/api/orders'),
+            fetch('/api/bootstrap'),
+          ]);
+          if (ordRes.ok) {
+            const oData = await ordRes.json();
+            orders = Array.isArray(oData) ? oData : (oData.orders || []);
+          }
+          if (bootRes.ok) {
+            const bData = await bootRes.json();
+            products = bData.products || [];
+            settings = bData.settings || {};
+            if (!orders.length && Array.isArray(bData.orders)) {
+              orders = bData.orders;
+            }
+          }
+        } catch (_) {
+          // Offline preview fallback handled below
+        }
+
+        if (!orders.length) {
+          orders = [{
+            id: requestedId || 'SLM-1001',
+            customer: 'Ayesha Rahman',
+            phone: '+91 98401 22410',
+            area: 'Royapettah, Chennai',
+            product_title: 'Allah & Muhammad Pair',
+            template_id: 'allah_muhammad_pair',
+            size: '2× 12"×12"',
+            w_mm: 305,
+            h_mm: 305,
+            qty: 1,
+            finish: 'Burmese Teak',
+            power_mode: 'Warm 3000K Plug-In LED',
+            led_enabled: 1,
+            currency: 'INR',
+            total_inr: 2499,
+            total_amount: 2499,
+            advance_paid: 1250,
+            proof_approved: true,
+            stage: 'LED & Glue',
+            inscription: '3000K warm COB halo, concealed plug wire down center.',
+            due_date: '2026-04-14',
+            created_at: '2026-04-12',
+          }];
+        }
+
+        populateOrderSelect(orders);
+
+        const sel = $('ticketOrderSelect');
+        sel.addEventListener('change', () => {
+          const chosen = orders.find((o) => String(o.id) === sel.value);
+          if (chosen) {
+            history.replaceState(null, '', `/ticket?id=${encodeURIComponent(chosen.id)}`);
+            renderTicket(chosen);
+          }
+        });
+
+        const initial = orders.find((o) => String(o.id) === String(requestedId)) || orders[0];
+        sel.value = initial.id;
+        renderTicket(initial);
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>

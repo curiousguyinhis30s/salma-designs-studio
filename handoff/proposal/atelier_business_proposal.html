@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA &amp; ARCH — Hybrid CNC, Laser &amp; 3D Architectural Studio Proposal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #FAF8F4;
+      --card: #FFFFFF;
+      --foreground: #1C1917;
+      --muted-foreground: #665E56;
+      --border: #E7E1D7;
+      --primary: #59361D;
+      --primary-foreground: #FAF8F4;
+      --secondary: #F1ECE3;
+      --secondary-foreground: #2A231E;
+      --link: #7C4A22;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .tab-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .pill-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #111111 !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 min-w-0">
+
+    <!-- Top Header Bar -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">B2B &amp; D2C Master Proposal</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">Chennai (CNC 6090/1325) &harr; Malaysia (2&times; Bambu A1 + Laser)</span>
+            <span class="px-2.5 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">100 Architectural Designs &bull; 600 Ready CAD/3D Sizes</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Next-Level Sculptural Sacred, Acoustic &amp; Hospitality Wall Architecture</h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl">
+            Transforming standard wood, cast acrylic, and PET acoustic soundproofing into palace-grade backlit architectural installations—powered by our zero-designer multi-machine CAD engine (CNC + Laser + 3D Print).
+          </p>
+        </div>
+
+        <!-- Global Controls: Currency + Quote Cart -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0 no-print">
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs" role="group" aria-label="Currency">
+            <button data-cur="INR" class="cur-btn px-3 py-1.5 rounded-md font-semibold transition" onclick="setCurrency('INR')">&#8377; INR (Chennai)</button>
+            <button data-cur="MYR" class="cur-btn px-3 py-1.5 rounded-md font-semibold transition" onclick="setCurrency('MYR')">RM (Malaysia)</button>
+            <button data-cur="USD" class="cur-btn px-3 py-1.5 rounded-md font-semibold transition" onclick="setCurrency('USD')">$ USD (Export)</button>
+          </div>
+          <button onclick="switchTab('quote')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">
+            <span>Proposal Cart</span>
+            <span id="cartCount" class="px-1.5 py-0.5 rounded-full bg-[var(--background)] text-[var(--foreground)] font-mono">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs -->
+      <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap no-scrollbar pt-2 border-t border-[var(--border)] no-print">
+        <button id="tab-pitch" class="tab-btn px-3.5 py-2 rounded-lg border border-[var(--border)] text-xs font-semibold transition" data-active="true" onclick="switchTab('pitch')">1. Business Pitch Modes</button>
+        <button id="tab-catalog" class="tab-btn px-3.5 py-2 rounded-lg border border-[var(--border)] text-xs font-semibold transition" data-active="false" onclick="switchTab('catalog')">2. 100 Designs &amp; Writings Vault</button>
+        <button id="tab-files" class="tab-btn px-3.5 py-2 rounded-lg border border-[var(--border)] text-xs font-semibold transition" data-active="false" onclick="switchTab('files')">3. 3D Files (.STL / .DXF / .SVG) &amp; Bed Checker</button>
+        <button id="tab-pricing" class="tab-btn px-3.5 py-2 rounded-lg border border-[var(--border)] text-xs font-semibold transition" data-active="false" onclick="switchTab('pricing')">4. Sizes, Pricing &amp; Profit Calculator</button>
+        <button id="tab-anatomy" class="tab-btn px-3.5 py-2 rounded-lg border border-[var(--border)] text-xs font-semibold transition" data-active="false" onclick="switchTab('anatomy')">5. Why Not Basic (5-Layer Craft)</button>
+        <button id="tab-quote" class="tab-btn px-3.5 py-2 rounded-lg border border-[var(--border)] text-xs font-semibold transition" data-active="false" onclick="switchTab('quote')">6. Client Quote Builder</button>
+      </nav>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- TAB 1: BUSINESS PITCH MODES -->
+    <!-- ================================================================ -->
+    <section id="view-pitch" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Select Which Business You Are Pitching Right Now</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Click any audience below to instantly adapt value propositions, trade pricing, turnkey packages, and recommended hero designs.</p>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground)]">Chennai Launch &bull; Malaysia Hybrid Expansion</span>
+        </div>
+
+        <div id="audienceSelector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+      </div>
+
+      <!-- Dynamic Audience Pitch Deck -->
+      <div id="audienceDetail" class="space-y-4"></div>
+
+      <!-- Two-Hub Factory Overview -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">Chennai Hub (CNC Powerhouse)</div>
+          <div class="text-sm font-bold">6090, 1325 &amp; Dual-Spindle CNC Routers</div>
+          <p class="text-xs text-[var(--muted-foreground)]">Full 4&times;8 ft fluted HDHMR teak/walnut slats, 12mm PET acoustic soundproofing walls, deep temple/mihrab arches, concealed 8mm LED channels, and 3D carved wood reliefs at India's sharpest wholesale unit costs.</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">Malaysia Lab (Precision Hybrid)</div>
+          <div class="text-sm font-bold">2&times; Bambu Lab A1 + Laser Cutter</div>
+          <p class="text-xs text-[var(--muted-foreground)]">Fuzzy-skin 3D-printed travertine/sandstone arches &amp; Muqarnas reliefs, translucent dotless COB LED diffuser rings, waterproof PETG/ASA outdoor house-number frames, plus razor-sharp laser kerawang &amp; flame-polished mirror-gold acrylic.</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">The Product In Between (Software Moat)</div>
+          <div class="text-sm font-bold">Zero-Designer Multi-Machine Compiler</div>
+          <p class="text-xs text-[var(--muted-foreground)]">Eliminates the 3–5 day CAD designer bottleneck: configure dimensions, socket cutouts, sacred script &amp; palette &rarr; auto-generates Client Mockup + INR/RM Quote + ready-to-run .STL (3D), .DXF (CNC), and .SVG (Laser) files in 90 seconds.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 2: 100 DESIGNS & WRITINGS VAULT -->
+    <!-- ================================================================ -->
+    <section id="view-catalog" class="hidden space-y-4">
+      <!-- Filter & Search Panel -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <div class="relative flex-1 min-w-0">
+            <input id="catalogSearch" type="text" placeholder="Search 100 designs by writing, verse, deity, motif, room, or SKU (e.g. Thirukkural, Bismillah, Joshua, Vel, Shan Shui, Clinic)..." class="w-full px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" oninput="renderCatalog()" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs shrink-0">
+            <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+              Display Size:
+              <select id="catalogSize" onchange="renderCatalog()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs font-medium">
+                <option value="XS">XS — Desk / Gift (10&times;8")</option>
+                <option value="S">S — Nameplate / Plaque (18&times;10")</option>
+                <option value="M" selected>M — Gallery Frame (24&times;36")</option>
+                <option value="L">L — Grand Statement (36&times;48")</option>
+                <option value="XL">XL — Full Wall (4&times;8 ft)</option>
+                <option value="XXL">XXL — Palace Wall (6&times;8 ft)</option>
+              </select>
+            </label>
+            <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+              Machine:
+              <select id="catalogMachine" onchange="renderCatalog()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs font-medium">
+                <option value="ALL">All Machines</option>
+                <option value="CNC">CNC 6090 / 1325</option>
+                <option value="HYBRID">Full Hybrid (CNC + Laser + A1)</option>
+                <option value="A1_LASER">Malaysia Lab (Bambu A1 + Laser)</option>
+              </select>
+            </label>
+            <button id="toggleNightGlobal" onclick="toggleGlobalLED()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">
+              LED Glow: ON
+            </button>
+          </div>
+        </div>
+
+        <!-- Collection Filter Strip -->
+        <div id="collectionPills" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap no-scrollbar pt-1"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+          <span id="catalogCountText">Showing 100 of 100 designs</span>
+          <span>Click any design card to inspect <strong>3D Rotating Model</strong>, <strong>Full Writings Breakdown</strong>, <strong>All 6 Sizes</strong> &amp; download <strong>.STL / .DXF / .SVG</strong>.</span>
+        </div>
+      </div>
+
+      <!-- 100 Designs Grid -->
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 3: 3D FILES (.STL / .DXF / .SVG) & MACHINE BED CHECKER -->
+    <!-- ================================================================ -->
+    <section id="view-files" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Operator 3D File Generator &amp; Multi-Size Machine Bed Checker</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Built specifically for your sister (Chennai 6090/1325) &amp; your Malaysia lab (2&times; Bambu A1 + Laser). Pick any of the 100 designs, rotate the live 3D model, check machine fit across all 6 sizes, and download real <strong>.STL</strong>, <strong>.DXF</strong>, and <strong>.SVG</strong> files instantly.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <select id="fileDesignSelect" onchange="onFileDesignChange()" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-medium max-w-xs sm:max-w-sm"></select>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Viewport + Controls -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="font-semibold" id="viewer3dTitle">Live 3D Architectural Mesh Preview (Drag to Rotate)</div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="set3dMode('solid')" id="btn3d-solid" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">Solid</button>
+                <button onclick="set3dMode('exploded')" id="btn3d-exploded" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] font-medium">Exploded 5-Layer</button>
+                <button onclick="set3dMode('wireframe')" id="btn3d-wireframe" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] font-medium">CNC Wireframe</button>
+                <button onclick="reset3dCamera()" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]">Reset View</button>
+              </div>
+            </div>
+            <div class="relative w-full rounded-lg overflow-hidden border border-[var(--border)]" style="height: 320px;">
+              <canvas id="canvas3d" class="w-full h-full cursor-grab active:cursor-grabbing block"></canvas>
+              <div class="absolute bottom-2 left-2 px-2.5 py-1 rounded bg-[var(--card)]/90 border border-[var(--border)] text-xs font-mono" id="viewer3dDims">600 &times; 900 &times; 34 mm</div>
+              <div class="absolute bottom-2 right-2 px-2.5 py-1 rounded bg-[var(--card)]/90 border border-[var(--border)] text-xs" id="viewer3dHint">Drag to orbit &bull; Scroll to zoom</div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <label class="flex items-center gap-2 text-[var(--muted-foreground)]">
+                Preview Size:
+                <select id="filePreviewSize" onchange="renderFileTab()" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-mono">
+                  <option value="XS">XS (250 &times; 200 mm)</option>
+                  <option value="S">S (450 &times; 250 mm)</option>
+                  <option value="M" selected>M (600 &times; 900 mm)</option>
+                  <option value="L">L (900 &times; 1200 mm)</option>
+                  <option value="XL">XL (1220 &times; 2440 mm — 4&times;8 ft)</option>
+                  <option value="XXL">XXL (1830 &times; 2440 mm — 6&times;8 ft)</option>
+                </select>
+              </label>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="downloadCurrentFile('stl')" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90">Download 1:1 .STL</button>
+                <button onclick="downloadCurrentFile('stl_a1')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90">Bambu A1 .STL (&le;240mm)</button>
+                <button onclick="downloadCurrentFile('dxf')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-semibold hover:opacity-90">CNC .DXF</button>
+                <button onclick="downloadCurrentFile('svg')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-semibold hover:opacity-90">Laser .SVG</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CNC / Laser / Bambu A1 Specs Panel -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Selected Design Writing &amp; Layer Stack</div>
+              <div id="fileDesignInfo" class="space-y-2 text-xs"></div>
+            </div>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Included Inside Every Downloaded File</div>
+              <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4">
+                <li><strong>1:1 .STL (ArtCAM / Aspire / 3D Viewer):</strong> True-mm watertight 3D mesh with acoustic backplate, fluted slats, stepped arch/Gopuram/Mihrab relief, centerpiece geometry &amp; rear COB LED channel.</li>
+                <li><strong>Bambu A1 .STL (&le;240mm):</strong> Auto-scaled 1:5 client pitch sample model OR 1:1 centerpiece medallion sized strictly inside the <code>256&times;256mm</code> Bambu A1 print plate (print with Fuzzy Skin 0.15mm for sandstone look!).</li>
+                <li><strong>CNC .DXF (R12 Universal):</strong> Layer-separated vectors: <code>OUTER_CUT</code>, <code>FLUTE_6MM</code>, <code>ARCH_POCKET</code>, <code>LED_CHANNEL_8MM</code>, <code>ALIGN_GROOVE_04MM</code> &amp; machine bed check outline.</li>
+                <li><strong>Laser .SVG (LightBurn / RDWorks):</strong> Exact mm artboard color-coded Red (Through Cut), Blue (Score/Align), Gold (Mirror Acrylic Layer).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete 6-Size Matrix with Direct One-Click Downloads -->
+        <div class="space-y-2 pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">All 6 Standard Sizes — Machine Bed Compatibility &amp; Direct File Downloads</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">Sister's Quick-Check Sheet: 6090 = 600&times;900mm &bull; 1325 = 1300&times;2500mm &bull; Bambu A1 = 256&times;256mm</span>
+          </div>
+          <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[var(--secondary)] text-[var(--secondary-foreground)] border-b border-[var(--border)]">
+                  <th class="p-2.5 font-semibold">Size Tier</th>
+                  <th class="p-2.5 font-semibold">Exact Dimensions (mm / in)</th>
+                  <th class="p-2.5 font-semibold">Chennai CNC Fit</th>
+                  <th class="p-2.5 font-semibold">Bambu A1 / Laser Fit</th>
+                  <th class="p-2.5 font-semibold">Make Cost</th>
+                  <th class="p-2.5 font-semibold">Sell Price</th>
+                  <th class="p-2.5 font-semibold">One-Click CAD / 3D Downloads</th>
+                </tr>
+              </thead>
+              <tbody id="sixSizeFileTable" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 4: SIZES, PRICING & PROFIT CALCULATOR -->
+    <!-- ================================================================ -->
+    <section id="view-pricing" class="hidden space-y-4">
+      <!-- Master 6-Size Rate Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Master Multi-Size Rate Card (Retail, Architect Trade &amp; Developer Bulk)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Switch currency at top right to compare Chennai (&#8377; INR), Malaysia (RM MYR), and Export ($ USD) selling tiers.</p>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+            Design Complexity:
+            <select id="pricingTierMult" onchange="renderPricingTab()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-semibold">
+              <option value="1.0">Signature Architectural (1.0&times;)</option>
+              <option value="1.25" selected>Gallery Sculpted + Halo LED (1.25&times;)</option>
+              <option value="1.55">Palace-Grade Gopuram / Muqarnas / 5-Layer Shan Shui (1.55&times;)</option>
+            </select>
+          </label>
+        </div>
+        <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[var(--secondary)] text-[var(--secondary-foreground)] border-b border-[var(--border)]">
+                <th class="p-2.5 font-semibold">Tier &amp; Typical Use</th>
+                <th class="p-2.5 font-semibold">Dimensions</th>
+                <th class="p-2.5 font-semibold">Est. Make Cost</th>
+                <th class="p-2.5 font-semibold">Direct Retail Price</th>
+                <th class="p-2.5 font-semibold">Architect Trade (-20%)</th>
+                <th class="p-2.5 font-semibold">Builder Bulk 25+ (-30%)</th>
+                <th class="p-2.5 font-semibold">Gross Profit (Retail)</th>
+              </tr>
+            </thead>
+            <tbody id="masterRateTable" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Custom Size Sq.Ft Calculator + Monthly Profit Simulator -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Custom Wall Calculator -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <h3 class="text-sm sm:text-base font-bold">Custom Size / Wall-to-Wall Instant Price Calculator</h3>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <label class="space-y-1">
+              <span class="text-[var(--muted-foreground)]">Width (feet)</span>
+              <input id="custW" type="number" min="1" max="30" step="0.5" value="6" oninput="calcCustomWall()" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-[var(--muted-foreground)]">Height (feet)</span>
+              <input id="custH" type="number" min="1" max="15" step="0.5" value="8" oninput="calcCustomWall()" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-[var(--muted-foreground)]">Finish &amp; Craft Tier</span>
+              <select id="custStyle" onchange="calcCustomWall()" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                <option value="acoustic">Commercial Acoustic Fluted Wall</option>
+                <option value="gallery" selected>Sacred Backlit Arch + Gold Acrylic</option>
+                <option value="palace">Palace-Grade 3D Gopuram / Muqarnas / Shan Shui</option>
+              </select>
+            </label>
+            <label class="space-y-1">
+              <span class="text-[var(--muted-foreground)]">LED &amp; Acoustic Upgrade</span>
+              <select id="custLed" onchange="calcCustomWall()" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                <option value="1">Standard (Non-LED)</option>
+                <option value="1.22" selected>Dual-Zone 2700K COB LED + 12mm PET Felt</option>
+                <option value="1.35">Smart Dimmer LED + IP65 Weatherproof</option>
+              </select>
+            </label>
+          </div>
+          <div id="customWallOutput" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2"></div>
+        </div>
+
+        <!-- Monthly Business Revenue Simulator -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <h3 class="text-sm sm:text-base font-bold">Monthly Studio Revenue &amp; Profit Simulator</h3>
+          <div class="space-y-3 text-xs">
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span>Backlit Nameplates / Nombor Rumah (S)</span><strong id="simValS" class="font-mono">25 / mo</strong></div>
+              <input id="simS" type="range" min="0" max="100" value="25" oninput="calcMonthlySim()" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span>Gallery Sacred / Shan Shui Frames (M/L)</span><strong id="simValM" class="font-mono">12 / mo</strong></div>
+              <input id="simM" type="range" min="0" max="60" value="12" oninput="calcMonthlySim()" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span>Full Pooja / Ruang Solat / Hotel Walls (XL/XXL)</span><strong id="simValXL" class="font-mono">3 / mo</strong></div>
+              <input id="simXL" type="range" min="0" max="20" value="3" oninput="calcMonthlySim()" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span>Desk Night-Lamps &amp; Corporate Gifts (XS)</span><strong id="simValXS" class="font-mono">30 / mo</strong></div>
+              <input id="simXS" type="range" min="0" max="200" value="30" oninput="calcMonthlySim()" class="w-full accent-[var(--primary)]" />
+            </label>
+          </div>
+          <div id="monthlySimOutput" class="grid grid-cols-3 gap-2.5 pt-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 5: WHY NOT BASIC — 5-LAYER ARCHITECTURAL ANATOMY -->
+    <!-- ================================================================ -->
+    <section id="view-anatomy" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">From "Basic Craft Plaque" to "Palace-Grade Architectural Sanctuary"</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Why our pieces command 4&times;–8&times; higher prices than ordinary Shopee, Amazon, or craft-expo wooden frames.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="border border-[var(--border)] rounded-xl p-4 bg-[var(--background)] space-y-2.5">
+            <div class="font-bold text-sm text-[var(--muted-foreground)]">Ordinary Craft / Expo Plaque (&#8377;1,200 / RM 80–230)</div>
+            <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+              <li>Flat 3mm–6mm cheap interior MDF that swells in Chennai/Malaysia humidity</li>
+              <li>Generic clipart outlines with no depth, shadow lines, or sculptural hierarchy</li>
+              <li>Visible glue marks around tiny hand-pasted letters</li>
+              <li>Zero lighting—completely flat and lifeless after sunset</li>
+              <li>Zero acoustic function; purely decorative commodity competing on lowest price</li>
+              <li>3–5 day wait for a human CAD designer to resize or customize</li>
+            </ul>
+          </div>
+          <div class="border-2 border-[var(--primary)] rounded-xl p-4 bg-[var(--background)] space-y-2.5">
+            <div class="font-bold text-sm">Our Hybrid 5-Layer Architecture (&#8377;5,999–&#8377;75,000+ / RM 299–5,500+)</div>
+            <ul class="space-y-1.5 list-disc pl-4">
+              <li><strong>Layer 1 — Soundproofing Core:</strong> 9–12mm architectural PET acoustic felt absorbs real echo in tiled living rooms, offices, and pooja rooms</li>
+              <li><strong>Layer 2 — Sculpted 2.5D Fluted Architecture:</strong> Deep CNC-fluted moisture-proof HDHMR teak/walnut + floating shadow-gap frame &amp; French cleat</li>
+              <li><strong>Layer 3 — Razor-Sharp Filigree &amp; Stone Arches:</strong> Laser-cut *kerawang* / *Kolam* lattice + Bambu A1 fuzzy-skin 3D-printed travertine/sandstone Gopuram, Muqarnas &amp; Cathedral ribs</li>
+              <li><strong>Layer 4 — Dual-Zone 2700K COB LED Halo:</strong> 3D-printed translucent light diffusers inside CNC-routed 8mm channels create hotel-grade dotless golden glow</li>
+              <li><strong>Layer 5 — Verified Sacred &amp; Heritage Inscriptions:</strong> Mirror/brushed-gold cast acrylic snapped into 0.4mm CNC alignment grooves—zero crooked glue, 100% verified Tamil, Sanskrit, Arabic, Chinese &amp; English scripts</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Sacred & Cultural Writings Verification Guide -->
+        <div class="border border-[var(--border)] rounded-xl p-4 bg-[var(--background)] space-y-3">
+          <h3 class="text-sm font-bold">Authentic Writings &amp; Sacred Accuracy Protocol (Across All 5 Traditions)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">Hindu (Tamil &amp; Sanskrit)</div>
+              <p class="text-[var(--muted-foreground)]">Verified Tamil script (<code>ஓம்</code>, <code>அன்பே சிவம்</code>, <code>ஓம் சரவண பவ</code>), *Idampuri* (left-curving) Ganesha trunk for home worship, authentic Chola temple geometry.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">Islamic (*Khat* Arabic)</div>
+              <p class="text-[var(--muted-foreground)]">Calligrapher-verified master vector vault only—every dot (*nuqtah*) and *harakat/baris* checked once; never AI-hallucinated Quranic verses.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">Christian (EN &amp; Tamil)</div>
+              <p class="text-[var(--muted-foreground)]">Exact KJV/NIV &amp; standard Tamil Bible wording (Joshua 24:15, Psalm 23, Psalm 121:8, 1 Cor 13) paired with cathedral arches &amp; olive reliefs.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">Chinese (*Shan Shui*)</div>
+              <p class="text-[var(--muted-foreground)]">Balanced auspicious idioms (<code>家和万事兴</code>, <code>宁静致远</code>, <code>厚德载物</code>, <code>紫气东来</code>) styled in quiet-luxury brushed brass—never tacky red plastic.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">Tamil Heritage &amp; Corp</div>
+              <p class="text-[var(--muted-foreground)]">Classic *Thirukkural* couplets (Kurals 1, 45, 391, 595, 611) &amp; *Purananuru 192* for executive offices, doctors, NRI diaspora &amp; luxury Chennai residences.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 6: CLIENT QUOTE BUILDER -->
+    <!-- ================================================================ -->
+    <section id="view-quote" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Commercial Client Proposal &amp; Instant Quote Sheet</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Add any designs from the 100-Design Catalog to build a clean, printable or WhatsApp-ready B2B commercial quote.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print text-xs">
+            <button onclick="loadSampleB2BQuote()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">Load Sample Hotel/Builder Quote</button>
+            <button onclick="copyWhatsAppQuote()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-semibold">Copy WhatsApp Summary</button>
+            <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Print / Save PDF</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <label class="space-y-1">
+            <span class="text-[var(--muted-foreground)]">Client / Business Name</span>
+            <input id="qClientName" type="text" value="Apex Luxury Interiors — Chennai / KL" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-[var(--muted-foreground)]">Pricing Tier / B2B Discount</span>
+            <select id="qDiscount" onchange="renderQuoteTab()" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-semibold">
+              <option value="0">Direct D2C Retail (0% off)</option>
+              <option value="0.20" selected>Interior Designer / Architect Trade (20% off)</option>
+              <option value="0.30">Property Developer / Hotel Bulk 25+ (30% off)</option>
+            </select>
+          </label>
+          <label class="space-y-1">
+            <span class="text-[var(--muted-foreground)]">Fulfillment Hub</span>
+            <select id="qHub" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <option>Chennai CNC Studio (6090/1325)</option>
+              <option>Malaysia Hybrid Lab (2&times; Bambu A1 + Laser)</option>
+              <option>Dual-Hub Cross-Border Fulfillment</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="quoteTableWrap" class="overflow-x-auto border border-[var(--border)] rounded-xl"></div>
+        <div id="quoteToast" class="hidden text-xs font-semibold text-[var(--primary)]"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- DESIGN DETAIL & 3D EXPORT MODAL -->
+  <!-- ================================================================ -->
+  <div id="designModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-5xl max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-[var(--card)] border-b border-[var(--border)]">
+        <div class="min-w-0">
+          <div id="mSkuBadge" class="text-xs font-mono text-[var(--muted-foreground)]">AT-H01</div>
+          <h3 id="mTitle" class="text-base sm:text-lg font-bold truncate">Design Title</h3>
+        </div>
+        <button onclick="closeModal()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold hover:bg-[var(--secondary)]">Close &times;</button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Interactive Architectural Preview + Palette + LED Toggle -->
+          <div class="lg:col-span-6 space-y-3">
+            <div id="mSvgContainer" class="w-full rounded-xl overflow-hidden border border-[var(--border)] bg-[#141210]"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-1.5" id="mPaletteSwatches"></div>
+              <div class="flex items-center gap-2">
+                <button id="mLedBtn" onclick="toggleModalLED()" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">2700K LED: ON</button>
+                <button onclick="openIn3DTab()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">Inspect 360&deg; 3D Mesh</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Writings Breakdown + Machine Build Recipe + Quick Add -->
+          <div class="lg:col-span-6 space-y-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+              <div class="font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Authentic Inscription / Writing On This Piece</div>
+              <div id="mScript" class="text-lg font-bold leading-snug"></div>
+              <div id="mTranslit" class="font-medium text-[var(--foreground)]"></div>
+              <div id="mMeaning" class="text-[var(--muted-foreground)]"></div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+              <div class="font-bold uppercase tracking-wider text-[var(--muted-foreground)]">5-Layer Palace Build &amp; Machine Split</div>
+              <div id="mBuildRecipe" class="space-y-1 text-[var(--muted-foreground)]"></div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Select Size for Quote &amp; Instant 3D/CAD Export</span>
+                <select id="mSizeSelect" onchange="updateModalSizeBox()" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] font-mono font-semibold">
+                  <option value="XS">XS — 250&times;200mm (10&times;8")</option>
+                  <option value="S">S — 450&times;250mm (18&times;10")</option>
+                  <option value="M" selected>M — 600&times;900mm (24&times;36")</option>
+                  <option value="L">L — 900&times;1200mm (36&times;48")</option>
+                  <option value="XL">XL — 1220&times;2440mm (4&times;8 ft)</option>
+                  <option value="XXL">XXL — 1830&times;2440mm (6&times;8 ft)</option>
+                </select>
+              </div>
+              <div id="mPriceStrip" class="grid grid-cols-3 gap-2"></div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button onclick="downloadModalFile('stl')" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Download 1:1 .STL</button>
+                <button onclick="downloadModalFile('stl_a1')" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">Bambu A1 .STL</button>
+                <button onclick="downloadModalFile('dxf')" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] font-semibold">CNC .DXF</button>
+                <button onclick="downloadModalFile('svg')" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] font-semibold">Laser .SVG</button>
+                <button onclick="addModalToQuote()" class="ml-auto px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">+ Add to Proposal</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete 6-Size Table Inside Modal -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">All 6 Sizes — Pricing, Machine Fit &amp; Direct .STL / .DXF Downloads</div>
+          <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[var(--secondary)] text-[var(--secondary-foreground)] border-b border-[var(--border)]">
+                  <th class="p-2 font-semibold">Size</th>
+                  <th class="p-2 font-semibold">Dimensions</th>
+                  <th class="p-2 font-semibold">Machine Fit</th>
+                  <th class="p-2 font-semibold">Make Cost</th>
+                  <th class="p-2 font-semibold">Retail Sell</th>
+                  <th class="p-2 font-semibold">B2B Trade</th>
+                  <th class="p-2 font-semibold">Files</th>
+                </tr>
+              </thead>
+              <tbody id="mAllSizesBody" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================================
+   1. CURRENCIES, SIZES, PALETTES & BUSINESS PITCH PROFILES
+   ============================================================================ */
+const CURRENCIES = {
+  INR: { symbol: '₹', rate: 1, label: 'Chennai (INR)', fmt: v => '₹' + Math.round(v).toLocaleString('en-IN') },
+  MYR: { symbol: 'RM ', rate: 0.056, label: 'Malaysia (MYR)', fmt: v => 'RM ' + Math.round(v * 0.056).toLocaleString('en-MY') },
+  USD: { symbol: '$', rate: 0.013, label: 'Export (USD)', fmt: v => '$' + Math.round(v * 0.013).toLocaleString('en-US') }
+};
+
+const SIZES = {
+  XS:  { code: 'XS',  label: 'Desk / Gift Edition',    wMm: 250,  hMm: 200,  dMm: 26, inStr: '10" × 8"',    costINR: 480,   sellINR: 1899,  cncFit: '6090 (6-up) / 1325', a1Fit: 'Bambu A1 Whole Bed (100%)' },
+  S:   { code: 'S',   label: 'Nameplate / Entry Plaque', wMm: 450,  hMm: 250,  dMm: 30, inStr: '18" × 10"',   costINR: 1350,  sellINR: 5999,  cncFit: '6090 (2-up) / 1325 (8-up)', a1Fit: 'A1 Split 2-Tile / Laser+A1 Frame' },
+  M:   { code: 'M',   label: 'Gallery Statement Frame', wMm: 600,  hMm: 900,  dMm: 36, inStr: '24" × 36"',   costINR: 3200,  sellINR: 12999, cncFit: '6090 Exact / 1325 Dual (2×)', a1Fit: 'A1 Center Medallion + Laser Frame' },
+  L:   { code: 'L',   label: 'Grand Architectural Panel', wMm: 900,  hMm: 1200, dMm: 42, inStr: '36" × 48"',   costINR: 6200,  sellINR: 22999, cncFit: '1325 (2-up) / Dual-Spindle', a1Fit: 'A1 3D Arch Relief + CNC Backing' },
+  XL:  { code: 'XL',  label: 'Full Pooja / Ruang Solat Wall', wMm: 1220, hMm: 2440, dMm: 48, inStr: '4 ft × 8 ft', costINR: 14500, sellINR: 46000, cncFit: '1325 Full Sheet (1 Sheet)', a1Fit: 'A1 3D Inserts + 1:5 Pitch Sample' },
+  XXL: { code: 'XXL', label: 'Palace / Hotel Feature Wall', wMm: 1830, hMm: 2440, dMm: 54, inStr: '6 ft × 8 ft', costINR: 22500, sellINR: 74000, cncFit: '1325 Modular (1.5 Sheets)', a1Fit: 'A1 Muqarnas/Gopuram Relief Modules' }
+};
+const SIZE_KEYS = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+
+const PALETTES = [
+  { id: 'teak', name: 'Temple Teak & Brass', bg: '#1B1A18', acoustic: '#262523', wood: '#704425', woodDark: '#482B16', stone: '#DEC9A8', gold: '#E3B962', goldHi: '#FCE29F', led: '#FFB85C' },
+  { id: 'obsidian', name: 'Obsidian & Mirror Gold', bg: '#111214', acoustic: '#1E2024', wood: '#2B2522', woodDark: '#171412', stone: '#2A2C30', gold: '#E8C266', goldHi: '#FFF0B8', led: '#FFC36B' },
+  { id: 'carrara', name: 'Carrara Marble & Gold', bg: '#EAE6DF', acoustic: '#2D2C2A', wood: '#5A3A24', woodDark: '#3A2315', stone: '#F4F1EA', gold: '#C99B3B', goldHi: '#F3D686', led: '#FFD28A' },
+  { id: 'sandstone', name: 'Sandstone & Smoked Walnut', bg: '#211D19', acoustic: '#3A342C', wood: '#593A27', woodDark: '#382215', stone: '#E4D5BE', gold: '#D9A752', goldHi: '#F8DC9E', led: '#FFBE6B' },
+  { id: 'emerald', name: 'Royal Emerald & Antique Brass', bg: '#0E1C18', acoustic: '#162C25', wood: '#4F321E', woodDark: '#301C0F', stone: '#D8C7A8', gold: '#D8B058', goldHi: '#F7DF9C', led: '#FFC670' }
+];
+
+const AUDIENCES = [
+  {
+    id: 'architects',
+    title: 'Interior Designers & Architects',
+    tag: 'Chennai & KL Trade Portal',
+    headline: 'Stop Waiting 5 Days for CNC Vendors to Redraw Pooja & Acoustic Walls',
+    pitch: 'Give your studio a zero-CAD parametric partner: pick any of 100 museum-grade sacred, acoustic, or entrance wall designs, enter client dimensions + power socket cutouts, show a backlit 3D preview on your iPad, and receive ready-to-install French-cleat panels in 48–72 hours.',
+    marginNote: '20% Trade Margin Built-In + Free Physical Material Sample Box',
+    kpis: [
+      { label: 'Turnaround Time', val: '48–72 Hours' },
+      { label: 'Architect Trade Margin', val: '20% Flat' },
+      { label: 'Avg. Pooja / Feature Wall', val: 'XL/XXL' },
+      { label: 'Designer Redraw Fee', val: 'Zero (Automated)' }
+    ],
+    packages: [
+      { name: 'Boutique Studio Sample Kit', desc: 'Fluted HDHMR teak swatch, 12mm charcoal PET felt, brushed gold acrylic, 3D sandstone tile + working 12V COB LED dimmer + 1:5 Bambu A1 scale model.', priceINR: 2499 },
+      { name: 'Turnkey Condo Pooja / Ruang Solat Wall', desc: 'Custom 4×8 ft CNC fluted + acoustic felt + 3D carved arch + dual-zone 2700K LED + socket cutouts + French cleat mount.', priceINR: 36800 },
+      { name: 'Whole-Home Package (Nameplate + Living + Sanctuary)', desc: '1 Backlit Nameplate + 1 Gallery Frame + 1 Full Sanctuary Feature Wall with matched wood & gold palette.', priceINR: 52000 }
+    ],
+    heroSkus: ['H01', 'I01', 'C01', 'Z01', 'N01', 'B02']
+  },
+  {
+    id: 'developers',
+    title: 'Property Developers & Builders',
+    tag: 'Casagrand / Prestige / EcoWorld',
+    headline: 'Turn Every Apartment Handover Into an Unforgettable Luxury First Impression',
+    pitch: 'Upgrade standard builder corridors and villa gates with cohesive, backlit fluted-wood & acoustic entrance nameplates (or IP65 waterproof Malaysian Nombor Rumah) plus bespoke housewarming handover gifts—produced in repeatable batches on dual-spindle 1325 CNCs.',
+    marginNote: '30% Bulk Volume Pricing (MOQ 25–500 Units) + Zero Design Fee Per Flat Number',
+    kpis: [
+      { label: 'Bulk Unit Discount', val: '30% Off Retail' },
+      { label: 'Flat Number Automation', val: 'CSV → Auto-DXF' },
+      { label: 'Corridor Upgrade Cost', val: 'S-Bulk' },
+      { label: 'Weather Rating (MY)', val: 'IP65 ASA / WPC' }
+    ],
+    packages: [
+      { name: '50-Unit Tower Entrance Nameplate Pack', desc: 'Standardized luxury backlit fluted teak + acoustic corridor nameplates; auto-generated from builder flat-number spreadsheet.', priceINR: 199500 },
+      { name: 'Show-Flat Masterpiece Bundle', desc: '3 Full Feature Walls (Foyer, Living Acoustic Wall, Pooja/Mihrab) engineered to sell premium units faster during site visits.', priceINR: 135000 },
+      { name: '100-Unit VIP Handover Key & Blessing Box', desc: 'Magnetic luxury gift box with engraved Thirukkural / Bismillah / Bless This Home mini backlit desk plaque.', priceINR: 109000 }
+    ],
+    heroSkus: ['N14', 'N02', 'N01', 'H02', 'I07', 'B16']
+  },
+  {
+    id: 'hospitality',
+    title: 'Hotels, Cafes, Clinics & Offices',
+    tag: 'Acoustic + Brand Architecture',
+    headline: 'Architectural Soundproofing Walls That Double as Iconic Brand Art',
+    pitch: 'Modern cafes, dental/wellness clinics, IT conference rooms (OMR/KL Sentral), and boutique hotels suffer from noisy glass-and-tile echo. Our 12mm PET acoustic felt + sculpted 3D wood & brass installations cut reverberation while turning lobbies into Instagram landmarks.',
+    marginNote: 'Custom Logo Integration Included • Installs Cleanly Overnight via French Cleats',
+    kpis: [
+      { label: 'Noise Absorption', val: 'NRC 0.75–0.85' },
+      { label: 'Commercial Rate', val: '₹550–₹950 / sq.ft' },
+      { label: 'Installation Downtime', val: '< 4 Hours' },
+      { label: 'LED Lifespan', val: '50,000 hrs COB' }
+    ],
+    packages: [
+      { name: 'Reception Acoustic Logo & Wave Wall (8×10 ft)', desc: 'Full acoustic felt + fluted walnut + backlit 3D mirror-gold company brand emblem & topographic/wave strata.', priceINR: 68000 },
+      { name: 'Boutique Cafe / Clinic Calm Trio', desc: '3 acoustic gallery panels (36×48") combining botanical/geometric wood reliefs with warm mood backlighting.', priceINR: 54000 },
+      { name: 'Executive Suite Thirukkural / Shan Shui Edition', desc: 'Statement 4×8 ft backlit 5-layer Shan Shui or Thirukkural leadership wall for CEO boardrooms.', priceINR: 48000 }
+    ],
+    heroSkus: ['B09', 'Z01', 'B10', 'B11', 'B12', 'B13']
+  },
+  {
+    id: 'cnc_partners',
+    title: 'CNC & Fabrication Shop Owners',
+    tag: 'Chennai Employer / KL 1325 Partners',
+    headline: 'Turn Idle CNC Spindle Hours Into High-Margin Luxury Orders — With Zero Designer Bottleneck',
+    pitch: 'Stop losing days waiting for CAD designers to redraw routine client requests. Our "Product in Between" software sends you verified, layer-separated, bed-nested .DXF and 3D .STL files sized specifically for your 6090 and 1325 routers—turning raw sheet cutting into steady, high-value work.',
+    marginNote: 'Zero Sales Effort • Ready-to-Cut Nested Files • Uses Up Scrap Offcuts Automatically',
+    kpis: [
+      { label: 'Designer Time Saved', val: '80% Automated' },
+      { label: 'Machine Beds Supported', val: '6090 & 1325 Dual' },
+      { label: 'Offcut Waste Recovery', val: '+18% Sheet Yield' },
+      { label: 'File Format', val: 'R12 DXF + 3D STL' }
+    ],
+    packages: [
+      { name: 'Idle-Hour Manufacturing Partnership (Chennai)', desc: 'We bring branded retail & architect orders + clean ready-to-cut nested files; shop earns guaranteed per-sheet / per-hour cutting revenue with zero designer cost.', priceINR: 0 },
+      { name: 'Malaysia Klang Valley 1325 Cut-Partner Program', desc: 'Receive digital nested 4×8 ft DXF packets for Malaysian Ruang Solat & Pooja walls; we supply 3D-printed & laser-cut luxury inserts.', priceINR: 0 },
+      { name: 'Zero-Designer Software Licensing (Phase 2 SaaS)', desc: 'White-label parametric nameplate, acoustic wall & sacred panel configurator for independent CNC shops.', priceINR: 9999 }
+    ],
+    heroSkus: ['H01', 'N01', 'I01', 'B14', 'B07', 'C08']
+  },
+  {
+    id: 'gifting',
+    title: 'Wedding, Festive & Corporate Gifting',
+    tag: 'Raya / Deepavali / CNY / Weddings',
+    headline: 'Heirloom-Grade Personalized Gifts People Actually Display on Their Walls',
+    pitch: 'Replace forgettable dry-fruit boxes and generic trophies with backlit sandstone-3D & brushed-gold keepsakes—personalized with couple names, family blessings, or executive Thirukkural quotes in magnetic luxury presentation boxes.',
+    marginNote: 'Custom Family / Company Personalization Automated • Fast 2× Bambu A1 + Laser Batching',
+    kpis: [
+      { label: 'Corporate Gift Range', val: 'XS-Bulk' },
+      { label: 'Wedding Hero Gift', val: 'S / M Tier' },
+      { label: 'Festive Coverage', val: '5 Major Festivals' },
+      { label: 'Lead Time (50 pcs)', val: '5–7 Days' }
+    ],
+    packages: [
+      { name: '50-Piece Corporate Executive Desk Clock & Kural Set', desc: 'Laser-engraved walnut + brushed gold brass clock & Thirukkural / company motto in foam-lined box.', priceINR: 62500 },
+      { name: '30-Piece Luxury Wedding / Griha Pravesh Keepsakes', desc: '3D-printed fuzzy-skin sandstone architectural night-lamps (Temple Arch / Mihrab / Cross / Lotus) with USB-C warm glow.', priceINR: 49500 },
+      { name: 'VIP Client Statement Gift (Custom Nameplate)', desc: '10 personalized backlit entrance nameplates for top real-estate or wealth-management clients.', priceINR: 44900 }
+    ],
+    heroSkus: ['B16', 'B17', 'B18', 'I16', 'C06', 'H04']
+  }
+];
+
+/* ============================================================================
+   2. THE 100-DESIGN MASTER CATALOG & AUTHENTIC WRITINGS VAULT
+   ============================================================================ */
+const COLLECTIONS = [
+  { id: 'ALL', label: 'All 100 Designs' },
+  { id: 'Hindu', label: 'Hindu Sacred (20)' },
+  { id: 'Islamic', label: 'Islamic Khat & Muqarnas (20)' },
+  { id: 'Christian', label: 'Christian Sanctuary (15)' },
+  { id: 'Chinese', label: 'Chinese Shan Shui (10)' },
+  { id: 'Nameplate', label: 'Luxury Nameplates (15)' },
+  { id: 'Commercial', label: 'Tamil, Acoustic & Corporate (20)' }
+];
+
+// Compact schema: [sku, col, title, archType, motif, paletteIdx, mult, machine, script, translit, meaning, room, craft]
+const RAW_DESIGNS = [
+  // --- HINDU SACRED & TEMPLE ARCHITECTURE (20) ---
+  ['H01','Hindu','Chola Gopuram Ganesha Sanctuary','gopuram','ganesha_mandala',0,1.55,'HYBRID','அன்பே சிவம்','Anbe Sivam (Tirumular)','Love itself is Divine — paired with 3D sandstone Chola Gopuram & antique-brass Ganesha','Grand Pooja Room','1325 CNC fluted teak + 12mm acoustic felt + Bambu A1 sandstone Gopuram + 3D brass Ganesha + dual COB LED'],
+  ['H02','Hindu','Sahasrara Lotus & Tamil Om Wall','circle','om_lotus',0,1.25,'CNC','ஓம்','Om (Tamil Pranava)','Primordial cosmic vibration framed in 16-petal brushed-gold lotus filigree & warm halo','Pooja / Living Room','1325 CNC circular teak ring + charcoal PET felt + brushed-gold cast acrylic + 2700K halo LED'],
+  ['H03','Hindu','Palani Murugan Vetrivel Sanctuary','gopuram','vel',0,1.40,'HYBRID','வெற்றிவேல் முருகனுக்கு அரோகரா','Vetrivel Muruganukku Arohara','Hail the Victorious Vel of Lord Murugan — hero Chennai & Malaysia Thaipusam wall','Pooja / Foyer','Fluted teak + laser peacock feather kerawang + 3D sculpted gold Vel + recessed cove LED'],
+  ['H04','Hindu','Om Saravana Bhava Peacock Arch','pointed','vel',4,1.35,'HYBRID','ஓம் சரவண பவ','Om Saravana Bhava','Sacred 6-syllable mantra of Lord Murugan inside emerald-charcoal acoustic arch','Home Temple / Malaysia','Emerald acoustic felt + laser feather border + mirror-gold Tamil calligraphy + LED diffuser'],
+  ['H05','Hindu','Cosmic Nataraja Ring of Fire','circle','mandala',1,1.45,'HYBRID','ஓம் நமசிவாய','Om Namah Shivaya','Salutations to Lord Shiva — sculpted bronze cosmic circle over obsidian acoustic backing','Villa Living / Pooja','Obsidian acoustic felt + fluted black walnut + 3D sandstone/bronze halo + gold Tamil/Sanskrit bar'],
+  ['H06','Hindu','Tirupati Balaji Shankh-Chakra Arch','gopuram','namam',0,1.40,'CNC','ஓம் நமோ நாராயணாய','Om Namo Narayanaya','Sacred Vaishnava invocation framed by sculpted Conch, Discus & Tirunamam in brass','Pooja Backdrop','1325 CNC Chola stepped arch + teak slats + 3D relief Shankh-Chakra-Namam + warm LED'],
+  ['H07','Hindu','Vakratunda Mahakaya Temple Medallion','circle','ganesha_mandala',3,1.30,'HYBRID','வக்ரதுண்ட மஹாகாய','Vakratunda Mahakaya','Opening Ganesha invocation removing all obstacles — sculpted travertine & gold medallion','Foyer / Entrance','Smoked walnut flutes + Bambu A1 sandstone circular relief + laser gold inscription'],
+  ['H08','Hindu','Mahalakshmi Golden Lotus Torana','gopuram','om_lotus',2,1.35,'HYBRID','ஸ்ரீ மஹாலக்ஷ்மி நமஹ','Sri Mahalakshmi Namaha','Blessing of grace, prosperity & auspiciousness on Carrara marble-acrylic arch','Pooja / Business','Carrara marble panel + laser lotus torana arch + brushed-gold lettering + warm halo'],
+  ['H09','Hindu','Sacred Sri Yantra 3D Geometric Relief','square','sriyantra',1,1.35,'A1_LASER','ஸ்ரீ சக்ரம் • ஓம்','Sri Chakram • Om','Precision 9-interlocking-triangle sacred geometry in multi-depth 3D brass & obsidian','Meditation / Study','Bambu A1 3D stepped Sri Yantra + charcoal acoustic backing + laser kerawang frame'],
+  ['H10','Hindu','Margazhi Kolam Filigree Foyer Panel','square','kolam',0,1.20,'HYBRID','சுபம் • வரவேற்கிறோம்','Shubham • Varaverkirom','Auspiciousness & warm Tamil welcome — intricate South Indian Kolam backlit screen','Entrance Foyer','CNC fluted teak + laser-cut Kolam filigree over backlit diffuser + brushed gold bar'],
+  ['H11','Hindu','Asato Ma Sadgamaya Lamp Niche','pointed','om_lotus',3,1.30,'HYBRID','அசதோ மா சத்கமய','Asato Ma Sadgamaya (Upanishad)','Lead us from darkness to light — designed specifically above a brass kuthuvilakku lamp','Foyer / Pooja Niche','Sandstone 3D arch niche + smoked walnut slats + warm 2700K indirect glow'],
+  ['H12','Hindu','Loka Samasta Peaceful Living Wall','wide','kolam',2,1.25,'CNC','லோக சமஸ்தா சுகினோ பவந்து','Loka Samasta Sukhino Bhavantu','May all beings everywhere be happy and free — serene wide living room acoustic centerpiece','Living Room','1325 CNC walnut flutes + Carrara panel + brushed-gold wide script + halo LED'],
+  ['H13','Hindu','Annapoorna Dining Abundance Plaque','wide','om_lotus',0,1.15,'A1_LASER','அன்னபூர்ணே சதாபூர்ணே','Annapoorne Sadapoorne','Sacred blessing of nourishment and abundance for luxury dining areas','Dining Room','Fluted teak panel + laser lotus border + mirror-gold Tamil/Sanskrit bar + slim LED'],
+  ['H14','Hindu','Devanagari Gayatri Sunburst Arch','circle','sunburst',3,1.45,'HYBRID','ॐ भूर्भुवः स्वः','Om Bhur Bhuvah Svah (Gayatri)','Radiating 24-ray carved golden sunburst honoring the sacred Gayatri Mantra','Pan-India Pooja Wall','1325 CNC sunburst radial grooves + Bambu A1 stone rim + brushed-gold Devanagari Om'],
+  ['H15','Hindu','Shubh Labh Twin Entrance Pillars','diptych','kolam',0,1.15,'A1_LASER','शुभ • लाभ','Shubh • Labh','Auspiciousness & Prosperity — tall architectural vertical twin panels flanking main doors','Main Door Flanks','Matched left/right fluted teak + charcoal felt + laser gold Kolam & Devanagari crest'],
+  ['H16','Hindu','Karpagambal Temple Pillar Diptych','diptych','gopuram_sym',4,1.35,'CNC','ஓம் சக்தி','Om Sakthi','Inspired by Mylapore temple architecture — twin sculpted temple pillars & sacred arch','Chennai Luxury Villa','Dual-spindle 1325 CNC 3D pillar relief + emerald acoustic backing + brass script'],
+  ['H17','Hindu','Shiva Trishul & Damaru Acoustic Wall','pointed','trishul',1,1.30,'HYBRID','हर हर महादेव','Har Har Mahadev','Bold sculptural bronze Trishul & crescent over matte obsidian soundproofing slats','Den / Pooja / Studio','Obsidian fluted acoustic panel + 3D-printed metallic bronze Trishul + glowing halo'],
+  ['H18','Hindu','Saraswati Veena Wisdom Sanctuary','circle','om_lotus',2,1.25,'HYBRID','ஓம் ஐம் சரஸ்வத்யை நமஹ','Om Aim Saraswatyai Namaha','Grace of arts, music & learning — sculpted lotus & Veena linework for study rooms','Home Library / Music','Carrara marble panel + walnut slats + laser gold Veena & lotus motif + LED'],
+  ['H19','Hindu','Radha Krishna Moonlit Bansuri Relief','circle','shanshui',4,1.35,'HYBRID','राधे कृष्ण','Radhe Krishna','Backlit glowing full moon with sculpted golden flute & peacock feather over acoustic felt','Bedroom / Living','Emerald acoustic felt + backlit travertine moon + laser peacock filigree + gold script'],
+  ['H20','Hindu','Navagraha Sacred Geometry Grid','grid','kolam',0,1.40,'HYBRID','ஓம் நவக்ரஹாய நமஹ','Om Navagrahaya Namaha','Nine-square Vastu architectural relief grid in walnut, sandstone & brushed brass','Vastu Pooja Wall','CNC 9-compartment coffered frame + Bambu A1 sandstone medallions + brass accents'],
+
+  // --- ISLAMIC MUQARNAS & KHAT HERITAGE (20) ---
+  ['I01','Islamic','Royal Muqarnas Bismillah Mihrab','mihrab','girih',1,1.55,'HYBRID','بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ','Bismillahirrahmanirrahim','In the Name of Allah, the Most Gracious, the Most Merciful — palace Muqarnas arch','Living / Ruang Solat','1325 walnut acoustic slats + Bambu A1 3D Muqarnas honeycomb rim + Nero marble + verified mirror-gold Khat'],
+  ['I02','Islamic','Carrara & Mirror-Gold Ayat Kursi','mihrab','girih',2,1.50,'HYBRID','آيَةُ الْكُرْسِيِّ','Ayat al-Kursi (Al-Baqarah 2:255)','The Verse of the Throne — verified circular calligraphic medallion inside marble arch','Grand Living Room','Carrara veined panel + laser-cut verified gold acrylic Khat + walnut flutes + 2700K cove LED'],
+  ['I03','Islamic','Acoustic Allah & Muhammad Diptych','diptych','girih',0,1.25,'HYBRID','اللَّهُ • مُحَمَّدٌ','Allah • Muhammad ﷺ','Next-level reimagination of the classic pair on fluted walnut, charcoal acoustic felt & halo glow','Living / Malaysia Raya','Dual-spindle CNC fluted frames + laser geometric kerawang + 3mm mirror-gold verified Khat'],
+  ['I04','Islamic','Nero Marquina Kalimah Shahadah Wall','wide','girih',1,1.35,'CNC','لَا إِلَٰهَ إِلَّا اللَّهُ','La ilaha illallah Muhammadur Rasulullah','Declaration of Faith — bold dramatic wide statement piece on dark marble & charcoal flutes','Main Living Feature','1325 CNC dark walnut slats + matte obsidian marble panel + bold 5mm raised mirror-gold/white acrylic'],
+  ['I05','Islamic','Surah An-Nur Divine Light Halo Arch','mihrab','sunburst',3,1.45,'HYBRID','اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ','Allahu Nurus-Samawati wal-Ard (24:35)','Allah is the Light of the heavens and the earth — engineered around radiant dual-zone LED','Ruang Solat / Villa','Bambu A1 sandstone stepped arch + translucent LED diffuser + laser gold Khat & star rays'],
+  ['I06','Islamic','Four Qul Quad-Arch Protection Gallery','quad','girih',4,1.50,'HYBRID','الأربع قل','4 Qul (Kafirun, Ikhlas, Falaq, Nas)','Four interlocking architectural pointed arches framed in emerald acoustic felt & gold','Grand Foyer / Hall','1325 CNC 4-arch frame + emerald acoustic core + laser-engraved verified gold panels + LED'],
+  ['I07','Islamic','MasyaAllah TabarakAllah Foyer Arch','pointed','girih',3,1.25,'A1_LASER','مَا شَاءَ اللَّهُ تَبَارَكَ اللَّهُ','MasyaAllah TabarakAllah','As Allah has willed; blessed be Allah — Malaysia & Chennai #1 home protection foyer centerpiece','Entrance Foyer','Malaysia Lab Hero: laser walnut kerawang + Bambu A1 sandstone arch + mirror-gold Khat + COB LED'],
+  ['I08','Islamic','Assalamualaikum Royal Entry Plaque','wide','girih',0,1.15,'A1_LASER','السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ','Assalamualaikum Warahmatullahi Wabarakatuh','Peace, mercy and blessings of Allah be upon you — floating fluted teak welcome panel','Entryway / Corridor','Fluted teak + charcoal felt + laser-cut brushed gold calligraphy + concealed halo light'],
+  ['I09','Islamic','Zikir Triptych Acoustic Panels','triptych','girih',1,1.35,'HYBRID','سُبْحَانَ اللَّهِ • الْحَمْدُ لِلَّهِ • اللَّهُ أَكْبَرُ','SubhanAllah • Alhamdulillah • Allahu Akbar','Three tall acoustic fluted panels bringing visual rhythm and room quietness','Living / Dining Wall','3× matched acoustic fluted panels + 3D beveled gold medallions + unified warm top LED'],
+  ['I10','Islamic','Surah Ar-Rahman 8-Fold Star Frame','square','girih',4,1.30,'A1_LASER','فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ','Fabi-ayyi ala-i Rabbikuma tukadhdhiban (55:13)','Which of the favors of your Lord will you deny? — intricate emerald & gold Girih star','Living / Gift','Emerald acoustic felt + laser 8-point star kerawang + Bambu A1 sandstone bezel + mirror gold'],
+  ['I11','Islamic','Ash-Sharh Ease After Hardship Relief','circle','girih',2,1.25,'HYBRID','إِنَّ مَعَ الْعُسْرِ يُسْرًا','Inna ma\'al usri yusra (94:6)','Verily, with hardship comes ease — serene Carrara marble circle with warm backlit ring','Bedroom / Office','Carrara circle + walnut fluted frame + brushed-gold verified Thuluth + 2700K halo'],
+  ['I12','Islamic','Rabbi Zidni Ilma Study & Library Wall','wide','kufi',1,1.20,'CNC','رَبِّ زِدْنِي عِلْمًا','Rabbi Zidni Ilma (Ta-Ha 20:114)','My Lord, increase me in knowledge — architectural square Kufi on acoustic panels','Home Office / Study','Obsidian acoustic felt + CNC geometric Kufi relief in brushed gold + warm edge glow'],
+  ['I13','Islamic','Wa Ma Tawfiqi Executive Office Wall','wide','girih',0,1.30,'HYBRID','وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ','Wa ma tawfiqi illa billah (Hud 11:88)','My success is only through Allah — luxury executive suite & business founder centerpiece','CEO Office / Clinic','Fluted dark walnut + charcoal acoustic backing + 5mm raised mirror-gold calligraphy'],
+  ['I14','Islamic','Baiti Jannati / Rumahku Syurgaku','pointed','girih',3,1.20,'A1_LASER','بَيْتِي جَنَّتِي • RUMAHKU SYURGAKU','Baiti Jannati — My Home, My Paradise','Beloved Malaysia & India housewarming masterpiece with modern sandstone arch','Living / Gift','Bambu A1 sandstone arch + laser walnut kerawang + mirror-gold dual-language script'],
+  ['I15','Islamic','Asmaul Husna 99-Tile Architectural Grid','grid','kufi',1,1.55,'HYBRID','أَسْمَاءُ اللَّهِ الْحُسْنَى','Asmaul Husna (99 Names of Allah)','Monumental coffered gallery grid centered on glowing Allah medallion surrounded by 99 names','Grand Hall / Surau','1325 CNC coffered outer frame + precision laser-engraved brushed brass 99-tile matrix + LED'],
+  ['I16','Islamic','Barakallahu Lakuma Wedding Keepsake','circle','girih',2,1.20,'A1_LASER','بَارَكَ اللَّهُ لَكُمَا','Barakallahu Lakuma','May Allah bless you both — bespoke bridal gift personalized with couple names & Nikah date','Wedding Gift','Carrara & gold circle + laser floral arabesque + magnetic presentation gift box'],
+  ['I17','Islamic','Hasbunallah Architectural Kufi Art','square','kufi',1,1.25,'CNC','حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ','Hasbunallahu wa ni\'mal wakeel','Allah is sufficient for us — bold CNC-routable geometric square Kufi in stepped 3D gold','Modern Condo Living','6090/1325 CNC bold geometric Kufi layers + charcoal acoustic felt + concealed LED'],
+  ['I18','Islamic','Rabbana Atina Sandstone Arch','mihrab','girih',3,1.30,'A1_LASER','رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً','Rabbana Atina fid-dunya hasanah','Dua for goodness in this world and the hereafter — warm travertine & walnut sanctuary','Prayer Corner','Bambu A1 fuzzy-skin travertine arch + walnut slats + verified gold Khat + LED diffuser'],
+  ['I19','Islamic','Al-Baqarah Patience Acoustic Panel','wide','kufi',4,1.25,'CNC','إِنَّ اللَّهَ مَعَ الصَّابِرِينَ','Innallaha ma\'as-sabirin (2:153)','Indeed, Allah is with the patient — sound-absorbing calm panel for modern homes','Living / Study','Emerald PET acoustic felt + fluted walnut + brushed brass script + shadow-gap frame'],
+  ['I20','Islamic','Alhambra 12-Fold Girih Ruang Solat','mihrab','girih',0,1.55,'HYBRID','الْحَمْدُ لِلَّهِ عَلَى كُلِّ حَالٍ','Alhamdulillah ala kulli hal','Full floor-to-ceiling Malaysia Ruang Solat prayer wall with Qibla focal lighting','Ruang Solat / Surau','1325 CNC fluted acoustic wall + laser Alhambra lattice + 3D sandstone arch + dual LED'],
+
+  // --- CHRISTIAN CATHEDRAL & SCRIPTURE SANCTUARY (15) ---
+  ['C01','Christian','Cathedral Ribbed Arch & Olive Cross','cathedral','cross_olive',3,1.55,'HYBRID','AS FOR ME AND MY HOUSE, WE WILL SERVE THE LORD','Joshua 24:15','Sculpted gothic-modern sandstone cathedral ribs, 3D brass olive Cross & glowing stone ledger','Grand Living / Prayer','1325 walnut flutes + Bambu A1 ribbed sandstone arch + 3D brass Cross + laser olive vines + dual LED'],
+  ['C02','Christian','Tamil Joshua 24:15 Family Covenant','cathedral','cross_olive',0,1.40,'HYBRID','நானும் என் வீட்டாரும் கர்த்தரையே சேவிப்போம்','Joshua 24:15 (Tamil CSI/RC)','Beloved Chennai & Malaysia Tamil Christian household covenant on fluted teak & brass','Chennai / MY Living','Fluted teak + charcoal acoustic backing + stepped brass Cross + raised gold Tamil scripture'],
+  ['C03','Christian','Shepherd\'s Peace Fluted Walnut Arch','circle','cross_step',3,1.30,'HYBRID','THE LORD IS MY SHEPHERD — PSALM 23:1','Psalm 23:1','Stepped brushed-brass Cross over backlit travertine disc and warm walnut acoustic slats','Living / Bedroom','CNC walnut fluted frame + travertine disc + Bambu A1 diffuser halo + laser serif brass text'],
+  ['C04','Christian','Tamil Psalm 23 Sanctuary Medallion','circle','cross_step',2,1.30,'HYBRID','கர்த்தர் என் மேய்ப்பராய் இருக்கிறார்','Psalm 23:1 (Tamil)','The Lord is my shepherd — timeless Carrara marble & warm walnut Tamil scripture wall','Tamil Christian Home','Carrara marble circle + walnut acoustic frame + raised gold Tamil verse & Cross'],
+  ['C05','Christian','Aaronic Halo Blessing Wall','cathedral','sunburst',2,1.40,'HYBRID','THE LORD BLESS YOU AND KEEP YOU','Numbers 6:24–26 (Aaronic Blessing)','Make His face shine upon you — radiating golden sunburst rays illuminated by warm 2700K LED','Foyer / Living Room','CNC sunburst arch + Carrara stone backing + brushed-gold lettering + dual LED halo'],
+  ['C06','Christian','Love Never Fails Wedding Diptych','diptych','olive',2,1.25,'A1_LASER','LOVE IS PATIENT, LOVE IS KIND — 1 COR 13','1 Corinthians 13:4–8','Twin Carrara & walnut panels entwined with golden olive branches — ultimate Christian wedding gift','Master Bedroom / Gift','Laser olive filigree + walnut floating frames + personalized couple names & date'],
+  ['C07','Christian','Coming & Going Foyer Blessing','wide','cross_step',0,1.20,'A1_LASER','WATCH OVER YOUR COMING AND GOING','Psalm 121:8','The Lord will watch over your coming and going both now and forevermore — entryway signature','Entrance Foyer','Fluted teak + charcoal acoustic panel + stepped brass Cross + warm backlit halo'],
+  ['C08','Christian','Acoustic Stillness Meditation Panel','wide','wave',1,1.25,'CNC','BE STILL, AND KNOW THAT I AM GOD','Psalm 46:10','Literally engineered with 12mm acoustic soundproofing felt for quiet prayer & study spaces','Prayer / Study Room','Obsidian PET acoustic felt + CNC sculpted sound-wave wood slats + satin gold serif text'],
+  ['C09','Christian','Light of the World Backlit Cathedral','cathedral','sunburst',1,1.45,'HYBRID','I AM THE LIGHT OF THE WORLD — JOHN 8:12','John 8:12','Dramatic obsidian-and-gold recessed cathedral window radiating concealed COB halo light','Feature Wall / Chapel','1325 dark walnut flutes + Bambu A1 stepped light-channel arch + mirror-gold sunburst'],
+  ['C10','Christian','Architectural Last Supper 2.5D Relief','wide','cathedral_relief',3,1.50,'HYBRID','DO THIS IN REMEMBRANCE OF ME','Luke 22:19 (The Last Supper)','Modern museum-grade layered architectural silhouette & 3D sandstone relief—never tacky plastic','Dining Room Feature','1325 CNC 3D wood/sandstone layered relief + smoked walnut frame + recessed warm cove light'],
+  ['C11','Christian','Isaiah 41:10 Fear Not Sunburst Frame','circle','sunburst',0,1.25,'A1_LASER','FEAR NOT, FOR I AM WITH YOU — ISA 41:10','Isaiah 41:10','Strength and reassurance framed inside radial carved teak slats and golden halo ring','Bedroom / Office','Laser radial sunburst + Bambu A1 translucent halo ring + brushed-gold lettering'],
+  ['C12','Christian','Jeremiah 29:11 Plans to Prosper','pointed','olive',4,1.25,'A1_LASER','PLANS TO PROSPER YOU — JEREMIAH 29:11','Jeremiah 29:11','Hope and future framed in royal emerald acoustic felt, walnut arch & fine olive branches','Youth / Office / Gift','Emerald acoustic backing + laser olive arch + mirror-gold typography + warm LED'],
+  ['C13','Christian','Psalm 91 Shelter of the Most High','cathedral','cross_olive',3,1.35,'HYBRID','IN THE SHADOW OF THE ALMIGHTY — PS 91','Psalm 91:1–2','Deep recessed sanctuary arch symbolizing shelter and protection for family homes','Living / Hallway','CNC walnut slats + Bambu A1 sandstone stepped niche + sculpted brass Cross + COB LED'],
+  ['C14','Christian','Workplace Excellence Corporate Panel','wide','cross_step',1,1.25,'CNC','WORK AT IT WITH ALL YOUR HEART — COL 3:23','Colossians 3:23','Refined understated executive wall for Christian-owned clinics, schools & businesses','Office / Clinic','Obsidian acoustic slats + subtle stepped brass Cross + precision gold serif lettering'],
+  ['C15','Christian','Ascending Dove & Olive Peace Arch','circle','olive',2,1.25,'A1_LASER','PEACE TO ALL WHO ENTER HERE','Traditional House Blessing','Sculpted 3D alabaster dove ascending inside glowing Carrara & walnut wreath','Foyer / Housewarming','Bambu A1 3D alabaster-matte dove + laser olive branches + warm backlit halo'],
+
+  // --- CHINESE SHAN SHUI & QUIET-LUXURY PROSPERITY (10) ---
+  ['Z01','Chinese','Five-Peak Shan Shui Full-Moon Wall','shanshui','shanshui',3,1.55,'HYBRID','家和万事兴','Jiā hé wàn shì xīng','Harmony in the family brings prosperity in all endeavors — 5-layer carved mountain & backlit moon','Villa Living / Hotel','1325 CNC 5-layer walnut & travertine topographic mountains + brushed-brass ridges + glowing moon + acoustic felt'],
+  ['Z02','Chinese','Stillness & Vision Acoustic Study','shanshui','shanshui',1,1.40,'HYBRID','宁静致远','Níng jìng zhì yuǎn','Stillness and serenity lead to far-reaching vision — sound-absorbing executive study backdrop','CEO Study / Library','Obsidian acoustic felt + 3-layer smoked walnut peaks + champagne-gold mist ripples + LED'],
+  ['Z03','Chinese','Great Virtue Executive Boardroom','wide','cloud',0,1.35,'CNC','厚德载物','Hòu dé zǎi wù (I Ching)','Great virtue sustains all things — sculptural fluted teak & brushed-brass auspicious clouds','Boardroom / Boss Office','1325 fluted teak + charcoal felt + bold 5mm brushed-brass calligraphy + recessed LED'],
+  ['Z04','Chinese','Eastern Auspicious Mist Foyer Arch','circle','cloud',4,1.35,'HYBRID','紫气东来','Zǐ qì dōng lái','Auspicious energy arrives from the East — backlit travertine sun over emerald acoustic clouds','Grand Entrance Foyer','Emerald acoustic felt + Bambu A1 3D cloud reliefs + backlit travertine disc + mirror gold'],
+  ['Z05','Chinese','High Mountains Long Rivers Backdrop','shanshui','shanshui',0,1.50,'CNC','山高水长','Shān gāo shuǐ cháng','High mountains and enduring rivers (Kao Shan 靠山 backing behind sofa or executive desk)','Sofa / Desk Backing','Full 4×8 ft CNC layered mountain-water wall + brass river inlays + dual-zone COB LED'],
+  ['Z06','Chinese','Sculpted 3D Imperial Fu Medallion','square','fu',1,1.25,'A1_LASER','福','Fú (Blessing & Good Fortune)','Quiet-luxury modern CNY & year-round centerpiece in 3D beveled silk-gold & obsidian','Foyer / CNY Gift','Bambu A1 3D sculpted octagonal bezel + laser geometric lattice + mirror-gold Fu + halo LED'],
+  ['Z07','Chinese','Taoist Water-Ripple Acoustic Wall','wide','wave',2,1.35,'CNC','上善若水','Shàng shàn ruò shuǐ (Lao Tzu)','The highest good is like water — CNC-carved flowing acoustic ripples on Carrara & walnut','Spa / Modern Condo','1325 CNC 3D flowing wave grooves + Carrara marble core + brushed-gold brushwork'],
+  ['Z08','Chinese','Modern Boss Prosperity Walnut Relief','wide','cloud',3,1.35,'HYBRID','生意兴隆 • 财源广进','Shēngyì xīnglóng • Cáiyuán guǎngjìn','Flourishing business & abundant wealth — elevated from red plastic to quiet-luxury walnut & brass','Shop / Office / MY','Smoked walnut acoustic slats + laser gold geometric cloud border + bold brass characters'],
+  ['Z09','Chinese','Modern Condo Peace & Joy Moon Panel','circle','shanshui',2,1.20,'A1_LASER','平安喜乐','Píng ān xǐ lè','Peace, safety, and joy — minimalist backlit moon & golden bamboo for young KL/Penang condos','Condo Living / Gift','Malaysia Lab Hero: laser bamboo silhouette + Bambu A1 frosted moon diffuser + warm LED'],
+  ['Z10','Chinese','Hundred Rivers Hotel Lobby Wall','shanshui','shanshui',1,1.60,'HYBRID','海纳百川','Hǎi nà bǎi chuān','The ocean welcomes a hundred rivers — monumental multi-panel hospitality & corporate feature','Hotel / HQ Lobby','Modular 6×8 ft+ 1325 CNC acoustic & carved walnut strata + layered brass waves + warm cove LED'],
+
+  // --- LUXURY ENTRANCE NAMEPLATES & NOMBOR RUMAH (15) ---
+  ['N01','Nameplate','Fluted Teak & Kolam Residence Plate','nameplate','kolam',0,1.10,'CNC','42B • SUNDARAM RESIDENCE','Chennai Flat / Villa Hero','Split fluted teak & matte charcoal acoustic panel with Kolam lotus & warm 2700K halo glow','Apartment / Villa Door','6090/1325 CNC fluted teak + charcoal backing + 3mm brushed-gold letters + halo LED'],
+  ['N02','Nameplate','Malaysia IP65 Outdoor Setia Gate Plaque','nameplate_v','none',1,1.15,'A1_LASER','NO. 28 • SETIA RESIDENCE','Malaysia Landed Gate Hero','Weatherproof 3D-printed ASA/PETG chamfered housing + glowing perimeter diffuser + WPC flutes','Outdoor Gate Pillar','Malaysia Lab Hero: Bambu A1 waterproof ASA housing + translucent diffuser + laser mirror-gold'],
+  ['N03','Nameplate','Minimalist Ganesha Backlit Flat Plate','nameplate','ganesha_mandala',0,1.15,'CNC','A-1204 • THE KRISHNANS','Hindu Apartment Entrance','Refined minimalist brass Ganesha emblem paired with modern serif flat number & halo light','Chennai Condo Door','6090 CNC fluted HDHMR + brushed-gold cast acrylic + 0.4mm alignment grooves + COB LED'],
+  ['N04','Nameplate','Bismillah & Arabesque Villa Gate Sign','nameplate','girih',4,1.20,'A1_LASER','NO. 16 • VILLA AR-RAHMAN','Islamic Landed Home Gate','Subtle Bismillah crest with laser arabesque side strip & IP65 glowing gold house numbers','Malaysia / Chennai Villa','IP65 WPC/ACP base + Bambu A1 rear waterproof box + laser mirror-gold Khat & numbers'],
+  ['N05','Nameplate','Stepped Brass Cross Family Entrance','nameplate','cross_step',3,1.15,'HYBRID','7C • THOMAS & FAMILY','Christian Home Entrance','Smoked walnut slats + travertine right panel + stepped brass Cross & glowing warm perimeter','Apartment / Villa Door','Fluted walnut + sandstone panel + 3D stepped Cross + brushed-gold serif lettering'],
+  ['N06','Nameplate','Murugan Vel & Teak Pillar Nameplate','nameplate_v','vel',0,1.15,'HYBRID','PLOT 9 • SENTHIL ILLAM','Tamil Villa Gate Pillar','Tall vertical pillar format with sculpted golden Vel, fluted teak & glowing flat/plot number','Villa Gate Pillar','CNC fluted teak + brushed-gold Vel & Tamil/English lettering + IP65 12V LED'],
+  ['N07','Nameplate','Auspicious Cloud Modern House Number','nameplate','cloud',1,1.15,'A1_LASER','NO. 88 • TAN RESIDENCE','Malaysian Chinese Gate','Crisp prosperous high-contrast serif numbers with subtle champagne-gold cloud bar & night glow','Malaysia Landed Gate','Bambu A1 matte-black ASA housing + frosted LED rim + laser brushed-gold numbers'],
+  ['N08','Nameplate','Carrara Marble & Floating Brass Sign','nameplate','none',2,1.25,'CNC','14 • BOAT CLUB ROAD','Ultra-Luxury Bungalow','Pure architectural Carrara marble-acrylic monolith floating on dark walnut with halo backlighting','Bungalow / Penthouse','Carrara panel + 5mm solid-look brushed brass acrylic + concealed brass standoffs + COB LED'],
+  ['N09','Nameplate','Double-Height Vertical Condo Plate','nameplate_v','kolam',1,1.10,'CNC','PH-02 • ANANYA & ARJUN','Modern High-Rise Door','Sleek vertical obsidian acoustic & walnut strip tailored for narrow modern condo door jambs','High-Rise Corridor','6090 CNC slim vertical profile + mirror-gold acrylic + USB-C rechargeable or 12V LED'],
+  ['N10','Nameplate','Bilingual Tamil & English Illam Plaque','nameplate','om_lotus',0,1.15,'HYBRID','இல்லம் 24 • RAGHAVAN ILLAM','Proud Tamil Heritage Home','Graceful Tamil calligraphy paired with clean English surname on warm teak & charcoal felt','Chennai / TN Residence','CNC fluted teak + laser crisp Tamil & English brushed-gold lettering + warm halo'],
+  ['N11','Nameplate','Circular Halo Travertine Door Sign','circle','none',3,1.20,'A1_LASER','SUITE 09 • ALWARPET','Boutique Studio / Home','Architectural round 3D-printed travertine-textured disc with glowing rim & bold brass numeral','Boutique Flat / Studio','Bambu A1 fuzzy-skin sandstone disc + translucent diffuser ring + laser mirror-gold'],
+  ['N12','Nameplate','Dusk-to-Dawn Sensor Malaysia Gate Box','nameplate','none',1,1.25,'A1_LASER','NO. 3A • JALAN DAMANSARA','Smart Auto-Glow Gate Sign','Built-in twilight photocell automatically switches warm 2700K LED on at 7 PM every evening','Malaysia Landed Home','Bambu A1 IP65 PETG enclosure + photocell 12V driver + walnut WPC + laser mirror-gold'],
+  ['N13','Nameplate','Curved Arch Sandstone & Walnut Plate','pointed','kolam',3,1.20,'HYBRID','VILLA 11 • ECR PALMS','Coastal Luxury Villa','Soft architectural arch echoing Mediterranean/coastal villas with anti-salt WPC & cast acrylic','ECR / Penang Coastal','Moisture-proof WPC flutes + sandstone arch + cast brushed-gold acrylic + IP65 LED'],
+  ['N14','Nameplate','Builder Tower Bulk Corridor Standard','nameplate','none',0,0.95,'CNC','TOWER B • UNIT 1408','Developer Bulk (50–500 u)','Engineered for CSV-to-DXF batch automation: cut 8 units per 1325 sheet with zero designer work','Gated Community Bulk','1325 CNC batch nesting (8-up per sheet) + standardized alignment pocket + fast snap mount'],
+  ['N15','Nameplate','Doctor / Advocate / Architect Sign','nameplate','none',1,1.15,'CNC','DR. K. MEENAKSHI, MD • CLINIC','Professional Chambers','Authoritative obsidian & fluted walnut architectural plaque with crisp brushed-brass credentials','Clinic / Law / Studio','6090 CNC fluted walnut + matte obsidian panel + razor-sharp laser brass typography'],
+
+  // --- TAMIL HERITAGE, COMMERCIAL ACOUSTIC & CORPORATE LUXURY (20) ---
+  ['B01','Commercial','Thirukkural 1 — Eternal Origin Wall','wide','kolam',0,1.35,'HYBRID','அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு','Thirukkural — Kural 1','As "A" is first of all letters, the Eternal Creator is first in the world — iconic Tamil heirloom','Living / University','1325 fluted teak + charcoal acoustic felt + laser-cut crisp Tamil gold script + warm LED'],
+  ['B02','Commercial','Thirukkural 611 — CEO Ambition Wall','wide','wave',1,1.35,'HYBRID','உள்ளுவ தெல்லாம் உயர்வுள்ளல்','Thirukkural — Kural 611','Think always of lofty greatness — ultimate Chennai founder, CEO & OMR executive wall art','CEO Office / Boardroom','Obsidian acoustic slats + carved rising-wave brass ridge + mirror-gold Tamil + English subtitle'],
+  ['B03','Commercial','Thirukkural 391 — Wisdom & Study','pointed','om_lotus',3,1.25,'A1_LASER','கற்க கசடறக் கற்பவை','Thirukkural — Kural 391','Learn thoroughly what ought to be learned and live by it — study rooms, schools & academies','Study / Library / School','Smoked walnut + Bambu A1 sandstone arch + laser Tamil & English gold engraving + halo LED'],
+  ['B04','Commercial','Thirukkural 45 — Love & Virtue Home','circle','kolam',2,1.25,'A1_LASER','அன்பும் அறனும் உடைத்தாயின் இல்வாழ்க்கை','Thirukkural — Kural 45','If home life holds love and virtue, that is its true grace — premier Tamil wedding/housewarming gift','Wedding / Foyer Gift','Carrara circle + laser Kolam border + brushed-gold Tamil couplet + luxury gift box'],
+  ['B05','Commercial','Thirukkural 595 — Rising Lotus Spirit','circle','om_lotus',4,1.30,'HYBRID','வெள்ளத் தனைய மலர்நீட்டம்','Thirukkural — Kural 595','As deep as the water, so tall the lotus; as high one\'s spirit, so great one\'s rise','Executive / NRI Gift','Emerald acoustic felt + sculpted 3D lotus medallion + gold Tamil couplet + warm halo'],
+  ['B06','Commercial','Purananuru 192 — Global Kinship Wall','wide','wave',0,1.35,'HYBRID','யாதும் ஊரே யாவரும் கேளிர்','Yaadhum Oore Yaavarum Kelir','Every town is my hometown, all people are my kin — world-famous Sangam verse for global Indians','NRI / Corporate Lobby','Fluted teak + acoustic felt + subtle globe/wave brass inlay + raised gold Tamil & English'],
+  ['B07','Commercial','Chennai Marina 3D Topographic Map','wide','topo',1,1.40,'CNC','CHENNAI • 13.0827° N, 80.2707° E','Chennai Architectural Map','Multi-layer CNC-carved coastline, Marina Beach, Adyar River & brass major arteries with LED sea glow','Chennai Office / NRI','1325 CNC 4-layer walnut & obsidian bathymetry + laser brass road overlay + warm edge LED'],
+  ['B08','Commercial','Kuala Lumpur Skyline & Valley Relief','wide','topo',1,1.40,'HYBRID','KUALA LUMPUR • 3.1390° N','KL Architectural Relief','Layered 3D acoustic skyline featuring Petronas/Merdeka silhouettes in brushed brass & warm backlight','KL Office / Condo','Obsidian acoustic felt + fluted walnut + laser brass skyline + Bambu A1 3D towers + COB LED'],
+  ['B09','Commercial','Corporate Lobby Acoustic Brand Wall','wide','brand',1,1.50,'CNC','YOUR COMPANY LOGO • EST. 2026','B2B Reception Hero','Full sound-absorbing reception feature wall with custom 3D backlit acrylic company logo & flutes','IT Park / HQ Lobby','1325 full-sheet PET acoustic felt + fluted wood slats + custom CNC/laser backlit 3D brand logo'],
+  ['B10','Commercial','Hotel Reception Fluted Gold Wave','shanshui','wave',3,1.55,'CNC','THE GRAND SANCTUARY','Hospitality Feature Wall','Parametric rippling CNC wood waves with recessed champagne-gold cove lighting for hotel check-in','Boutique Hotel Lobby','1325 CNC parametric wave slats + 12mm acoustic core + dual-zone 2700K architectural LED'],
+  ['B11','Commercial','Specialty Cafe Acoustic Wave Feature','wide','wave',0,1.30,'CNC','ROASTED WITH CRAFT','Cafe Soundproofing Art','Cuts coffee-shop clatter and echo while creating a signature backlit photo wall behind seating','Cafe / Restaurant','Warm teak slats + charcoal PET felt + sculpted aroma-wave gold accents + warm glow'],
+  ['B12','Commercial','Wellness & Dental Clinic Calm Panel','triptych','olive',2,1.30,'HYBRID','CALM • CARE • PRECISION','Healthcare Acoustic Art','Serene Carrara, sand acoustic felt & botanical olive relief lowering patient anxiety and echo','Clinic / Hospital','3× acoustic Carrara-and-walnut triptych panels + laser botanical brass inlays + soft 2700K LED'],
+  ['B13','Commercial','Boardroom Parametric Sound Baffle','wide','kufi',1,1.40,'CNC','QUIET LEADERSHIP SERIES','Executive Acoustics','Architectural geometric CNC acoustic diffuser tiles designed for crystal-clear Zoom/conference calls','Conference Room','1325 CNC 3D geometric acoustic felt & walnut baffles + hidden French cleat modular rail'],
+  ['B14','Commercial','Home Theater Acoustic Diffuser Wall','grid','kufi',1,1.45,'CNC','CINEMA ACOUSTIC ARCHITECTURE','Luxury AV / Home Cinema','Tuned geometric 2.5D skyline/fluted acoustic modules with subtle dimmable cinema cove glow','Home Theater','1325 CNC deep acoustic felt + matte-black walnut diffusers + dimmable warm 2700K strip'],
+  ['B15','Commercial','Podcast & Creator Studio Hex-Flute','grid','kolam',4,1.25,'HYBRID','ON AIR • STUDIO ACOUSTICS','Creator & YouTube Backdrop','Modular interlocking acoustic wood-and-felt wall panels with custom backlit studio monogram','Podcast / YouTube','CNC acoustic hex-flute tiles + Bambu A1 snap-fit mounts + custom glowing channel logo'],
+  ['B16','Commercial','Luxury Griha Pravesh / Wedding Box','square','kolam',0,1.05,'A1_LASER','BLESSINGS FOR YOUR NEW HOME','B2B Bulk Gift Box','Magnetic walnut-toned gift box housing a custom mini backlit plaque in any faith or couple name','Wedding / Builder Gift','Laser wood & mirror-gold plaque + Bambu A1 snap stand + USB-C warm LED + rigid gift box'],
+  ['B17','Commercial','Executive Thirukkural & Brass Clock','square','kolam',0,1.00,'A1_LASER','TIME & EXCELLENCE • AWARD','Offcut Corporate Award','Turns leftover walnut & acrylic offcuts into RM 119 / ₹1,999 luxury executive desk clocks','Corporate Awards / Offcut','6090 CNC / Laser offcut recovery + silent sweep brass clock insert + custom company engraving'],
+  ['B18','Commercial','Bambu A1 Sandstone Night-Lamp','pointed','girih',3,0.95,'A1_LASER','SANCTUARY DESK EDITION','100% Bambu A1 Cash Cow','Unattended overnight print: fuzzy-skin travertine arch + translucent diffuser + laser gold emblem','Bedside / Gift / Shopee','2× Bambu A1 batch production (fuzzy skin sandstone + translucent diffuser) + 5V USB-C COB LED'],
+  ['B19','Commercial','Salon & Spa Backlit Arch Mirror','pointed','olive',2,1.35,'CNC','ATELIER WELLNESS','Commercial Interior','Full-height fluted walnut & sandstone backlit halo frame surrounding frameless luxury mirror','Salon / Spa / Dressing','1325 CNC recessed mirror & 8mm COB LED channel + brushed brass botanical trim'],
+  ['B20','Commercial','University & Alumni Hall of Honor','wide','brand',0,1.45,'HYBRID','INSPIRING GENERATIONS','Institutional Recognition','Modular magnetic-tile donor & alumni recognition wall allowing easy annual brass plate additions','College / Institution','1325 fluted teak acoustic backing + Bambu A1 magnetic tile rails + laser-engraved brass plates']
+];
+
+const DESIGNS = RAW_DESIGNS.map((r, idx) => ({
+  index: idx + 1,
+  sku: 'AT-' + r[0],
+  shortCode: r[0],
+  collection: r[1],
+  title: r[2],
+  arch: r[3],
+  motif: r[4],
+  paletteIdx: r[5],
+  mult: r[6],
+  machine: r[7],
+  script: r[8],
+  translit: r[9],
+  meaning: r[10],
+  room: r[11],
+  craft: r[12]
+}));
+
+/* ============================================================================
+   3. GLOBAL STATE
+   ============================================================================ */
+let state = {
+  currency: 'INR',
+  activeTab: 'pitch',
+  activeAudience: 'architects',
+  activeCollection: 'ALL',
+  globalLED: true,
+  modalDesign: null,
+  modalPaletteIdx: 0,
+  modalLED: true,
+  fileDesignIdx: 0,
+  mode3d: 'solid',
+  rotX: 0.35,
+  rotY: -0.45,
+  zoom3d: 1.0,
+  cart: []
+};
+
+function fmtPrice(inrVal) {
+  return CURRENCIES[state.currency].fmt(inrVal);
+}
+
+function getDesignPricing(design, sizeCode) {
+  const s = SIZES[sizeCode];
+  const cost = Math.round(s.costINR * (0.85 + 0.15 * design.mult));
+  const sell = Math.round((s.sellINR * design.mult) / 50) * 50 - 1;
+  const trade = Math.round((sell * 0.80) / 50) * 50;
+  const bulk = Math.round((sell * 0.70) / 50) * 50;
+  const profit = sell - cost;
+  const margin = Math.round((profit / sell) * 100);
+  return { cost, sell, trade, bulk, profit, margin };
+}
+
+function setCurrency(cur) {
+  state.currency = cur;
+  document.querySelectorAll('.cur-btn').forEach(b => {
+    const active = b.dataset.cur === cur;
+    b.className = active
+      ? 'cur-btn px-3 py-1.5 rounded-md font-semibold transition bg-[var(--primary)] text-[var(--primary-foreground)]'
+      : 'cur-btn px-3 py-1.5 rounded-md font-semibold transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+  });
+  renderAudienceDetail();
+  renderCatalog();
+  renderFileTab();
+  renderPricingTab();
+  renderQuoteTab();
+  if (state.modalDesign) updateModalSizeBox();
+}
+
+function switchTab(tab) {
+  state.activeTab = tab;
+  ['pitch', 'catalog', 'files', 'pricing', 'anatomy', 'quote'].forEach(t => {
+    document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+    const btn = document.getElementById('tab-' + t);
+    if (btn) btn.setAttribute('data-active', t === tab ? 'true' : 'false');
+  });
+  if (tab === 'files') {
+    setTimeout(() => { resize3dCanvas(); draw3dScene(); }, 30);
+  }
+}
+
+/* ============================================================================
+   4. INTRICATE PALACE-GRADE PROCEDURAL SVG ARCHITECTURAL RENDERER
+   ============================================================================ */
+function escXml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function buildDesignSVG(design, paletteIdx, ledOn, uidPrefix) {
+  const p = PALETTES[paletteIdx !== undefined ? paletteIdx : design.paletteIdx];
+  const uid = uidPrefix + '_' + design.shortCode;
+  const W = 400, H = 260;
+
+  // Vertical fluted slats background
+  let flutes = '';
+  for (let x = 14; x < W - 14; x += 9) {
+    flutes += `<rect x="${x}" y="12" width="5" height="${H - 24}" fill="${p.wood}" opacity="0.88"/>`
+            + `<rect x="${x + 5}" y="12" width="2" height="${H - 24}" fill="${p.woodDark}" opacity="0.9"/>`;
+  }
+
+  // Acoustic core rectangle behind arch/center
+  const coreX = design.arch === 'wide' || design.arch === 'nameplate' || design.arch === 'shanshui' ? 28 : 88;
+  const coreW = W - coreX * 2;
+
+  // Glow filter
+  const glowStyle = ledOn ? `filter="url(#glow_${uid})"` : '';
+  const haloOpacity = ledOn ? '0.88' : '0.12';
+
+  // Architectural Frame Geometry
+  let archSvg = '';
+  if (design.arch === 'gopuram') {
+    archSvg = `
+      <rect x="82" y="14" width="236" height="232" fill="${p.acoustic}"/>
+      <!-- Multi-tiered Chola Gopuram Stepped Sandstone Relief -->
+      <polygon points="145,28 255,28 265,48 135,48" fill="${p.stone}" stroke="${p.gold}" stroke-width="1"/>
+      <polygon points="122,48 278,48 288,70 112,70" fill="${p.stone}" stroke="${p.gold}" stroke-width="1"/>
+      <polygon points="102,70 298,70 306,94 94,94" fill="${p.stone}" stroke="${p.gold}" stroke-width="1.2"/>
+      ${ledOn ? `<line x1="138" y1="48" x2="262" y2="48" stroke="${p.led}" stroke-width="4" ${glowStyle}/>
+                 <line x1="115" y1="70" x2="285" y2="70" stroke="${p.led}" stroke-width="4" ${glowStyle}/>` : ''}
+      <!-- Carved Temple Pillars & Inner Arch -->
+      <rect x="96" y="94" width="24" height="146" fill="${p.stone}" stroke="${p.woodDark}" stroke-width="1"/>
+      <rect x="280" y="94" width="24" height="146" fill="${p.stone}" stroke="${p.woodDark}" stroke-width="1"/>
+      <path d="M 122 240 L 122 142 Q 122 92 200 84 Q 278 92 278 142 L 278 240 Z" fill="${p.acoustic}" stroke="${p.gold}" stroke-width="2.5"/>
+      <path d="M 128 236 L 128 144 Q 128 98 200 92 Q 272 98 272 144 L 272 236" fill="none" stroke="${p.led}" stroke-width="${ledOn ? 3.5 : 1}" opacity="${haloOpacity}" ${glowStyle}/>
+    `;
+  } else if (design.arch === 'mihrab') {
+    // Laser Kerawang lattice around Muqarnas pointed arch
+    let lattice = '';
+    for (let lx = 84; lx <= 306; lx += 18) {
+      for (let ly = 20; ly <= 230; ly += 18) {
+        lattice += `<polygon points="${lx},${ly-6} ${lx+6},${ly} ${lx},${ly+6} ${lx-6},${ly}" fill="none" stroke="${p.wood}" stroke-width="1" opacity="0.55"/>`;
+      }
+    }
+    archSvg = `
+      <rect x="74" y="14" width="252" height="232" fill="${p.acoustic}"/>
+      ${lattice}
+      <!-- Outer Muqarnas Sandstone Pointed Arch -->
+      <path d="M 102 244 L 102 126 Q 102 68 200 28 Q 298 68 298 126 L 298 244 Z" fill="${p.stone}" stroke="${p.gold}" stroke-width="2"/>
+      <!-- Stepped Inner Cove -->
+      <path d="M 118 244 L 118 132 Q 118 82 200 46 Q 282 82 282 132 L 282 244 Z" fill="${p.bg}" stroke="${p.led}" stroke-width="${ledOn ? 5 : 1.5}" opacity="${haloOpacity}" ${glowStyle}/>
+      <path d="M 122 244 L 122 134 Q 122 86 200 52 Q 278 86 278 134 L 278 244 Z" fill="${p.acoustic}" stroke="${p.gold}" stroke-width="1.5"/>
+    `;
+  } else if (design.arch === 'cathedral') {
+    archSvg = `
+      <rect x="86" y="14" width="228" height="232" fill="${p.acoustic}"/>
+      <!-- 3-Tier Ribbed Cathedral Sandstone Arch -->
+      <path d="M 102 222 L 102 122 Q 102 52 200 24 Q 298 52 298 122 L 298 222 Z" fill="${p.stone}" stroke="${p.gold}" stroke-width="1.5"/>
+      <path d="M 118 222 L 118 126 Q 118 68 200 42 Q 282 68 282 126 L 282 222 Z" fill="${p.stone}" stroke="${p.led}" stroke-width="${ledOn ? 4 : 1}" ${glowStyle}/>
+      <path d="M 134 222 L 134 130 Q 134 84 200 60 Q 266 84 266 130 L 266 222 Z" fill="${p.stone}" opacity="0.92" stroke="${p.gold}" stroke-width="1.5"/>
+      <!-- Travertine Ledger Bar -->
+      <rect x="80" y="214" width="240" height="28" rx="2" fill="${p.stone}" stroke="${p.gold}" stroke-width="1.2"/>
+    `;
+  } else if (design.arch === 'shanshui') {
+    archSvg = `
+      <rect x="24" y="16" width="352" height="228" fill="${p.acoustic}" stroke="${p.gold}" stroke-width="1.2"/>
+      <!-- Glowing Full Moon -->
+      <circle cx="135" cy="96" r="46" fill="${p.stone}" stroke="${p.gold}" stroke-width="2"/>
+      ${ledOn ? `<circle cx="135" cy="96" r="49" fill="none" stroke="${p.led}" stroke-width="6" opacity="0.85" ${glowStyle}/>` : ''}
+      <!-- 5-Layer Carved Mountain Strata -->
+      <path d="M 24 195 Q 85 110 140 135 T 265 118 T 376 155 L 376 244 L 24 244 Z" fill="${p.stone}" opacity="0.85" stroke="${p.gold}" stroke-width="1.4"/>
+      <path d="M 24 205 Q 98 78 158 148 T 295 142 T 376 168 L 376 244 L 24 244 Z" fill="${p.wood}" stroke="${p.gold}" stroke-width="1.6"/>
+      ${ledOn ? `<path d="M 24 205 Q 98 78 158 148 T 295 142 T 376 168" fill="none" stroke="${p.led}" stroke-width="3" ${glowStyle}/>` : ''}
+      <path d="M 24 225 Q 115 162 195 198 T 376 184 L 376 244 L 24 244 Z" fill="${p.woodDark}" stroke="${p.gold}" stroke-width="1.4"/>
+      <!-- Cascading Gold Water Ripples -->
+      <path d="M 35 224 Q 130 212 210 226 T 365 220" fill="none" stroke="${p.gold}" stroke-width="2" opacity="0.9"/>
+      <path d="M 55 234 Q 150 225 230 235 T 355 232" fill="none" stroke="${p.goldHi}" stroke-width="1.3" opacity="0.8"/>
+    `;
+  } else if (design.arch === 'circle') {
+    archSvg = `
+      <rect x="84" y="14" width="232" height="232" fill="${p.acoustic}"/>
+      ${ledOn ? `<circle cx="200" cy="130" r="88" fill="none" stroke="${p.led}" stroke-width="9" opacity="0.82" ${glowStyle}/>` : ''}
+      <circle cx="200" cy="130" r="86" fill="${p.wood}" stroke="${p.gold}" stroke-width="2"/>
+      <circle cx="200" cy="130" r="76" fill="${p.acoustic}" stroke="${p.gold}" stroke-width="1.2"/>
+    `;
+  } else if (design.arch === 'diptych') {
+    archSvg = `
+      <rect x="44" y="20" width="144" height="220" rx="3" fill="${p.acoustic}" stroke="${p.gold}" stroke-width="2"/>
+      <rect x="212" y="20" width="144" height="220" rx="3" fill="${p.acoustic}" stroke="${p.gold}" stroke-width="2"/>
+      ${ledOn ? `<rect x="52" y="28" width="128" height="204" fill="none" stroke="${p.led}" stroke-width="3" opacity="0.7" ${glowStyle}/>
+                 <rect x="220" y="28" width="128" height="204" fill="none" stroke="${p.led}" stroke-width="3" opacity="0.7" ${glowStyle}/>` : ''}
+    `;
+  } else if (design.arch === 'triptych') {
+    archSvg = [34, 150, 266].map(tx => `
+      <rect x="${tx}" y="22" width="100" height="216" rx="2" fill="${p.acoustic}" stroke="${p.gold}" stroke-width="1.8"/>
+      ${ledOn ? `<line x1="${tx+8}" y1="30" x2="${tx+92}" y2="30" stroke="${p.led}" stroke-width="4" ${glowStyle}/>` : ''}
+    `).join('');
+  } else if (design.arch === 'quad') {
+    archSvg = [26, 115, 204, 293].map(qx => `
+      <path d="M ${qx} 234 L ${qx} 84 Q ${qx} 42 ${qx+40} 28 Q ${qx+80} 42 ${qx+80} 84 L ${qx+80} 234 Z" fill="${p.acoustic}" stroke="${p.gold}" stroke-width="1.8"/>
+      ${ledOn ? `<path d="M ${qx+5} 228 L ${qx+5} 86 Q ${qx+5} 48 ${qx+40} 36 Q ${qx+75} 48 ${qx+75} 86 L ${qx+75} 228" fill="none" stroke="${p.led}" stroke-width="2" opacity="0.7" ${glowStyle}/>` : ''}
+    `).join('');
+  } else if (design.arch === 'nameplate' || design.arch === 'nameplate_v') {
+    const nx = design.arch === 'nameplate_v' ? 115 : 44;
+    const nw = design.arch === 'nameplate_v' ? 170 : 312;
+    const ny = design.arch === 'nameplate_v' ? 18 : 42;
+    const nh = design.arch === 'nameplate_v' ? 224 : 176;
+    archSvg = `
+      ${ledOn ? `<rect x="${nx-4}" y="${ny-4}" width="${nw+8}" height="${nh+8}" rx="6" fill="none" stroke="${p.led}" stroke-width="8" opacity="0.8" ${glowStyle}/>` : ''}
+      <rect x="${nx}" y="${ny}" width="${nw}" height="${nh}" rx="4" fill="${p.acoustic}" stroke="${p.gold}" stroke-width="2.2"/>
+      ${design.arch === 'nameplate' ? `<rect x="${nx+4}" y="${ny+4}" width="${Math.round(nw*0.42)}" height="${nh-8}" fill="${p.wood}" opacity="0.92"/>` : `<rect x="${nx+8}" y="${ny+8}" width="${nw-16}" height="${nh-16}" fill="none" stroke="${p.gold}" stroke-width="1" opacity="0.5"/>`}
+    `;
+  } else if (design.arch === 'grid') {
+    let cells = '';
+    for (let gx = 0; gx < 3; gx++) {
+      for (let gy = 0; gy < 3; gy++) {
+        cells += `<rect x="${86 + gx*78}" y="${26 + gy*70}" width="68" height="60" rx="2" fill="${p.acoustic}" stroke="${p.gold}" stroke-width="1.3"/>`;
+      }
+    }
+    archSvg = `${ledOn ? `<rect x="78" y="18" width="244" height="224" fill="none" stroke="${p.led}" stroke-width="5" opacity="0.7" ${glowStyle}/>` : ''}${cells}`;
+  } else if (design.arch === 'pointed') {
+    archSvg = `
+      <rect x="86" y="16" width="228" height="228" fill="${p.acoustic}" stroke="${p.gold}" stroke-width="1.5"/>
+      <path d="M 118 232 L 118 118 Q 118 58 200 30 Q 282 58 282 118 L 282 232 Z" fill="${p.stone}" stroke="${p.gold}" stroke-width="2"/>
+      <path d="M 130 226 L 130 122 Q 130 70 200 46 Q 270 70 270 122 L 270 226 Z" fill="${p.acoustic}" stroke="${p.led}" stroke-width="${ledOn ? 4.5 : 1.2}" ${glowStyle}/>
+    `;
+  } else {
+    // wide or square
+    archSvg = `
+      ${ledOn ? `<rect x="${coreX-3}" y="22" width="${coreW+6}" height="216" rx="4" fill="none" stroke="${p.led}" stroke-width="7" opacity="0.75" ${glowStyle}/>` : ''}
+      <rect x="${coreX}" y="25" width="${coreW}" height="210" rx="3" fill="${p.acoustic}" stroke="${p.gold}" stroke-width="2"/>
+      <rect x="${coreX+10}" y="35" width="${coreW-20}" height="190" fill="none" stroke="${p.gold}" stroke-width="1" opacity="0.5"/>
+    `;
+  }
+
+  // Intricate Sacred / Architectural Center Motif
+  const cx = design.arch === 'nameplate' ? 112 : 200;
+  const cy = design.arch === 'cathedral' ? 132 : (design.arch === 'gopuram' ? 154 : (design.arch === 'nameplate' ? 120 : 124));
+  let motifSvg = '';
+
+  if (design.motif === 'om_lotus' || design.motif === 'ganesha_mandala' || design.motif === 'kolam' || design.motif === 'mandala') {
+    let petals = '';
+    const count = design.motif === 'kolam' ? 8 : 12;
+    const rad = design.arch === 'nameplate' ? 30 : 48;
+    for (let i = 0; i < count; i++) {
+      const a = (i * 360) / count;
+      petals += `<ellipse cx="${cx}" cy="${cy - rad*0.56}" rx="${rad*0.22}" ry="${rad*0.48}" fill="none" stroke="${p.gold}" stroke-width="1.6" transform="rotate(${a} ${cx} ${cy})"/>`;
+    }
+    motifSvg = `${petals}<circle cx="${cx}" cy="${cy}" r="${rad*0.46}" fill="${p.acoustic}" stroke="${p.goldHi}" stroke-width="2"/>`;
+  } else if (design.motif === 'girih' || design.motif === 'kufi') {
+    const r = design.arch === 'nameplate' ? 28 : 48;
+    motifSvg = `
+      <rect x="${cx-r*0.72}" y="${cy-r*0.72}" width="${r*1.44}" height="${r*1.44}" fill="${p.woodDark}" stroke="${p.gold}" stroke-width="2"/>
+      <rect x="${cx-r*0.72}" y="${cy-r*0.72}" width="${r*1.44}" height="${r*1.44}" fill="${p.woodDark}" stroke="${p.goldHi}" stroke-width="2" transform="rotate(45 ${cx} ${cy})"/>
+      <circle cx="${cx}" cy="${cy}" r="${r*0.58}" fill="${p.acoustic}" stroke="${p.gold}" stroke-width="1.8"/>
+    `;
+  } else if (design.motif === 'cross_olive' || design.motif === 'cross_step') {
+    const s = design.arch === 'nameplate' ? 0.55 : 1;
+    let rays = '';
+    if (design.motif === 'cross_olive') {
+      for (let i = 0; i < 16; i++) {
+        rays += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-58*s}" stroke="${p.gold}" stroke-width="0.9" opacity="0.55" transform="rotate(${i*22.5} ${cx} ${cy})"/>`;
+      }
+    }
+    motifSvg = `
+      ${rays}
+      <rect x="${cx-10*s}" y="${cy-46*s}" width="${20*s}" height="${92*s}" fill="url(#goldGrad_${uid})" stroke="${p.woodDark}" stroke-width="1"/>
+      <rect x="${cx-34*s}" y="${cy-20*s}" width="${68*s}" height="${18*s}" fill="url(#goldGrad_${uid})" stroke="${p.woodDark}" stroke-width="1"/>
+      <rect x="${cx-5*s}" y="${cy-40*s}" width="${10*s}" height="${80*s}" fill="none" stroke="${p.goldHi}" stroke-width="1"/>
+    `;
+  } else if (design.motif === 'vel' || design.motif === 'trishul') {
+    motifSvg = `
+      <line x1="${cx}" y1="${cy-52}" x2="${cx}" y2="${cy+46}" stroke="${p.goldHi}" stroke-width="3.2"/>
+      <path d="M ${cx} ${cy-56} Q ${cx+18} ${cy-28} ${cx} ${cy-6} Q ${cx-18} ${cy-28} ${cx} ${cy-56} Z" fill="url(#goldGrad_${uid})" stroke="${p.goldHi}" stroke-width="1.2"/>
+      <circle cx="${cx}" cy="${cy-10}" r="36" fill="none" stroke="${p.gold}" stroke-width="1.2" stroke-dasharray="4 3"/>
+    `;
+  } else if (design.motif === 'sunburst') {
+    let rays = '';
+    for (let i = 0; i < 24; i++) {
+      rays += `<line x1="${cx}" y1="${cy-24}" x2="${cx}" y2="${cy-60}" stroke="${p.gold}" stroke-width="1.5" opacity="0.8" transform="rotate(${i*15} ${cx} ${cy})"/>`;
+    }
+    motifSvg = `${rays}<circle cx="${cx}" cy="${cy}" r="26" fill="${p.acoustic}" stroke="${p.goldHi}" stroke-width="2"/>`;
+  } else if (design.motif === 'sriyantra') {
+    motifSvg = `
+      <polygon points="${cx},${cy-48} ${cx-44},${cy+32} ${cx+44},${cy+32}" fill="none" stroke="${p.gold}" stroke-width="1.8"/>
+      <polygon points="${cx},${cy+48} ${cx-44},${cy-32} ${cx+44},${cy-32}" fill="none" stroke="${p.goldHi}" stroke-width="1.8"/>
+      <polygon points="${cx},${cy-30} ${cx-28},${cy+20} ${cx+28},${cy+20}" fill="none" stroke="${p.gold}" stroke-width="1.4"/>
+      <circle cx="${cx}" cy="${cy}" r="52" fill="none" stroke="${p.gold}" stroke-width="1.5"/>
+    `;
+  } else if (design.motif === 'wave' || design.motif === 'topo') {
+    motifSvg = `
+      <path d="M 48 158 Q 120 112 200 148 T 352 130" fill="none" stroke="${p.gold}" stroke-width="2.5"/>
+      <path d="M 48 172 Q 130 132 210 162 T 352 146" fill="none" stroke="${p.goldHi}" stroke-width="1.5" opacity="0.8"/>
+      <path d="M 48 186 Q 140 152 220 176 T 352 162" fill="none" stroke="${p.gold}" stroke-width="1.2" opacity="0.65"/>
+    `;
+  } else if (design.motif === 'olive') {
+    motifSvg = `
+      <path d="M ${cx-55} ${cy+12} Q ${cx-30} ${cy-45} ${cx} ${cy-48} Q ${cx+30} ${cy-45} ${cx+55} ${cy+12}" fill="none" stroke="${p.gold}" stroke-width="1.8"/>
+      <circle cx="${cx}" cy="${cy-10}" r="22" fill="none" stroke="${p.goldHi}" stroke-width="1.6"/>
+    `;
+  } else if (design.motif === 'cloud' || design.motif === 'fu' || design.motif === 'namam' || design.motif === 'brand') {
+    motifSvg = `<rect x="${cx-44}" y="${cy-44}" width="88" height="88" rx="6" fill="${p.acoustic}" stroke="${p.gold}" stroke-width="2" transform="rotate(${design.motif==='fu'?45:0} ${cx} ${cy})"/>`;
+  }
+
+  // Authentic Inscription Overlay (minimum 12px font-size!)
+  const scriptDisplay = design.script.length > 34 ? design.script.slice(0, 32) + '…' : design.script;
+  const textX = design.arch === 'nameplate' ? 268 : (design.arch === 'shanshui' ? 286 : 200);
+  const textY = design.arch === 'cathedral' ? 232
+              : design.arch === 'gopuram' ? 222
+              : design.arch === 'shanshui' ? 76
+              : design.arch === 'nameplate' ? 132
+              : design.arch === 'mihrab' ? 148
+              : 196;
+  const textFill = design.arch === 'cathedral' ? p.woodDark : p.goldHi;
+  const textSize = design.script.length <= 6 ? 24 : (design.script.length <= 16 ? 15 : 12);
+
+  return `
+    <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block" role="img" aria-label="${escXml(design.title)}">
+      <defs>
+        <linearGradient id="goldGrad_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${p.goldHi}"/>
+          <stop offset="50%" stop-color="${p.gold}"/>
+          <stop offset="100%" stop-color="#9A7228"/>
+        </linearGradient>
+        <filter id="glow_${uid}" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <rect width="${W}" height="${H}" fill="${p.bg}"/>
+      ${flutes}
+      <!-- Floating Outer Shadow-Gap Frame -->
+      <rect x="10" y="10" width="${W-20}" height="${H-20}" rx="4" fill="none" stroke="${p.gold}" stroke-width="1.6" opacity="0.75"/>
+      ${archSvg}
+      ${motifSvg}
+      <!-- Authentic Script Pill / Engraving -->
+      ${design.arch !== 'cathedral' && design.arch !== 'shanshui' && design.arch !== 'nameplate' ? `<rect x="${textX - 108}" y="${textY - 17}" width="216" height="26" rx="4" fill="${p.bg}" fill-opacity="0.82" stroke="${p.gold}" stroke-width="0.9"/>` : ''}
+      <text x="${textX}" y="${textY}" text-anchor="middle" font-size="${textSize}" font-weight="700" fill="${textFill}" letter-spacing="0.4">${escXml(scriptDisplay)}</text>
+      <text x="20" y="${H-16}" font-size="12" font-weight="600" fill="${p.gold}" opacity="0.85">${escXml(design.sku)}</text>
+      <text x="${W-20}" y="${H-16}" text-anchor="end" font-size="12" fill="${p.stone}" opacity="0.85">${ledOn ? '2700K LED ON' : 'DAYLIGHT'}</text>
+    </svg>
+  `;
+}
+
+/* ============================================================================
+   5. REAL CLIENT-SIDE CAD & 3D FILE EXPORTERS (.STL, .DXF, .SVG)
+   ============================================================================ */
+function triggerDownload(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 2500);
+}
+
+// --- A. WATERTIGHT ASCII .STL GENERATOR (Exact mm or Bambu A1 <=240mm) ---
+function generateSTL(design, sizeCode, forBambuA1) {
+  const s = SIZES[sizeCode];
+  let scale = 1;
+  let tag = '1to1';
+  if (forBambuA1) {
+    const maxDim = Math.max(s.wMm, s.hMm);
+    if (maxDim > 235) {
+      scale = 235 / maxDim;
+      tag = 'BambuA1_ScaleModel';
+    } else {
+      tag = 'BambuA1_1to1';
+    }
+  }
+  const W = +(s.wMm * scale).toFixed(2);
+  const H = +(s.hMm * scale).toFixed(2);
+  const baseT = Math.max(4, +(12 * scale).toFixed(2));
+  const slatT = Math.max(3, +(12 * scale).toFixed(2));
+  const archT = Math.max(4, +(14 * scale).toFixed(2));
+  const motifT = Math.max(2.5, +(6 * scale).toFixed(2));
+
+  const lines = [`solid ${design.sku}_${sizeCode}_${tag}`];
+
+  function addTri(a, b, c) {
+    const ux = b[0]-a[0], uy = b[1]-a[1], uz = b[2]-a[2];
+    const vx = c[0]-a[0], vy = c[1]-a[1], vz = c[2]-a[2];
+    let nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx;
+    const len = Math.hypot(nx, ny, nz) || 1;
+    nx /= len; ny /= len; nz /= len;
+    lines.push(`facet normal ${nx.toFixed(4)} ${ny.toFixed(4)} ${nz.toFixed(4)}`);
+    lines.push('  outer loop');
+    lines.push(`    vertex ${a[0].toFixed(3)} ${a[1].toFixed(3)} ${a[2].toFixed(3)}`);
+    lines.push(`    vertex ${b[0].toFixed(3)} ${b[1].toFixed(3)} ${b[2].toFixed(3)}`);
+    lines.push(`    vertex ${c[0].toFixed(3)} ${c[1].toFixed(3)} ${c[2].toFixed(3)}`);
+    lines.push('  endloop');
+    lines.push('endfacet');
+  }
+
+  function addBox(x, y, z, w, h, d) {
+    const x1 = x + w, y1 = y + h, z1 = z + d;
+    const v000=[x,y,z], v100=[x1,y,z], v110=[x1,y1,z], v010=[x,y1,z];
+    const v001=[x,y,z1], v101=[x1,y,z1], v111=[x1,y1,z1], v011=[x,y1,z1];
+    // Bottom & Top
+    addTri(v000, v110, v100); addTri(v000, v010, v110);
+    addTri(v001, v101, v111); addTri(v001, v111, v011);
+    // Front & Back
+    addTri(v000, v100, v101); addTri(v000, v101, v001);
+    addTri(v010, v111, v110); addTri(v010, v011, v111);
+    // Left & Right
+    addTri(v000, v001, v011); addTri(v000, v011, v010);
+    addTri(v100, v110, v111); addTri(v100, v111, v101);
+  }
+
+  function addRing(cx, cy, rIn, rOut, z0, z1, segs, a0, a1) {
+    for (let i = 0; i < segs; i++) {
+      const t0 = a0 + (a1 - a0) * (i / segs);
+      const t1 = a0 + (a1 - a0) * ((i + 1) / segs);
+      const c0 = Math.cos(t0), s0 = Math.sin(t0), c1 = Math.cos(t1), s1 = Math.sin(t1);
+      const i00=[cx+rIn*c0, cy+rIn*s0, z0], o00=[cx+rOut*c0, cy+rOut*s0, z0];
+      const i10=[cx+rIn*c1, cy+rIn*s1, z0], o10=[cx+rOut*c1, cy+rOut*s1, z0];
+      const i01=[cx+rIn*c0, cy+rIn*s0, z1], o01=[cx+rOut*c0, cy+rOut*s0, z1];
+      const i11=[cx+rIn*c1, cy+rIn*s1, z1], o11=[cx+rOut*c1, cy+rOut*s1, z1];
+      // Top & Bottom
+      addTri(i01, o01, o11); addTri(i01, o11, i11);
+      addTri(i00, o10, o00); addTri(i00, i10, o10);
+      // Outer & Inner walls
+      addTri(o00, o10, o11); addTri(o00, o11, o01);
+      addTri(i00, i11, i10); addTri(i00, i01, i11);
+    }
+  }
+
+  function addStar(cx, cy, rOut, rIn, pts, z0, z1) {
+    const total = pts * 2;
+    const ctr0 = [cx, cy, z0], ctr1 = [cx, cy, z1];
+    for (let i = 0; i < total; i++) {
+      const a0 = (i * Math.PI * 2) / total;
+      const a1 = ((i + 1) * Math.PI * 2) / total;
+      const r0 = i % 2 === 0 ? rOut : rIn;
+      const r1 = (i + 1) % 2 === 0 ? rOut : rIn;
+      const p00 = [cx + r0*Math.cos(a0), cy + r0*Math.sin(a0), z0];
+      const p10 = [cx + r1*Math.cos(a1), cy + r1*Math.sin(a1), z0];
+      const p01 = [cx + r0*Math.cos(a0), cy + r0*Math.sin(a0), z1];
+      const p11 = [cx + r1*Math.cos(a1), cy + r1*Math.sin(a1), z1];
+      addTri(ctr1, p01, p11);
+      addTri(ctr0, p10, p00);
+      addTri(p00, p10, p11);
+      addTri(p00, p11, p01);
+    }
+  }
+
+  // Layer 1: Acoustic PET Felt Backplate + Floating Frame Border
+  addBox(0, 0, 0, W, H, baseT);
+  const fr = Math.max(8, W * 0.03);
+  addBox(0, 0, baseT, W, fr, slatT);
+  addBox(0, H - fr, baseT, W, fr, slatT);
+  addBox(0, fr, baseT, fr, H - 2*fr, slatT);
+  addBox(W - fr, fr, baseT, fr, H - 2*fr, slatT);
+
+  // Layer 2: Vertical Fluted Slats on left & right wings
+  const slatCount = Math.min(28, Math.max(10, Math.round(W / 24)));
+  const pitch = (W - 2*fr) / slatCount;
+  const slatW = pitch * 0.56;
+  const wingRatio = design.arch === 'nameplate' ? 0.42 : 0.24;
+  for (let i = 0; i < slatCount; i++) {
+    const sx = fr + i * pitch + (pitch - slatW) / 2;
+    const rel = (sx - fr) / (W - 2*fr);
+    if (design.arch === 'nameplate') {
+      if (rel < wingRatio) addBox(sx, fr, baseT, slatW, H - 2*fr, slatT);
+    } else if (rel < wingRatio || rel > (1 - wingRatio)) {
+      addBox(sx, fr, baseT, slatW, H - 2*fr, slatT);
+    }
+  }
+
+  // Layer 3: Sculptural Arch / Relief Geometry
+  const cx = W * 0.5, cy = H * 0.52;
+  const minD = Math.min(W, H);
+  if (design.arch === 'gopuram') {
+    addBox(W*0.26, H*0.68, baseT, W*0.48, H*0.10, archT);
+    addBox(W*0.32, H*0.78, baseT, W*0.36, H*0.09, archT * 1.15);
+    addBox(W*0.38, H*0.87, baseT, W*0.24, H*0.07, archT * 1.25);
+    addBox(W*0.24, H*0.14, baseT, W*0.07, H*0.54, archT);
+    addBox(W*0.69, H*0.14, baseT, W*0.07, H*0.54, archT);
+    addRing(cx, H*0.44, minD*0.20, minD*0.27, baseT, baseT + archT, 24, 0, Math.PI * 2);
+  } else if (design.arch === 'shanshui') {
+    addRing(W*0.36, H*0.62, minD*0.14, minD*0.20, baseT, baseT + archT, 28, 0, Math.PI * 2);
+    // Stepped 3D Mountain Strata
+    for (let m = 0; m < 10; m++) {
+      const mx = fr + (W - 2*fr) * (m / 10);
+      const mw = (W - 2*fr) / 10 - 1;
+      const mh1 = H * (0.28 + 0.24 * Math.sin((m / 9) * Math.PI));
+      const mh2 = H * (0.16 + 0.16 * Math.cos((m / 4) * Math.PI));
+      addBox(mx, fr, baseT, mw, mh1, slatT * 0.8);
+      addBox(mx, fr, baseT + slatT*0.8, mw, mh2, archT * 0.7);
+    }
+  } else if (design.arch === 'cathedral' || design.arch === 'mihrab' || design.arch === 'pointed') {
+    addBox(W*0.26, H*0.14, baseT, W*0.07, H*0.48, archT);
+    addBox(W*0.67, H*0.14, baseT, W*0.07, H*0.48, archT);
+    addRing(cx, H*0.60, W*0.17, W*0.24, baseT, baseT + archT, 20, 0, Math.PI);
+    addBox(W*0.22, H*0.10, baseT, W*0.56, H*0.08, archT * 1.1);
+  } else if (design.arch === 'nameplate' || design.arch === 'nameplate_v') {
+    // Raised lettering plinth block & emblem disc
+    addBox(W*0.52, H*0.36, baseT, W*0.38, H*0.28, motifT);
+  } else {
+    addRing(cx, cy, minD*0.26, minD*0.34, baseT, baseT + archT, 32, 0, Math.PI * 2);
+  }
+
+  // Layer 4: Raised Centerpiece Relief (Cross / Star / Lotus)
+  const zTop = baseT + archT * 0.5;
+  if (design.motif === 'cross_olive' || design.motif === 'cross_step') {
+    addBox(cx - minD*0.04, cy - minD*0.18, zTop, minD*0.08, minD*0.36, motifT * 1.4);
+    addBox(cx - minD*0.13, cy + minD*0.01, zTop, minD*0.26, minD*0.07, motifT * 1.4);
+  } else {
+    const pts = design.collection === 'Islamic' ? 8 : (design.collection === 'Hindu' ? 12 : 8);
+    const mx = design.arch === 'nameplate' ? W*0.24 : cx;
+    const mr = design.arch === 'nameplate' ? minD*0.22 : minD*0.18;
+    addStar(mx, cy, mr, mr * 0.55, pts, zTop, zTop + motifT * 1.4);
+  }
+
+  lines.push(`endsolid ${design.sku}_${sizeCode}_${tag}`);
+  return lines.join('\n');
+}
+
+// --- B. UNIVERSAL R12 AUTOCAD .DXF GENERATOR (6090 / 1325 CNC Router) ---
+function generateDXF(design, sizeCode) {
+  const s = SIZES[sizeCode];
+  const W = s.wMm, H = s.hMm;
+  const out = ['0','SECTION','2','HEADER','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','ENTITIES'];
+
+  function addLine(layer, color, x1, y1, x2, y2) {
+    out.push('0','LINE','8',layer,'62',String(color),'10',x1.toFixed(2),'20',y1.toFixed(2),'11',x2.toFixed(2),'21',y2.toFixed(2));
+  }
+  function addRect(layer, color, x, y, w, h) {
+    addLine(layer, color, x, y, x+w, y);
+    addLine(layer, color, x+w, y, x+w, y+h);
+    addLine(layer, color, x+w, y+h, x, y+h);
+    addLine(layer, color, x, y+h, x, y);
+  }
+  function addCircle(layer, color, cx, cy, r) {
+    out.push('0','CIRCLE','8',layer,'62',String(color),'10',cx.toFixed(2),'20',cy.toFixed(2),'40',r.toFixed(2));
+  }
+
+  // Layer 1: Outer Cut Profile (Red = 1)
+  addRect('OUTER_PROFILE_CUT', 1, 0, 0, W, H);
+  // Layer 2: Concealed 8mm COB LED Channel (Yellow = 2)
+  addRect('LED_CHANNEL_8MM', 2, 18, 18, W - 36, H - 36);
+  // Layer 3: Vertical CNC Flute Grooves (Cyan = 4)
+  const flutePitch = Math.max(18, Math.round(W / 32));
+  for (let fx = 24; fx < W - 24; fx += flutePitch) {
+    const rel = fx / W;
+    if (design.arch === 'nameplate' ? rel < 0.44 : (rel < 0.25 || rel > 0.75)) {
+      addLine('FLUTE_GROOVES_6MM', 4, fx, 22, fx, H - 22);
+    }
+  }
+  // Layer 4: Center Arch / Medallion Pocket (Green = 3)
+  const cx = W * 0.5, cy = H * 0.5, r = Math.min(W, H) * 0.30;
+  addCircle('ARCH_POCKET_12MM', 3, cx, cy, r);
+  addCircle('LED_HALO_CHANNEL_8MM', 2, cx, cy, r + 10);
+  // Layer 5: 0.4mm Alignment Groove for Inscription Bar (Magenta = 6)
+  addRect('ALIGNMENT_GROOVE_04MM', 6, W * 0.22, H * 0.14, W * 0.56, Math.max(24, H * 0.08));
+  // Layer 6: Reference CNC Bed Outline (Grey = 8)
+  const bedW = (W <= 600 && H <= 900) ? 600 : 1300;
+  const bedH = (W <= 600 && H <= 900) ? 900 : 2500;
+  addRect('REF_CNC_BED_' + (bedW === 600 ? '6090' : '1325'), 8, 0, 0, bedW, bedH);
+
+  out.push('0','ENDSEC','0','EOF');
+  return out.join('\n');
+}
+
+// --- C. EXACT-MM COLOR-CODED LASER .SVG GENERATOR (LightBurn / RDWorks) ---
+function generateLaserSVG(design, sizeCode) {
+  const s = SIZES[sizeCode];
+  const W = s.wMm, H = s.hMm;
+  const cx = W * 0.5, cy = H * 0.5, r = Math.min(W, H) * 0.30;
+  let flutes = '';
+  const step = Math.max(16, Math.round(W / 28));
+  for (let x = 20; x < W - 20; x += step) {
+    if (x < W * 0.25 || x > W * 0.75) {
+      flutes += `<line x1="${x}" y1="18" x2="${x}" y2="${H-18}" stroke="#0000ff" stroke-width="0.3"/>`;
+    }
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">
+  <!-- RED (#ff0000) = Through Cut | BLUE (#0000ff) = Score/Align | GOLD (#c99b3b) = Mirror Acrylic Layer -->
+  <g id="OUTER_THROUGH_CUT">
+    <rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="#ff0000" stroke-width="0.4"/>
+  </g>
+  <g id="LED_CHANNEL_AND_FLUTE_SCORE">
+    <rect x="16" y="16" width="${W-32}" height="${H-32}" fill="none" stroke="#0000ff" stroke-width="0.3"/>
+    ${flutes}
+  </g>
+  <g id="MIRROR_GOLD_ACRYLIC_CUT">
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#c99b3b" stroke-width="0.5"/>
+    <circle cx="${cx}" cy="${cy}" r="${(r*0.78).toFixed(1)}" fill="none" stroke="#c99b3b" stroke-width="0.4"/>
+    <rect x="${(W*0.2).toFixed(1)}" y="${(H*0.80).toFixed(1)}" width="${(W*0.6).toFixed(1)}" height="${Math.max(22, H*0.09).toFixed(1)}" fill="none" stroke="#0000ff" stroke-width="0.3"/>
+    <text x="${cx}" y="${(H*0.855).toFixed(1)}" text-anchor="middle" font-size="${Math.max(12, Math.round(H*0.04))}" fill="#000000">${escXml(design.script)}</text>
+  </g>
+</svg>`;
+}
+
+function downloadDesignFile(design, sizeCode, kind) {
+  const safeName = `${design.sku}_${design.title.replace(/[^a-zA-Z0-9]+/g,'_').slice(0,26)}_${sizeCode}`;
+  if (kind === 'stl') {
+    triggerDownload(safeName + '_1to1.stl', generateSTL(design, sizeCode, false), 'model/stl');
+  } else if (kind === 'stl_a1') {
+    triggerDownload(safeName + '_BambuA1.stl', generateSTL(design, sizeCode, true), 'model/stl');
+  } else if (kind === 'dxf') {
+    triggerDownload(safeName + '_CNC.dxf', generateDXF(design, sizeCode), 'application/dxf');
+  } else if (kind === 'svg') {
+    triggerDownload(safeName + '_Laser.svg', generateLaserSVG(design, sizeCode), 'image/svg+xml');
+  }
+}
+
+/* ============================================================================
+   6. INTERACTIVE 360-DEGREE 3D CANVAS VIEWER (NO EXTERNAL LIBS, THEME-SYNCED)
+   ============================================================================ */
+let isDragging3d = false, lastX3d = 0, lastY3d = 0;
+
+function init3dEvents() {
+  const cv = document.getElementById('canvas3d');
+  cv.addEventListener('pointerdown', e => {
+    isDragging3d = true; lastX3d = e.clientX; lastY3d = e.clientY;
+    cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!isDragging3d) return;
+    state.rotY += (e.clientX - lastX3d) * 0.012;
+    state.rotX = Math.max(-1.2, Math.min(1.2, state.rotX + (e.clientY - lastY3d) * 0.012));
+    lastX3d = e.clientX; lastY3d = e.clientY;
+    draw3dScene();
+  });
+  cv.addEventListener('pointerup', () => { isDragging3d = false; });
+  cv.addEventListener('wheel', e => {
+    e.preventDefault();
+    state.zoom3d = Math.max(0.6, Math.min(1.8, state.zoom3d - e.deltaY * 0.001));
+    draw3dScene();
+  }, { passive: false });
+  window.addEventListener('resize', () => { if (state.activeTab === 'files') { resize3dCanvas(); draw3dScene(); } });
+  window.addEventListener('themechange', () => { if (state.activeTab === 'files') draw3dScene(); });
+}
+
+function resize3dCanvas() {
+  const cv = document.getElementById('canvas3d');
+  const rect = cv.parentElement.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.max(300, rect.width * dpr);
+  cv.height = Math.max(260, rect.height * dpr);
+  cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function set3dMode(m) {
+  state.mode3d = m;
+  ['solid', 'exploded', 'wireframe'].forEach(k => {
+    const el = document.getElementById('btn3d-' + k);
+    el.className = k === m
+      ? 'px-2.5 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium'
+      : 'px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] font-medium';
+  });
+  draw3dScene();
+}
+
+function reset3dCamera() {
+  state.rotX = 0.35; state.rotY = -0.45; state.zoom3d = 1.0;
+  draw3dScene();
+}
+
+function draw3dScene() {
+  const cv = document.getElementById('canvas3d');
+  const ctx = cv.getContext('2d');
+  const rect = cv.parentElement.getBoundingClientRect();
+  const cw = rect.width, ch = rect.height;
+  if (cw < 10) return;
+
+  const isLight = document.documentElement.classList.contains('light');
+  ctx.clearRect(0, 0, cw, ch);
+  ctx.fillStyle = isLight ? '#F4F2EE' : '#141312';
+  ctx.fillRect(0, 0, cw, ch);
+
+  const design = DESIGNS[state.fileDesignIdx] || DESIGNS[0];
+  const s = SIZES[document.getElementById('filePreviewSize').value];
+  const p = PALETTES[design.paletteIdx];
+  document.getElementById('viewer3dDims').textContent = `${s.wMm} × ${s.hMm} × ${s.dMm} mm (${s.inStr})`;
+
+  // Normalize aspect to fit viewport nicely
+  const maxS = Math.max(s.wMm, s.hMm);
+  const nw = (s.wMm / maxS) * 1.9;
+  const nh = (s.hMm / maxS) * 1.9;
+  const explode = state.mode3d === 'exploded' ? 0.32 : 0.0;
+
+  // Build 3D boxes representing the 5 architectural layers
+  const boxes = [];
+  // L1: Acoustic Felt Backplate
+  boxes.push({ x: -nw/2, y: -nh/2, z: -0.10 - explode*1.5, w: nw, h: nh, d: 0.07, col: p.acoustic, label: 'L1 Acoustic Core' });
+  // L2: Fluted Wood Slats (Left & Right)
+  const slats = 10;
+  for (let i = 0; i < slats; i++) {
+    const rx = -nw/2 + (nw * (i + 0.15) / slats);
+    const rw = (nw / slats) * 0.62;
+    const rel = i / (slats - 1);
+    if (design.arch === 'nameplate' ? rel < 0.45 : (rel < 0.25 || rel > 0.75)) {
+      boxes.push({ x: rx, y: -nh/2 + 0.05, z: -0.02 - explode*0.5, w: rw, h: nh - 0.10, d: 0.07, col: p.wood });
+    }
+  }
+  // L3: LED Halo Frame Glow Layer
+  boxes.push({ x: -nw*0.33, y: -nh*0.36, z: 0.05 + explode*0.3, w: nw*0.66, h: nh*0.72, d: 0.04, col: p.led, glow: true });
+  // L4: Sandstone 3D Arch / Gopuram / Mountain Layer
+  if (design.arch === 'gopuram') {
+    boxes.push({ x: -nw*0.28, y: nh*0.14, z: 0.08 + explode*1.1, w: nw*0.56, h: nh*0.12, d: 0.09, col: p.stone });
+    boxes.push({ x: -nw*0.20, y: nh*0.26, z: 0.09 + explode*1.1, w: nw*0.40, h: nh*0.10, d: 0.10, col: p.stone });
+    boxes.push({ x: -nw*0.28, y: -nh*0.34, z: 0.08 + explode*1.1, w: nw*0.08, h: nh*0.48, d: 0.09, col: p.stone });
+    boxes.push({ x: nw*0.20, y: -nh*0.34, z: 0.08 + explode*1.1, w: nw*0.08, h: nh*0.48, d: 0.09, col: p.stone });
+  } else {
+    boxes.push({ x: -nw*0.28, y: -nh*0.30, z: 0.08 + explode*1.1, w: nw*0.56, h: nh*0.60, d: 0.08, col: p.stone });
+  }
+  // L5: Raised Mirror-Gold Centerpiece & Inscription Bar
+  if (design.motif === 'cross_olive' || design.motif === 'cross_step') {
+    boxes.push({ x: -nw*0.04, y: -nh*0.18, z: 0.16 + explode*1.9, w: nw*0.08, h: nh*0.38, d: 0.05, col: p.gold });
+    boxes.push({ x: -nw*0.14, y: 0.0, z: 0.16 + explode*1.9, w: nw*0.28, h: nh*0.07, d: 0.05, col: p.gold });
+  } else {
+    boxes.push({ x: -nw*0.14, y: -nh*0.10, z: 0.16 + explode*1.9, w: nw*0.28, h: nh*0.24, d: 0.05, col: p.gold });
+  }
+  boxes.push({ x: -nw*0.26, y: -nh*0.34, z: 0.17 + explode*2.0, w: nw*0.52, h: nh*0.07, d: 0.04, col: p.goldHi });
+
+  // 3D Rotation & Projection
+  const cosY = Math.cos(state.rotY), sinY = Math.sin(state.rotY);
+  const cosX = Math.cos(state.rotX), sinX = Math.sin(state.rotX);
+  const fov = Math.min(cw, ch) * 0.44 * state.zoom3d;
+
+  function proj(pt) {
+    const x1 = pt[0]*cosY - pt[2]*sinY;
+    const z1 = pt[0]*sinY + pt[2]*cosY;
+    const y2 = pt[1]*cosX - z1*sinX;
+    const z2 = pt[1]*sinX + z1*cosX;
+    const persp = 4.2 / (4.2 - z2);
+    return [cw/2 + x1 * fov * persp, ch/2 - y2 * fov * persp, z2];
+  }
+
+  // Collect all faces and painter-sort by depth
+  const faces = [];
+  const faceDefs = [
+    { idx:[4,5,6,7], shade: 1.05 }, // front (+z)
+    { idx:[0,3,2,1], shade: 0.65 }, // back (-z)
+    { idx:[3,7,6,2], shade: 1.15 }, // top (+y)
+    { idx:[0,1,5,4], shade: 0.55 }, // bottom (-y)
+    { idx:[1,2,6,5], shade: 0.85 }, // right (+x)
+    { idx:[0,4,7,3], shade: 0.78 }  // left (-x)
+  ];
+
+  boxes.forEach(b => {
+    const verts = [
+      [b.x, b.y, b.z], [b.x+b.w, b.y, b.z], [b.x+b.w, b.y+b.h, b.z], [b.x, b.y+b.h, b.z],
+      [b.x, b.y, b.z+b.d], [b.x+b.w, b.y, b.z+b.d], [b.x+b.w, b.y+b.h, b.z+b.d], [b.x, b.y+b.h, b.z+b.d]
+    ].map(proj);
+    faceDefs.forEach(fd => {
+      const pts = fd.idx.map(i => verts[i]);
+      const avgZ = (pts[0][2] + pts[1][2] + pts[2][2] + pts[3][2]) / 4;
+      faces.push({ pts, avgZ, col: b.col, shade: fd.shade, glow: b.glow });
+    });
+  });
+
+  faces.sort((a, b) => a.avgZ - b.avgZ);
+
+  function shadeHex(hex, factor) {
+    const c = parseInt(hex.slice(1), 16);
+    const r = Math.min(255, Math.round(((c >> 16) & 255) * factor));
+    const g = Math.min(255, Math.round(((c >> 8) & 255) * factor));
+    const b = Math.min(255, Math.round((c & 255) * factor));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  faces.forEach(f => {
+    ctx.beginPath();
+    ctx.moveTo(f.pts[0][0], f.pts[0][1]);
+    for (let i = 1; i < 4; i++) ctx.lineTo(f.pts[i][0], f.pts[i][1]);
+    ctx.closePath();
+    if (state.mode3d === 'wireframe') {
+      ctx.strokeStyle = f.glow ? '#FFB85C' : (isLight ? '#334155' : '#94A3B8');
+      ctx.lineWidth = f.glow ? 1.4 : 0.85;
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = shadeHex(f.col, f.shade);
+      ctx.fill();
+      ctx.strokeStyle = isLight ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 0.6;
+      ctx.stroke();
+    }
+  });
+
+  if (state.mode3d === 'exploded') {
+    ctx.font = '600 12px sans-serif';
+    ctx.fillStyle = isLight ? '#1e293b' : '#e2e8f0';
+    ctx.fillText('Exploded Stack: L1 Acoustic Felt → L2 Fluted Wood → L3 COB LED → L4 3D Relief → L5 Gold Script', 12, 20);
+  }
+}
+
+/* ============================================================================
+   7. RENDER FUNCTIONS FOR ALL 6 TABS + MODAL
+   ============================================================================ */
+function renderAudienceSelector() {
+  const wrap = document.getElementById('audienceSelector');
+  wrap.innerHTML = AUDIENCES.map(a => {
+    const active = a.id === state.activeAudience;
+    return `
+      <button onclick="selectAudience('${a.id}')" class="text-left p-3 rounded-xl border transition space-y-1 ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]'}">
+        <div class="text-xs opacity-80">${escXml(a.tag)}</div>
+        <div class="text-xs sm:text-sm font-bold leading-snug">${escXml(a.title)}</div>
+      </button>
+    `;
+  }).join('');
+}
+
+function selectAudience(id) {
+  state.activeAudience = id;
+  renderAudienceSelector();
+  renderAudienceDetail();
+}
+
+function renderAudienceDetail() {
+  const a = AUDIENCES.find(x => x.id === state.activeAudience);
+  const heroCards = a.heroSkus.map(code => DESIGNS.find(d => d.shortCode === code)).filter(Boolean);
+
+  function fmtKpiVal(v) {
+    if (v === 'XL/XXL') return `${fmtPrice(46000)}–${fmtPrice(74000)}`;
+    if (v === 'S-Bulk') return `${fmtPrice(4199)} / flat`;
+    if (v === 'XS-Bulk') return `${fmtPrice(1199)}–${fmtPrice(1899)}`;
+    return v;
+  }
+
+  document.getElementById('audienceDetail').innerHTML = `
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+        <div class="space-y-2 max-w-3xl">
+          <div class="inline-block px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold">${escXml(a.marginNote)}</div>
+          <h3 class="text-lg sm:text-xl font-bold">${escXml(a.headline)}</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${escXml(a.pitch)}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 shrink-0 lg:w-80">
+          ${a.kpis.map(k => `
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">${escXml(k.label)}</div>
+              <div class="text-sm font-bold font-mono mt-0.5">${escXml(fmtKpiVal(k.val))}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Turnkey B2B Packages -->
+      <div class="space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Recommended Commercial Packages (${CURRENCIES[state.currency].label})</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          ${a.packages.map(pkg => `
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <div class="text-sm font-bold">${escXml(pkg.name)}</div>
+                <p class="text-xs text-[var(--muted-foreground)]">${escXml(pkg.desc)}</p>
+              </div>
+              <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs">
+                <span class="text-[var(--muted-foreground)]">Indicative Offer</span>
+                <strong class="text-sm font-mono">${pkg.priceINR === 0 ? 'Rev-Share / Per-Sheet' : fmtPrice(pkg.priceINR)}</strong>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Recommended Hero Designs for This Business -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Top 6 Showcase Designs For ${escXml(a.title)}</div>
+          <button onclick="switchTab('catalog')" class="text-xs font-semibold text-[var(--link)] hover:underline">Browse All 100 Designs &rarr;</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${heroCards.map(d => {
+            const pr = getDesignPricing(d, d.collection === 'Nameplate' ? 'S' : 'M');
+            const sz = d.collection === 'Nameplate' ? 'S' : 'M';
+            return `
+              <div onclick="openModal('${d.sku}')" class="cursor-pointer rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition">
+                ${buildDesignSVG(d, d.paletteIdx, state.globalLED, 'hero')}
+                <div class="p-3 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold truncate">${escXml(d.title)}</span>
+                    <span class="text-xs font-mono font-bold shrink-0">${fmtPrice(pr.sell)}</span>
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)] truncate">${escXml(d.script)} &bull; ${SIZES[sz].inStr}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderCollectionPills() {
+  document.getElementById('collectionPills').innerHTML = COLLECTIONS.map(c => `
+    <button onclick="setCollection('${c.id}')" class="pill-btn px-3 py-1.5 rounded-full border border-[var(--border)] text-xs font-semibold transition" data-active="${state.activeCollection === c.id ? 'true' : 'false'}">${c.label}</button>
+  `).join('');
+}
+
+function setCollection(col) {
+  state.activeCollection = col;
+  renderCollectionPills();
+  renderCatalog();
+}
+
+function toggleGlobalLED() {
+  state.globalLED = !state.globalLED;
+  document.getElementById('toggleNightGlobal').textContent = `LED Glow: ${state.globalLED ? 'ON' : 'OFF'}`;
+  renderCatalog();
+  renderAudienceDetail();
+}
+
+function renderCatalog() {
+  const q = (document.getElementById('catalogSearch')?.value || '').trim().toLowerCase();
+  const sz = document.getElementById('catalogSize')?.value || 'M';
+  const mach = document.getElementById('catalogMachine')?.value || 'ALL';
+
+  const filtered = DESIGNS.filter(d => {
+    if (state.activeCollection !== 'ALL' && d.collection !== state.activeCollection) return false;
+    if (mach !== 'ALL' && d.machine !== mach) return false;
+    if (q) {
+      const hay = `${d.sku} ${d.collection} ${d.title} ${d.script} ${d.translit} ${d.meaning} ${d.room} ${d.craft}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('catalogCountText').textContent = `Showing ${filtered.length} of ${DESIGNS.length} palace-grade designs — Pricing shown for ${SIZES[sz].code} (${SIZES[sz].inStr})`;
+
+  const grid = document.getElementById('catalogGrid');
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="col-span-full p-8 text-center text-xs text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] rounded-xl">No designs match that search filter. Try clearing the search or switching collection.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(d => {
+    const pr = getDesignPricing(d, sz);
+    const machBadge = d.machine === 'HYBRID' ? 'CNC + Laser + A1' : (d.machine === 'A1_LASER' ? 'Bambu A1 + Laser' : 'CNC 6090/1325');
+    return `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col justify-between hover:border-[var(--primary)] transition">
+        <div onclick="openModal('${d.sku}')" class="cursor-pointer">
+          ${buildDesignSVG(d, d.paletteIdx, state.globalLED, 'cat')}
+          <div class="p-3.5 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+                  <span class="font-mono font-semibold">${d.sku}</span>
+                  <span>&bull;</span>
+                  <span>${escXml(d.collection)}</span>
+                </div>
+                <h3 class="text-sm font-bold leading-snug mt-0.5">${escXml(d.title)}</h3>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs shrink-0">${machBadge}</span>
+            </div>
+
+            <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-0.5 text-xs">
+              <div class="font-bold truncate">${escXml(d.script)}</div>
+              <div class="text-[var(--muted-foreground)] truncate">${escXml(d.meaning)}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-3.5 pb-3.5 pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="text-[var(--muted-foreground)]">Retail (${sz}) &bull; Cost ${fmtPrice(pr.cost)}</div>
+            <div class="text-sm font-bold font-mono">${fmtPrice(pr.sell)} <span class="text-xs font-normal text-[var(--muted-foreground)]">(${pr.margin}% GM)</span></div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="openModal('${d.sku}')" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-semibold hover:bg-[var(--secondary)]">3D &amp; Sizes</button>
+            <button onclick="quickAddCart('${d.sku}','${sz}')" class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90">+ Quote</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ============================================================================
+   8. MODAL LOGIC
+   ============================================================================ */
+function openModal(sku) {
+  const d = DESIGNS.find(x => x.sku === sku);
+  if (!d) return;
+  state.modalDesign = d;
+  state.modalPaletteIdx = d.paletteIdx;
+  state.modalLED = state.globalLED;
+  document.getElementById('mSizeSelect').value = d.collection === 'Nameplate' ? 'S' : 'M';
+  renderModalContent();
+  const modal = document.getElementById('designModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeModal() {
+  const modal = document.getElementById('designModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function renderModalContent() {
+  const d = state.modalDesign;
+  document.getElementById('mSkuBadge').textContent = `${d.sku} • ${d.collection} Collection • Ideal for: ${d.room}`;
+  document.getElementById('mTitle').textContent = d.title;
+  document.getElementById('mSvgContainer').innerHTML = buildDesignSVG(d, state.modalPaletteIdx, state.modalLED, 'modal');
+  document.getElementById('mLedBtn').textContent = `2700K LED: ${state.modalLED ? 'ON' : 'OFF'}`;
+
+  document.getElementById('mPaletteSwatches').innerHTML = PALETTES.map((p, idx) => `
+    <button onclick="setModalPalette(${idx})" title="${p.name}" class="w-6 h-6 rounded-full border-2 transition ${idx === state.modalPaletteIdx ? 'border-[var(--primary)] scale-110' : 'border-[var(--border)]'}" style="background: linear-gradient(135deg, ${p.wood} 50%, ${p.gold} 50%);"></button>
+  `).join('') + `<span class="ml-1 text-[var(--muted-foreground)]">${PALETTES[state.modalPaletteIdx].name}</span>`;
+
+  document.getElementById('mScript').textContent = d.script;
+  document.getElementById('mTranslit').textContent = d.translit;
+  document.getElementById('mMeaning').textContent = d.meaning;
+
+  document.getElementById('mBuildRecipe').innerHTML = `
+    <div><strong>Manufacturing Stack:</strong> ${escXml(d.craft)}</div>
+    <div><strong>CNC Alignment:</strong> 0.4mm micro-pocket routed for every raised letter/motif + concealed 8mm COB LED channel &amp; 45&deg; French cleat.</div>
+    <div><strong>Verification:</strong> Uses pre-verified master vector vault (zero AI-hallucinated sacred script).</div>
+  `;
+
+  updateModalSizeBox();
+}
+
+function setModalPalette(idx) {
+  state.modalPaletteIdx = idx;
+  renderModalContent();
+}
+
+function toggleModalLED() {
+  state.modalLED = !state.modalLED;
+  renderModalContent();
+}
+
+function updateModalSizeBox() {
+  const d = state.modalDesign;
+  const sz = document.getElementById('mSizeSelect').value;
+  const pr = getDesignPricing(d, sz);
+  document.getElementById('mPriceStrip').innerHTML = `
+    <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+      <div class="text-[var(--muted-foreground)]">Make Cost</div>
+      <div class="font-bold font-mono text-sm">${fmtPrice(pr.cost)}</div>
+    </div>
+    <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+      <div class="text-[var(--muted-foreground)]">Retail Price</div>
+      <div class="font-bold font-mono text-sm">${fmtPrice(pr.sell)}</div>
+    </div>
+    <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+      <div class="text-[var(--muted-foreground)]">Architect (-20%)</div>
+      <div class="font-bold font-mono text-sm">${fmtPrice(pr.trade)}</div>
+    </div>
+  `;
+
+  document.getElementById('mAllSizesBody').innerHTML = SIZE_KEYS.map(k => {
+    const s = SIZES[k];
+    const p2 = getDesignPricing(d, k);
+    return `
+      <tr class="hover:bg-[var(--background)]">
+        <td class="p-2 font-bold">${s.code} <span class="font-normal text-[var(--muted-foreground)]">(${s.label})</span></td>
+        <td class="p-2 font-mono">${s.wMm}&times;${s.hMm}mm<br/><span class="text-[var(--muted-foreground)]">${s.inStr}</span></td>
+        <td class="p-2">${s.cncFit}<br/><span class="text-[var(--muted-foreground)]">${s.a1Fit}</span></td>
+        <td class="p-2 font-mono">${fmtPrice(p2.cost)}</td>
+        <td class="p-2 font-mono font-bold">${fmtPrice(p2.sell)}</td>
+        <td class="p-2 font-mono">${fmtPrice(p2.trade)}</td>
+        <td class="p-2 whitespace-nowrap space-x-1">
+          <button onclick="downloadDesignFile(state.modalDesign,'${k}','stl')" class="px-2 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">.STL</button>
+          <button onclick="downloadDesignFile(state.modalDesign,'${k}','stl_a1')" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">A1</button>
+          <button onclick="downloadDesignFile(state.modalDesign,'${k}','dxf')" class="px-2 py-1 rounded border border-[var(--border)] font-semibold">.DXF</button>
+          <button onclick="downloadDesignFile(state.modalDesign,'${k}','svg')" class="px-2 py-1 rounded border border-[var(--border)] font-semibold">.SVG</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function downloadModalFile(kind) {
+  const sz = document.getElementById('mSizeSelect').value;
+  downloadDesignFile(state.modalDesign, sz, kind);
+}
+
+function openIn3DTab() {
+  state.fileDesignIdx = state.modalDesign.index - 1;
+  document.getElementById('fileDesignSelect').value = state.fileDesignIdx;
+  document.getElementById('filePreviewSize').value = document.getElementById('mSizeSelect').value;
+  closeModal();
+  switchTab('files');
+  renderFileTab();
+}
+
+/* ============================================================================
+   9. TAB 3 — 3D FILES & MACHINE BED CHECKER
+   ============================================================================ */
+function populateFileDesignSelect() {
+  document.getElementById('fileDesignSelect').innerHTML = DESIGNS.map((d, i) =>
+    `<option value="${i}">${d.sku} — ${escXml(d.title)} (${d.collection})</option>`
+  ).join('');
+}
+
+function onFileDesignChange() {
+  state.fileDesignIdx = parseInt(document.getElementById('fileDesignSelect').value, 10) || 0;
+  renderFileTab();
+}
+
+function renderFileTab() {
+  const d = DESIGNS[state.fileDesignIdx] || DESIGNS[0];
+  document.getElementById('viewer3dTitle').textContent = `3D Mesh: ${d.sku} — ${d.title} (Drag to Orbit)`;
+  document.getElementById('fileDesignInfo').innerHTML = `
+    <div class="text-sm font-bold">${escXml(d.script)}</div>
+    <div class="text-[var(--muted-foreground)]"><strong>${escXml(d.translit)}</strong> — ${escXml(d.meaning)}</div>
+    <div class="pt-1 border-t border-[var(--border)]"><strong>Machine Split:</strong> ${escXml(d.craft)}</div>
+  `;
+
+  document.getElementById('sixSizeFileTable').innerHTML = SIZE_KEYS.map(k => {
+    const s = SIZES[k];
+    const pr = getDesignPricing(d, k);
+    return `
+      <tr class="hover:bg-[var(--background)]">
+        <td class="p-2.5 font-bold">${s.code}<div class="font-normal text-[var(--muted-foreground)]">${s.label}</div></td>
+        <td class="p-2.5 font-mono">${s.wMm} &times; ${s.hMm} &times; ${s.dMm} mm<div class="text-[var(--muted-foreground)]">${s.inStr}</div></td>
+        <td class="p-2.5">${s.cncFit}</td>
+        <td class="p-2.5">${s.a1Fit}</td>
+        <td class="p-2.5 font-mono">${fmtPrice(pr.cost)}</td>
+        <td class="p-2.5 font-mono font-bold">${fmtPrice(pr.sell)} <span class="font-normal text-[var(--muted-foreground)]">(${pr.margin}%)</span></td>
+        <td class="p-2.5 whitespace-nowrap space-x-1">
+          <button onclick="downloadDesignFile(DESIGNS[state.fileDesignIdx],'${k}','stl')" class="px-2 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">1:1 .STL</button>
+          <button onclick="downloadDesignFile(DESIGNS[state.fileDesignIdx],'${k}','stl_a1')" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">A1 .STL</button>
+          <button onclick="downloadDesignFile(DESIGNS[state.fileDesignIdx],'${k}','dxf')" class="px-2 py-1 rounded border border-[var(--border)] font-semibold">.DXF</button>
+          <button onclick="downloadDesignFile(DESIGNS[state.fileDesignIdx],'${k}','svg')" class="px-2 py-1 rounded border border-[var(--border)] font-semibold">.SVG</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  if (state.activeTab === 'files') {
+    resize3dCanvas();
+    draw3dScene();
+  }
+}
+
+function downloadCurrentFile(kind) {
+  const d = DESIGNS[state.fileDesignIdx] || DESIGNS[0];
+  const sz = document.getElementById('filePreviewSize').value;
+  downloadDesignFile(d, sz, kind);
+}
+
+/* ============================================================================
+   10. TAB 4 — PRICING & MONTHLY PROFIT SIMULATOR
+   ============================================================================ */
+function renderPricingTab() {
+  const mult = parseFloat(document.getElementById('pricingTierMult')?.value || '1.25');
+  document.getElementById('masterRateTable').innerHTML = SIZE_KEYS.map(k => {
+    const s = SIZES[k];
+    const cost = Math.round(s.costINR * (0.85 + 0.15 * mult));
+    const sell = Math.round((s.sellINR * mult) / 50) * 50 - 1;
+    const trade = Math.round((sell * 0.80) / 50) * 50;
+    const bulk = Math.round((sell * 0.70) / 50) * 50;
+    const profit = sell - cost;
+    const margin = Math.round((profit / sell) * 100);
+    return `
+      <tr class="hover:bg-[var(--background)]">
+        <td class="p-2.5 font-bold">${s.code} — ${s.label}</td>
+        <td class="p-2.5 font-mono">${s.inStr} (${s.wMm}&times;${s.hMm}mm)</td>
+        <td class="p-2.5 font-mono">${fmtPrice(cost)}</td>
+        <td class="p-2.5 font-mono font-bold">${fmtPrice(sell)}</td>
+        <td class="p-2.5 font-mono">${fmtPrice(trade)}</td>
+        <td class="p-2.5 font-mono">${fmtPrice(bulk)}</td>
+        <td class="p-2.5 font-mono font-bold">${fmtPrice(profit)} <span class="font-normal text-[var(--muted-foreground)]">(${margin}%)</span></td>
+      </tr>
+    `;
+  }).join('');
+  calcCustomWall();
+  calcMonthlySim();
+}
+
+function calcCustomWall() {
+  const w = Math.max(1, parseFloat(document.getElementById('custW')?.value || '6'));
+  const h = Math.max(1, parseFloat(document.getElementById('custH')?.value || '8'));
+  const style = document.getElementById('custStyle')?.value || 'gallery';
+  const ledMult = parseFloat(document.getElementById('custLed')?.value || '1.22');
+  const sqft = w * h;
+  const baseRate = style === 'acoustic' ? 580 : (style === 'gallery' ? 920 : 1380);
+  const costRate = style === 'acoustic' ? 230 : (style === 'gallery' ? 320 : 450);
+  const retail = Math.round((sqft * baseRate * ledMult) / 100) * 100;
+  const cost = Math.round(sqft * costRate * (ledMult > 1 ? 1.12 : 1));
+  const sheets = Math.ceil(sqft / 32);
+
+  document.getElementById('customWallOutput').innerHTML = `
+    <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+      <div class="text-xs text-[var(--muted-foreground)]">Total Area / 1325 Sheets</div>
+      <div class="text-sm font-bold font-mono">${sqft.toFixed(1)} sq.ft (${sheets} sh)</div>
+    </div>
+    <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+      <div class="text-xs text-[var(--muted-foreground)]">Est. Make Cost</div>
+      <div class="text-sm font-bold font-mono">${fmtPrice(cost)}</div>
+    </div>
+    <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+      <div class="text-xs text-[var(--muted-foreground)]">Retail Quote / Gross Profit</div>
+      <div class="text-sm font-bold font-mono">${fmtPrice(retail)}</div>
+      <div class="text-xs text-[var(--muted-foreground)]">Profit: ${fmtPrice(retail - cost)} (${Math.round(((retail-cost)/retail)*100)}%)</div>
+    </div>
+  `;
+}
+
+function calcMonthlySim() {
+  const qS = parseInt(document.getElementById('simS')?.value || '25', 10);
+  const qM = parseInt(document.getElementById('simM')?.value || '12', 10);
+  const qXL = parseInt(document.getElementById('simXL')?.value || '3', 10);
+  const qXS = parseInt(document.getElementById('simXS')?.value || '30', 10);
+  document.getElementById('simValS').textContent = qS + ' / mo';
+  document.getElementById('simValM').textContent = qM + ' / mo';
+  document.getElementById('simValXL').textContent = qXL + ' / mo';
+  document.getElementById('simValXS').textContent = qXS + ' / mo';
+
+  const rev = qS * 6499 + qM * 14999 + qXL * 48000 + qXS * 1899;
+  const cost = qS * 1450 + qM * 3600 + qXL * 15500 + qXS * 480;
+  const prof = rev - cost;
+
+  document.getElementById('monthlySimOutput').innerHTML = `
+    <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+      <div class="text-xs text-[var(--muted-foreground)]">Monthly Revenue</div>
+      <div class="text-sm font-bold font-mono">${fmtPrice(rev)}</div>
+    </div>
+    <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+      <div class="text-xs text-[var(--muted-foreground)]">Est. Direct Cost</div>
+      <div class="text-sm font-bold font-mono">${fmtPrice(cost)}</div>
+    </div>
+    <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+      <div class="text-xs text-[var(--muted-foreground)]">Monthly Gross Profit</div>
+      <div class="text-sm font-bold font-mono">${fmtPrice(prof)}</div>
+      <div class="text-xs text-[var(--muted-foreground)]">${rev ? Math.round((prof/rev)*100) : 0}% GM</div>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   11. TAB 6 — CLIENT QUOTE BUILDER
+   ============================================================================ */
+function quickAddCart(sku, sizeCode) {
+  const existing = state.cart.find(c => c.sku === sku && c.size === sizeCode);
+  if (existing) existing.qty += 1;
+  else state.cart.push({ sku, size: sizeCode, qty: 1 });
+  updateCartBadge();
+  renderQuoteTab();
+}
+
+function addModalToQuote() {
+  const sz = document.getElementById('mSizeSelect').value;
+  quickAddCart(state.modalDesign.sku, sz);
+  closeModal();
+  switchTab('quote');
+}
+
+function updateCartBadge() {
+  const total = state.cart.reduce((a, b) => a + b.qty, 0);
+  document.getElementById('cartCount').textContent = total;
+}
+
+function loadSampleB2BQuote() {
+  state.cart = [
+    { sku: 'AT-H01', size: 'XL', qty: 1 },
+    { sku: 'AT-I01', size: 'XL', qty: 1 },
+    { sku: 'AT-N01', size: 'S', qty: 10 },
+    { sku: 'AT-B18', size: 'XS', qty: 20 }
+  ];
+  updateCartBadge();
+  renderQuoteTab();
+}
+
+function changeCartQty(idx, delta) {
+  state.cart[idx].qty += delta;
+  if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+  updateCartBadge();
+  renderQuoteTab();
+}
+
+function renderQuoteTab() {
+  const wrap = document.getElementById('quoteTableWrap');
+  const disc = parseFloat(document.getElementById('qDiscount')?.value || '0.20');
+  if (!state.cart.length) {
+    wrap.innerHTML = `<div class="p-6 text-center text-xs text-[var(--muted-foreground)]">Your proposal cart is empty. Click <strong>"+ Quote"</strong> on any design in the 100-Design Catalog or click <strong>"Load Sample Hotel/Builder Quote"</strong> above.</div>`;
+    return;
+  }
+
+  let subTotal = 0, totalCost = 0;
+  const rows = state.cart.map((item, idx) => {
+    const d = DESIGNS.find(x => x.sku === item.sku);
+    const pr = getDesignPricing(d, item.size);
+    const unitNet = Math.round(pr.sell * (1 - disc));
+    const lineNet = unitNet * item.qty;
+    subTotal += lineNet;
+    totalCost += pr.cost * item.qty;
+    return `
+      <tr>
+        <td class="p-2.5"><div class="font-bold">${d.sku} — ${escXml(d.title)}</div><div class="text-[var(--muted-foreground)]">${escXml(d.script)}</div></td>
+        <td class="p-2.5 font-mono">${item.size} (${SIZES[item.size].inStr})</td>
+        <td class="p-2.5 font-mono">${fmtPrice(unitNet)}</td>
+        <td class="p-2.5 whitespace-nowrap">
+          <button onclick="changeCartQty(${idx},-1)" class="px-2 py-0.5 rounded border border-[var(--border)] no-print">-</button>
+          <span class="px-2 font-mono font-bold">${item.qty}</span>
+          <button onclick="changeCartQty(${idx},1)" class="px-2 py-0.5 rounded border border-[var(--border)] no-print">+</button>
+        </td>
+        <td class="p-2.5 font-mono font-bold">${fmtPrice(lineNet)}</td>
+        <td class="p-2.5 no-print">
+          <button onclick="downloadDesignFile(DESIGNS[${d.index-1}],'${item.size}','stl')" class="px-2 py-1 rounded border border-[var(--border)] font-semibold">.STL</button>
+          <button onclick="downloadDesignFile(DESIGNS[${d.index-1}],'${item.size}','dxf')" class="px-2 py-1 rounded border border-[var(--border)] font-semibold">.DXF</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  const netProfit = subTotal - totalCost;
+  wrap.innerHTML = `
+    <table class="w-full text-left border-collapse text-xs">
+      <thead>
+        <tr class="bg-[var(--secondary)] text-[var(--secondary-foreground)] border-b border-[var(--border)]">
+          <th class="p-2.5 font-semibold">Design &amp; Inscription</th>
+          <th class="p-2.5 font-semibold">Size</th>
+          <th class="p-2.5 font-semibold">Unit Price</th>
+          <th class="p-2.5 font-semibold">Qty</th>
+          <th class="p-2.5 font-semibold">Line Total</th>
+          <th class="p-2.5 font-semibold no-print">CAD Files</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[var(--border)]">${rows}</tbody>
+      <tfoot>
+        <tr class="bg-[var(--background)] border-t-2 border-[var(--border)] font-bold">
+          <td colspan="4" class="p-3 text-right">Proposal Grand Total (${Math.round(disc*100)}% B2B Tier) — 50% Advance to Begin Production:</td>
+          <td class="p-3 font-mono text-sm">${fmtPrice(subTotal)}</td>
+          <td class="p-3 text-xs text-[var(--muted-foreground)] no-print">Est. Profit: ${fmtPrice(netProfit)}</td>
+        </tr>
+      </tfoot>
+    </table>
+  `;
+}
+
+function copyWhatsAppQuote() {
+  if (!state.cart.length) return;
+  const client = document.getElementById('qClientName').value;
+  const disc = parseFloat(document.getElementById('qDiscount').value);
+  let total = 0;
+  const lines = [`*ARCHITECTURAL STUDIO PROPOSAL — ${client}*`, `Currency: ${CURRENCIES[state.currency].label}`, ''];
+  state.cart.forEach(item => {
+    const d = DESIGNS.find(x => x.sku === item.sku);
+    const unitNet = Math.round(getDesignPricing(d, item.size).sell * (1 - disc));
+    const lineNet = unitNet * item.qty;
+    total += lineNet;
+    lines.push(`• ${d.sku} ${d.title} [${item.size} ${SIZES[item.size].inStr}] × ${item.qty} = ${fmtPrice(lineNet)}`);
+    lines.push(`   Writing: ${d.script}`);
+  });
+  lines.push('', `*Total: ${fmtPrice(total)}* (50% advance: ${fmtPrice(total/2)})`, 'Includes 2700K COB LED, acoustic backing & verified master vectors.');
+  navigator.clipboard?.writeText(lines.join('\n'));
+  const t = document.getElementById('quoteToast');
+  t.textContent = 'WhatsApp proposal summary copied to clipboard!';
+  t.classList.remove('hidden');
+  setTimeout(() => t.classList.add('hidden'), 3000);
+}
+
+/* ============================================================================
+   12. INITIALIZE APP
+   ============================================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  populateFileDesignSelect();
+  renderAudienceSelector();
+  renderCollectionPills();
+  init3dEvents();
+  setCurrency('INR');
+  loadSampleB2BQuote();
+});
+</script>
+</body>
+</html>

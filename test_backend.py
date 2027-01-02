@@ -856,11 +856,23 @@ class TestLiveHTTPAPI(unittest.TestCase):
         with zipfile.ZipFile(io.BytesIO(raw), "r") as zf:
             self.assertEqual(len(zf.namelist()), 5)
 
-        # Static staged image serving
+        # Static staged image serving + image cache header
         status, headers, raw = self._req("GET", "/images/allah-muhammad-pair.jpg")
         self.assertEqual(status, 200)
         self.assertIn("image/jpeg", headers.get("Content-Type", ""))
+        self.assertIn("max-age=86400", headers.get("Cache-Control", ""))
         self.assertGreater(len(raw), 10000)
+
+        # Phase 2 proposal route from handoff/
+        status, headers, raw = self._req("GET", "/proposal")
+        self.assertEqual(status, 200)
+        self.assertIn("text/html", headers.get("Content-Type", ""))
+        self.assertIn("B2B &amp; D2C Master Proposal", raw.decode("utf-8"))
+
+        # Raw path-traversal guard before urlparse
+        for bad_path in ("/../server.py", "/%2e%2e/server.py", "/images/%2e%2e/%2e%2e/db.py"):
+            st, _, _ = self._req("GET", bad_path)
+            self.assertEqual(st, 403, f"Expected 403 for {bad_path}, got {st}")
 
     def test_batch3_security_public_store_bootstrap_and_zikr_svg(self) -> None:
         # 1) Public /api/store/bootstrap exposes ONLY settings + active products (ZERO customer orders/PII)
@@ -905,6 +917,70 @@ class TestLiveHTTPAPI(unittest.TestCase):
             )
             self.assertEqual(st, 200)
             self.assertIn(expected_ar, json.loads(raw)["svg_mockup"])
+
+    def test_studio_session_auth_when_require_auth_enabled(self) -> None:
+        tmp = tempfile.NamedTemporaryFile(suffix=".db", delete=False)
+        tmp.close()
+        auth_srv = server.create_server("127.0.0.1", 0, db_path=tmp.name, require_auth=True)
+        port = auth_srv.server_address[1]
+        th = threading.Thread(target=auth_srv.serve_forever, daemon=True)
+        th.start()
+        try:
+            def req(method: str, path: str, body: dict | None = None, cookie: str = ""):
+                conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+                hdrs = {}
+                data = None
+                if body is not None:
+                    data = json.dumps(body).encode("utf-8")
+                    hdrs["Content-Type"] = "application/json"
+                if cookie:
+                    hdrs["Cookie"] = cookie
+                conn.request(method, path, body=data, headers=hdrs)
+                resp = conn.getresponse()
+                raw = resp.read()
+                rh = dict(resp.getheaders())
+                conn.close()
+                return resp.status, rh, raw
+
+            # Public storefront endpoints work WITHOUT Studio PIN
+            self.assertEqual(req("GET", "/api/health")[0], 200)
+            self.assertEqual(req("GET", "/api/store/bootstrap")[0], 200)
+            self.assertEqual(req("GET", "/api/orders/SLM-1001")[0], 200)
+            st_status, _, raw_status = req("GET", "/api/auth/status")
+            self.assertEqual(st_status, 200)
+            self.assertFalse(json.loads(raw_status)["authenticated"])
+            self.assertTrue(json.loads(raw_status)["auth_required"])
+
+            # Studio admin & backup endpoints MUST fail closed (401) without PIN cookie
+            for ep in ("/api/bootstrap", "/api/orders", "/api/orders/export.csv", "/api/backup/download", "/api/analytics"):
+                self.assertEqual(req("GET", ep)[0], 401, f"Expected 401 on {ep}")
+            self.assertEqual(req("PUT", "/api/settings", {"upi_id": "hacker@upi"})[0], 401)
+
+            # Wrong PIN -> 401, no cookie
+            st_bad, hdr_bad, _ = req("POST", "/api/auth/verify", {"pin": "9999"})
+            self.assertEqual(st_bad, 401)
+            self.assertNotIn("Set-Cookie", hdr_bad)
+
+            # Correct PIN -> 200 + HttpOnly session cookie
+            st_ok, hdr_ok, _ = req("POST", "/api/auth/verify", {"pin": "1234"})
+            self.assertEqual(st_ok, 200)
+            set_cookie = hdr_ok.get("Set-Cookie", "")
+            self.assertIn("salma_studio_sess=", set_cookie)
+            self.assertIn("HttpOnly", set_cookie)
+            cookie_val = set_cookie.split(";", 1)[0]
+
+            # Authenticated Studio calls succeed & session_secret never leaks
+            st_boot, _, raw_boot = req("GET", "/api/bootstrap", cookie=cookie_val)
+            self.assertEqual(st_boot, 200)
+            self.assertNotIn("session_secret", raw_boot.decode("utf-8"))
+            self.assertEqual(req("GET", "/api/orders", cookie=cookie_val)[0], 200)
+            self.assertEqual(req("GET", "/api/auth/status", cookie=cookie_val)[0], 200)
+            self.assertTrue(json.loads(req("GET", "/api/auth/status", cookie=cookie_val)[2])["authenticated"])
+        finally:
+            auth_srv.shutdown()
+            auth_srv.server_close()
+            if os.path.exists(tmp.name):
+                os.unlink(tmp.name)
 
 
 if __name__ == "__main__":

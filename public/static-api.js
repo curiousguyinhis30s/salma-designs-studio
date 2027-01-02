@@ -1,7 +1,8 @@
 /* ==========================================================================
    Salma Designs & Salma Studio OS — Dual-Mode Static API + Parametric CAD
-   Runs transparently on Python backend (localhost / 127.0.0.1 / onrender.com)
-   and enables 100% live functionality on static GitHub Pages / ?static=1.
+   Runs transparently on live Python backend (salmadesigns.whynt.co, localhost,
+   127.0.0.1, *.onrender.com) and enables 100% live functionality on static
+   GitHub Pages (*.github.io) or explicit ?static=1 preview.
    ========================================================================== */
 (function (root) {
   'use strict';
@@ -14,20 +15,7 @@
     var search = String(loc.search || '');
     if (/(?:^|[?&])static=1(?:&|$)/.test(search)) return true;
     if (proto === 'file:') return true;
-    if (
-      host === 'localhost' ||
-      host === '127.0.0.1' ||
-      host === '::1' ||
-      host.endsWith('.onrender.com')
-    ) {
-      return false;
-    }
-    if (
-      host === 'salmadesigns.whynt.co' ||
-      host === 'whynt.co' ||
-      host.endsWith('.whynt.co') ||
-      host.endsWith('.github.io')
-    ) {
+    if (host.endsWith('.github.io')) {
       return true;
     }
     return false;
@@ -4393,7 +4381,22 @@
       return { status: 200, json: computeRadar(db) };
     }
 
-    // --- Auth Verify ---
+    // --- Auth Status / Verify / Logout ---
+    if (m === 'GET' && cleanPath === '/api/auth/status') {
+      var pubAuth = sanitizeSettings(getSettingsRaw(db));
+      return {
+        status: 200,
+        json: {
+          authenticated: true,
+          auth_required: false,
+          studio_pin_len: pubAuth.studio_pin_len || 4,
+          studio_pin_is_default: pubAuth.studio_pin_is_default !== false
+        }
+      };
+    }
+    if (m === 'POST' && cleanPath === '/api/auth/logout') {
+      return { status: 200, json: { ok: true } };
+    }
     if ((m === 'POST' || m === 'GET') && cleanPath === '/api/auth/verify') {
       var expectedPin = String((db.settings && db.settings.studio_pin) || '1234').trim();
       var givenPin = String(data.pin || '').trim();

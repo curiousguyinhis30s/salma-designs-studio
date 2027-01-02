@@ -6,17 +6,20 @@ from __future__ import annotations
 
 import base64
 import datetime
+import hashlib
 import hmac
 import json
 import mimetypes
 import os
 import posixpath
+import threading
 import time
 import urllib.error
 import urllib.request
 from http import HTTPStatus
+from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import unquote, urlparse
 
 import cad_engine
@@ -42,10 +45,24 @@ class SalmaHTTPServer(ThreadingHTTPServer):
         RequestHandlerClass: type,
         db_path: Optional[str] = None,
         public_dir: Optional[str] = None,
+        generated_dir: Optional[str] = None,
+        require_auth: Optional[bool] = None,
     ) -> None:
         self.db_path = db_path or os.environ.get("SALMA_DB_PATH") or db.DEFAULT_DB_PATH
         self.public_dir = public_dir or PUBLIC_DIR
+        self.generated_dir = (
+            generated_dir
+            or os.environ.get("SALMA_GENERATED_DIR")
+            or os.path.join(self.public_dir, "images", "generated")
+        )
+        if require_auth is None:
+            self.require_auth = os.environ.get("SALMA_REQUIRE_AUTH", "0") == "1"
+        else:
+            self.require_auth = bool(require_auth)
         db.init_db(self.db_path)
+        self.session_secret = db.get_or_create_session_secret(self.db_path)
+        self._pin_failures: Dict[str, List[float]] = {}
+        self._pin_lock = threading.Lock()
         super().__init__(server_address, RequestHandlerClass)
 
 
@@ -65,6 +82,94 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
     def public_dir(self) -> str:
         return getattr(self.server, "public_dir", PUBLIC_DIR)
 
+    @property
+    def generated_dir(self) -> str:
+        return getattr(
+            self.server,
+            "generated_dir",
+            os.path.join(self.public_dir, "images", "generated"),
+        )
+
+    @property
+    def require_auth(self) -> bool:
+        return bool(getattr(self.server, "require_auth", False))
+
+    def _client_ip(self) -> str:
+        hdr = str(self.headers.get("X-Real-IP") or "").strip()
+        if hdr:
+            return hdr.split(",")[0].strip()
+        return str(self.client_address[0]) if self.client_address else "unknown"
+
+    def _sign_session(self, exp: int) -> str:
+        secret = str(getattr(self.server, "session_secret", "") or "").encode("utf-8")
+        msg = f"salma_studio:{exp}".encode("utf-8")
+        sig = hmac.new(secret, msg, hashlib.sha256).hexdigest()
+        return f"{exp}.{sig}"
+
+    def _is_studio_authed(self) -> bool:
+        raw_cookie = self.headers.get("Cookie") or ""
+        if not raw_cookie:
+            return False
+        cookie: SimpleCookie = SimpleCookie()
+        try:
+            cookie.load(raw_cookie)
+        except Exception:
+            return False
+        morsel = cookie.get("salma_studio_sess")
+        if not morsel or not morsel.value or "." not in morsel.value:
+            return False
+        exp_str, sig = morsel.value.split(".", 1)
+        try:
+            exp = int(exp_str)
+        except ValueError:
+            return False
+        if exp <= int(time.time()):
+            return False
+        expected = self._sign_session(exp).split(".", 1)[1]
+        return hmac.compare_digest(sig, expected)
+
+    def _session_cookie_header(self, clear: bool = False) -> str:
+        is_https = str(self.headers.get("X-Forwarded-Proto") or "").lower() == "https"
+        sec = "; Secure" if is_https else ""
+        if clear:
+            return f"salma_studio_sess=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0{sec}"
+        max_age = 30 * 24 * 3600
+        exp = int(time.time()) + max_age
+        val = self._sign_session(exp)
+        return f"salma_studio_sess={val}; HttpOnly; SameSite=Lax; Path=/; Max-Age={max_age}{sec}"
+
+    def _check_pin_rate_limit(self) -> bool:
+        ip = self._client_ip()
+        now = time.time()
+        window = 300.0
+        with self.server._pin_lock:  # type: ignore[attr-defined]
+            attempts = [t for t in self.server._pin_failures.get(ip, []) if now - t < window]  # type: ignore[attr-defined]
+            self.server._pin_failures[ip] = attempts  # type: ignore[attr-defined]
+            return len(attempts) < 10
+
+    def _record_pin_failure(self) -> None:
+        ip = self._client_ip()
+        now = time.time()
+        with self.server._pin_lock:  # type: ignore[attr-defined]
+            self.server._pin_failures.setdefault(ip, []).append(now)  # type: ignore[attr-defined]
+
+    def _clear_pin_failures(self) -> None:
+        ip = self._client_ip()
+        with self.server._pin_lock:  # type: ignore[attr-defined]
+            self.server._pin_failures.pop(ip, None)  # type: ignore[attr-defined]
+
+    def _require_studio_auth(self) -> bool:
+        if not self.require_auth:
+            return True
+        if self._is_studio_authed():
+            return True
+        self._send_json({"error": "Studio PIN required", "auth_required": True}, HTTPStatus.UNAUTHORIZED)
+        return False
+
+    def _has_raw_traversal(self) -> bool:
+        raw_path = (self.path or "").split("?", 1)[0].lower()
+        return ".." in raw_path or "%2e%2e" in raw_path or "%2e." in raw_path or ".%2e" in raw_path or "\\" in raw_path or "%5c" in raw_path
+
     # ------------------------------------------------------------------
     # Response helpers
     # ------------------------------------------------------------------
@@ -73,12 +178,20 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
 
-    def _send_json(self, payload: Any, status: int = HTTPStatus.OK) -> None:
+    def _send_json(
+        self,
+        payload: Any,
+        status: int = HTTPStatus.OK,
+        extra_headers: Optional[List[Tuple[str, str]]] = None,
+    ) -> None:
         raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self._send_cors_headers()
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
+        if extra_headers:
+            for hk, hv in extra_headers:
+                self.send_header(hk, hv)
         self.send_header("Content-Length", str(len(raw)))
         self.end_headers()
         self.wfile.write(raw)
@@ -126,6 +239,9 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         try:
+            if self._has_raw_traversal():
+                self._send_json({"error": "Forbidden"}, HTTPStatus.FORBIDDEN)
+                return
             path = unquote(urlparse(self.path).path)
             if path.startswith("/api/"):
                 self._handle_api_get(path)
@@ -136,6 +252,9 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         try:
+            if self._has_raw_traversal():
+                self._send_json({"error": "Forbidden"}, HTTPStatus.FORBIDDEN)
+                return
             path = unquote(urlparse(self.path).path)
             if not path.startswith("/api/"):
                 self._send_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)
@@ -148,6 +267,9 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
 
     def do_PUT(self) -> None:
         try:
+            if self._has_raw_traversal():
+                self._send_json({"error": "Forbidden"}, HTTPStatus.FORBIDDEN)
+                return
             path = unquote(urlparse(self.path).path)
             if not path.startswith("/api/"):
                 self._send_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)
@@ -160,6 +282,9 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
 
     def do_DELETE(self) -> None:
         try:
+            if self._has_raw_traversal():
+                self._send_json({"error": "Forbidden"}, HTTPStatus.FORBIDDEN)
+                return
             path = unquote(urlparse(self.path).path)
             if not path.startswith("/api/"):
                 self._send_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)
@@ -183,11 +308,47 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
                 "layers": list(cad_engine.LAYERS.keys()),
             })
             return
-        if p == "/api/bootstrap":
-            self._send_json(db.get_bootstrap(self.db_path))
+        if p == "/api/auth/status":
+            pub = db.get_public_settings(self.db_path)
+            self._send_json({
+                "authenticated": (not self.require_auth) or self._is_studio_authed(),
+                "auth_required": self.require_auth,
+                "studio_pin_len": pub.get("studio_pin_len", 4),
+                "studio_pin_is_default": pub.get("studio_pin_is_default", True),
+            })
             return
         if p == "/api/store/bootstrap":
             self._send_json(db.get_store_bootstrap(self.db_path))
+            return
+        if p == "/api/settings":
+            self._send_json(db.get_public_settings(self.db_path))
+            return
+        if p == "/api/products":
+            self._send_json(db.list_products(self.db_path))
+            return
+        if p.startswith("/api/products/"):
+            pid = int(p.split("/")[-1])
+            item = db.get_product(pid, self.db_path)
+            if not item:
+                self._send_json({"error": "Product not found"}, HTTPStatus.NOT_FOUND)
+                return
+            self._send_json(item)
+            return
+        if p.startswith("/api/orders/") and p != "/api/orders/export.csv":
+            oid = p.split("/")[-1]
+            item = db.get_order(oid, self.db_path)
+            if not item:
+                self._send_json({"error": "Order not found"}, HTTPStatus.NOT_FOUND)
+                return
+            self._send_json(item)
+            return
+
+        # Studio-only GET endpoints below require verified PIN session when SALMA_REQUIRE_AUTH=1
+        if not self._require_studio_auth():
+            return
+
+        if p == "/api/bootstrap":
+            self._send_json(db.get_bootstrap(self.db_path))
             return
         if p == "/api/analytics":
             self._send_json(db.get_analytics(self.db_path))
@@ -227,20 +388,6 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
                 cache_control="no-store",
             )
             return
-        if p == "/api/settings":
-            self._send_json(db.get_public_settings(self.db_path))
-            return
-        if p == "/api/products":
-            self._send_json(db.list_products(self.db_path))
-            return
-        if p.startswith("/api/products/"):
-            pid = int(p.split("/")[-1])
-            item = db.get_product(pid, self.db_path)
-            if not item:
-                self._send_json({"error": "Product not found"}, HTTPStatus.NOT_FOUND)
-                return
-            self._send_json(item)
-            return
         if p == "/api/orders/export.csv":
             csv_str = db.export_orders_csv(self.db_path)
             self._send_bytes(
@@ -252,14 +399,6 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
             return
         if p == "/api/orders":
             self._send_json(db.list_orders(self.db_path))
-            return
-        if p.startswith("/api/orders/"):
-            oid = p.split("/")[-1]
-            item = db.get_order(oid, self.db_path)
-            if not item:
-                self._send_json({"error": "Order not found"}, HTTPStatus.NOT_FOUND)
-                return
-            self._send_json(item)
             return
         if p == "/api/inventory":
             self._send_json(db.list_inventory(self.db_path))
@@ -278,21 +417,29 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
         body = self._read_json_body()
 
         if p == "/api/auth/verify":
+            if not self._check_pin_rate_limit():
+                self._send_json({"ok": False, "error": "Too many PIN tries. Wait 5 minutes."}, HTTPStatus.TOO_MANY_REQUESTS)
+                return
             settings = db.get_settings(self.db_path)
             expected_pin = str(settings.get("studio_pin") or "1234").strip()
             given_pin = str(body.get("pin") or "").strip()
             if hmac.compare_digest(given_pin, expected_pin):
-                self._send_json({"ok": True})
+                self._clear_pin_failures()
+                self._send_json(
+                    {"ok": True},
+                    HTTPStatus.OK,
+                    extra_headers=[("Set-Cookie", self._session_cookie_header(clear=False))],
+                )
             else:
+                self._record_pin_failure()
                 self._send_json({"ok": False, "error": "Wrong Studio PIN"}, HTTPStatus.UNAUTHORIZED)
             return
-        if p == "/api/backup/restore":
-            res = db.restore_json_snapshot(body, self.db_path)
-            self._send_json(res)
-            return
-        if p == "/api/products":
-            created = db.create_product(body, self.db_path)
-            self._send_json(created, HTTPStatus.CREATED)
+        if p == "/api/auth/logout":
+            self._send_json(
+                {"ok": True},
+                HTTPStatus.OK,
+                extra_headers=[("Set-Cookie", self._session_cookie_header(clear=True))],
+            )
             return
         if p == "/api/orders":
             created = db.create_order(body, self.db_path)
@@ -309,6 +456,19 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
                 self._send_json({"error": "Order not found"}, HTTPStatus.NOT_FOUND)
                 return
             self._send_json(approved)
+            return
+
+        # Studio-only POST endpoints below require verified PIN session when SALMA_REQUIRE_AUTH=1
+        if not self._require_studio_auth():
+            return
+
+        if p == "/api/backup/restore":
+            res = db.restore_json_snapshot(body, self.db_path)
+            self._send_json(res)
+            return
+        if p == "/api/products":
+            created = db.create_product(body, self.db_path)
+            self._send_json(created, HTTPStatus.CREATED)
             return
         if p == "/api/ai/generate-image":
             self._handle_ai_generate_image(body)
@@ -451,6 +611,8 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
         self._send_json({"error": f"Unknown endpoint: {path}"}, HTTPStatus.NOT_FOUND)
 
     def _handle_api_put(self, path: str) -> None:
+        if not self._require_studio_auth():
+            return
         p = path.rstrip("/")
         body = self._read_json_body()
 
@@ -497,6 +659,8 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
         self._send_json({"error": f"Unknown endpoint: {path}"}, HTTPStatus.NOT_FOUND)
 
     def _handle_api_delete(self, path: str) -> None:
+        if not self._require_studio_auth():
+            return
         p = path.rstrip("/")
 
         if p.startswith("/api/products/"):
@@ -622,7 +786,7 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
             })
             return
 
-        gen_dir = os.path.join(self.public_dir, "images", "generated")
+        gen_dir = self.generated_dir
         os.makedirs(gen_dir, exist_ok=True)
         ts = int(time.time() * 1000)
         fname = f"ai_{ts}.png"
@@ -639,6 +803,35 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
     # Static File Serving
     # ------------------------------------------------------------------
     def _handle_static(self, path: str) -> None:
+        # Phase 2 B2B/D2C Proposal route (archived cleanly inside handoff/)
+        if path in ("/proposal", "/proposal/"):
+            proposal_root = os.path.realpath(os.path.join(BASE_DIR, "handoff", "proposal"))
+            proposal_target = os.path.realpath(os.path.join(proposal_root, "atelier_business_proposal.html"))
+            if not proposal_target.startswith(proposal_root + os.sep) or not os.path.isfile(proposal_target):
+                self._send_json({"error": "Proposal not found"}, HTTPStatus.NOT_FOUND)
+                return
+            with open(proposal_target, "rb") as fh:
+                data = fh.read()
+            self._send_bytes(data, "text/html; charset=utf-8", HTTPStatus.OK, cache_control="no-cache, must-revalidate")
+            return
+
+        # Persistent AI-generated images (survive immutable atomic release swaps)
+        if path.startswith("/images/generated/"):
+            gen_rel = posixpath.normpath(path[len("/images/generated/"):]).lstrip("/")
+            gen_root = os.path.realpath(self.generated_dir)
+            gen_target = os.path.realpath(os.path.join(gen_root, gen_rel))
+            if not gen_target.startswith(gen_root + os.sep):
+                self._send_json({"error": "Forbidden"}, HTTPStatus.FORBIDDEN)
+                return
+            if not os.path.isfile(gen_target):
+                self._send_json({"error": f"File not found: {path}"}, HTTPStatus.NOT_FOUND)
+                return
+            ctype, _ = mimetypes.guess_type(gen_target)
+            with open(gen_target, "rb") as fh:
+                data = fh.read()
+            self._send_bytes(data, ctype or "image/png", HTTPStatus.OK, cache_control="public, max-age=86400")
+            return
+
         route_map = {
             "/": "index.html",
             "/studio": "studio.html",
@@ -670,7 +863,7 @@ class SalmaRequestHandler(BaseHTTPRequestHandler):
         if ctype.startswith("text/") or ctype in ("application/javascript", "image/svg+xml"):
             ctype = f"{ctype}; charset=utf-8"
 
-        cache_ctrl = "no-cache, must-revalidate"
+        cache_ctrl = "public, max-age=86400" if path.startswith("/images/") else "no-cache, must-revalidate"
         with open(target, "rb") as fh:
             data = fh.read()
         self._send_bytes(data, ctype, HTTPStatus.OK, cache_control=cache_ctrl)
@@ -681,8 +874,17 @@ def create_server(
     port: int = 8787,
     db_path: Optional[str] = None,
     public_dir: Optional[str] = None,
+    generated_dir: Optional[str] = None,
+    require_auth: Optional[bool] = None,
 ) -> SalmaHTTPServer:
-    return SalmaHTTPServer((host, port), SalmaRequestHandler, db_path=db_path, public_dir=public_dir)
+    return SalmaHTTPServer(
+        (host, port),
+        SalmaRequestHandler,
+        db_path=db_path,
+        public_dir=public_dir,
+        generated_dir=generated_dir,
+        require_auth=require_auth,
+    )
 
 
 def main() -> None:

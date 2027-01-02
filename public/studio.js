@@ -430,6 +430,9 @@
     document.body.classList.remove('is-pin-locked');
     state.pinBuffer = '';
     renderPinDots(false);
+    if (!state.dataLoaded) {
+      loadStudioData();
+    }
     if (!silent) showToast('Studio unlocked', 'emerald');
   }
 
@@ -439,6 +442,7 @@
     } catch (_) {
       // Ignore restricted storage
     }
+    fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
     openPinOverlay();
     showToast('Studio locked');
   }
@@ -7251,11 +7255,9 @@
     });
   }
 
-  async function init() {
-    initPinGate();
-    initQuickGuide();
-    setCncUiMode('simple');
-    bindEvents();
+  async function loadStudioData() {
+    if (state.loadingData) return;
+    state.loadingData = true;
     try {
       const [bootRes, analyticsRes, radarRes] = await Promise.allSettled([
         apiJson('/api/bootstrap'),
@@ -7270,10 +7272,16 @@
         state.inventory = data.inventory || [];
         state.remnants = data.remnants || [];
         state.social_posts = data.social_posts || [];
+        state.dataLoaded = true;
         if (state.settings.default_currency === 'MYR') state.currency = 'MYR';
-        if (state.settings.instagram_handle) $('visHandle').value = state.settings.instagram_handle;
+        if (state.settings.instagram_handle && $('visHandle')) $('visHandle').value = state.settings.instagram_handle;
       } else {
-        showToast(`Offline mode: ${bootRes.reason?.message || 'Bootstrap failed'}`);
+        const msg = String(bootRes.reason?.message || '');
+        if (/401|Studio PIN required/i.test(msg)) {
+          openPinOverlay();
+          return;
+        }
+        showToast(`Offline mode: ${msg || 'Bootstrap failed'}`);
       }
       if (analyticsRes.status === 'fulfilled') {
         state.analytics = analyticsRes.value;
@@ -7286,6 +7294,8 @@
       }
     } catch (err) {
       showToast(`Offline mode: ${err.message}`);
+    } finally {
+      state.loadingData = false;
     }
 
     hydrateSettingsForm();
@@ -7299,6 +7309,43 @@
     updateRailCounters();
     updatePinUiStatus();
 
+    const hashTab = window.location.hash.replace('#', '');
+    switchTab(TAB_META[hashTab] ? hashTab : (state.tab || 'overview'));
+  }
+
+  async function init() {
+    initPinGate();
+    initQuickGuide();
+    setCncUiMode('simple');
+    bindEvents();
+
+    let serverAuthed = true;
+    try {
+      const stRes = await fetch('/api/auth/status');
+      if (stRes.ok) {
+        const st = await stRes.json();
+        if (st.studio_pin_len) state.settings.studio_pin_len = st.studio_pin_len;
+        if (typeof st.studio_pin_is_default === 'boolean') {
+          state.settings.studio_pin_is_default = st.studio_pin_is_default;
+        }
+        if (st.auth_required && !st.authenticated) {
+          serverAuthed = false;
+          try { sessionStorage.removeItem('salma_studio_unlocked'); } catch (_) {}
+          openPinOverlay();
+        } else if (st.auth_required && st.authenticated) {
+          unlockStudio(true);
+        }
+      }
+    } catch (_) {
+      // Fallback to direct load on older/offline servers
+    }
+
+    if (serverAuthed) {
+      await loadStudioData();
+    } else {
+      updatePinUiStatus();
+    }
+
     // Honest static demo indicator when running on GitHub Pages / ?static=1
     if (window.SALMA_STATIC_MODE) {
       const railStatus = $('studioRailLiveStatus');
@@ -7309,9 +7356,6 @@
         siteBadge.className = 'status-pill status-brass';
       }
     }
-
-    const hashTab = window.location.hash.replace('#', '');
-    switchTab(TAB_META[hashTab] ? hashTab : 'overview');
 
     if (document.fonts) {
       Promise.allSettled([

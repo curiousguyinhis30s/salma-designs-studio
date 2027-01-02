@@ -11,6 +11,7 @@ import hashlib
 import io
 import json
 import os
+import secrets
 import sqlite3
 import tempfile
 from typing import Any, Dict, List, Optional, Tuple
@@ -980,8 +981,9 @@ def get_settings(db_path: Optional[str] = None) -> Dict[str, Any]:
 
 
 def sanitize_settings(settings: Dict[str, Any]) -> Dict[str, Any]:
-    """Return a public-safe settings copy that masks gemini_api_key and never exposes plaintext studio_pin."""
+    """Return a public-safe settings copy that masks gemini_api_key and never exposes plaintext studio_pin or session_secret."""
     out = dict(settings)
+    out.pop("session_secret", None)
     raw_key = str(out.get("gemini_api_key") or "").strip()
     env_key = str(os.environ.get("GEMINI_API_KEY") or "").strip()
     out["gemini_configured"] = bool(raw_key or env_key)
@@ -992,6 +994,26 @@ def sanitize_settings(settings: Dict[str, Any]) -> Dict[str, Any]:
     out["studio_pin_len"] = max(4, min(6, len(raw_pin)))
     out["studio_pin"] = ""
     return out
+
+
+def get_or_create_session_secret(db_path: Optional[str] = None) -> str:
+    """Return a persistent server-only HMAC secret for Studio session cookies."""
+    conn = get_conn(db_path)
+    try:
+        row = conn.execute("SELECT value FROM settings WHERE key = 'session_secret'").fetchone()
+        if row and str(row["value"] or "").strip():
+            return str(row["value"]).strip()
+        secret = secrets.token_hex(32)
+        with conn:
+            conn.execute(
+                "INSERT INTO settings (key, value) VALUES ('session_secret', ?) "
+                "ON CONFLICT(key) DO NOTHING",
+                (secret,),
+            )
+            row2 = conn.execute("SELECT value FROM settings WHERE key = 'session_secret'").fetchone()
+            return str(row2["value"]).strip() if row2 else secret
+    finally:
+        conn.close()
 
 
 def get_public_settings(db_path: Optional[str] = None) -> Dict[str, Any]:
@@ -1022,6 +1044,7 @@ def update_settings(updates: Dict[str, Any], db_path: Optional[str] = None) -> D
                     "studio_pin_is_default",
                     "pin_is_custom",
                     "studio_pin_len",
+                    "session_secret",
                 ):
                     continue
                 if k == "gemini_api_key" and str(v).strip() == "" and not clear_gemini:
@@ -1943,8 +1966,9 @@ def export_json_snapshot(db_path: Optional[str] = None) -> Dict[str, Any]:
     conn = get_conn(db_path)
     try:
         raw_settings = {
-            r["key"]: ("" if r["key"] == "gemini_api_key" else r["value"])
+            r["key"]: ("" if r["key"] in ("gemini_api_key", "session_secret") else r["value"])
             for r in conn.execute("SELECT key, value FROM settings").fetchall()
+            if r["key"] != "session_secret"
         }
         return {
             "version": "2.0",

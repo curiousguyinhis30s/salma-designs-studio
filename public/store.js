@@ -815,7 +815,7 @@
     const host = String(window.location && window.location.hostname ? window.location.hostname : '').toLowerCase();
     const search = String(window.location && window.location.search ? window.location.search : '');
     if (/(?:^|[?&])static=1(?:&|$)/.test(search)) return true;
-    if (host === 'salmadesigns.whynt.co' || host.endsWith('.whynt.co') || host.endsWith('.github.io')) return true;
+    if (host.endsWith('.github.io')) return true;
     return false;
   }
 

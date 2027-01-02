@@ -874,6 +874,12 @@ class TestLiveHTTPAPI(unittest.TestCase):
             st, _, _ = self._req("GET", bad_path)
             self.assertEqual(st, 403, f"Expected 403 for {bad_path}, got {st}")
 
+        # HEAD support for link-preview crawlers & uptime probes
+        st_head, hdr_head, raw_head = self._req("HEAD", "/")
+        self.assertEqual(st_head, 200)
+        self.assertIn("text/html", hdr_head.get("Content-Type", ""))
+        self.assertEqual(raw_head, b"")
+
     def test_batch3_security_public_store_bootstrap_and_zikr_svg(self) -> None:
         # 1) Public /api/store/bootstrap exposes ONLY settings + active products (ZERO customer orders/PII)
         status, _, raw = self._req("GET", "/api/store/bootstrap")

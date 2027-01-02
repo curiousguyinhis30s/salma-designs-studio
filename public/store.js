@@ -735,9 +735,14 @@
     settings: { ...FALLBACK_SETTINGS },
     products: [...FALLBACK_PRODUCTS],
     currency: 'INR',
-    category: 'All',
+    view: 'designs',
+    category: 'Popular',
     curtainPct: 50,
     craftTab: 'front',
+    lightbox: {
+      product: null,
+      night: false
+    },
     nameplate: {
       shape: 'wood-star',
       blessing: 'مَا شَاءَ اللَّهُ',
@@ -1157,6 +1162,56 @@
   }
 
   /* ========================================================================
+     2B. Compact Workspace View Switcher (Zero-Endless-Scroll Navigation)
+     ======================================================================== */
+
+  function setWorkspaceView(view, shouldScroll = false) {
+    const valid = ['designs', 'nameplate', 'wall', 'bundles', 'about'];
+    const target = valid.includes(view) ? view : 'designs';
+    state.view = target;
+
+    document.querySelectorAll('[data-view-panel]').forEach((panel) => {
+      panel.hidden = panel.dataset.viewPanel !== target;
+    });
+
+    document.querySelectorAll('#workspaceBar .ws-tab').forEach((tab) => {
+      const active = tab.dataset.view === target;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('.header-nav a[data-view-link]').forEach((link) => {
+      link.classList.toggle('is-active', link.dataset.viewLink === target);
+    });
+
+    if (target === 'wall') {
+      requestAnimationFrame(() => renderWallStudio());
+    } else if (target === 'nameplate') {
+      requestAnimationFrame(() => renderNameplateStudio());
+    } else if (target === 'bundles') {
+      requestAnimationFrame(() => renderBundleBuilder());
+    }
+
+    if (shouldScroll) {
+      const bar = $('workspaceBar');
+      if (bar) {
+        const y = bar.getBoundingClientRect().top + window.scrollY - 68;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }
+  }
+
+  function setActiveCategory(cat) {
+    state.category = cat || 'Popular';
+    document.querySelectorAll('#categoryTabs .cat-tab').forEach((t) => {
+      const active = t.dataset.cat === state.category;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    renderProducts();
+  }
+
+  /* ========================================================================
      3. 19-Design Volume Collection Grid
      ======================================================================== */
 
@@ -1164,17 +1219,32 @@
     const grid = $('productGrid');
     if (!grid) return;
 
-    const visible = state.products.filter((p) => {
-      const active = p.active !== 0 && p.active !== false;
-      if (!active) return false;
-      if (state.category === 'All') return true;
-      if (state.category === 'Under999') {
-        return state.currency === 'MYR'
+    const activeAll = state.products.filter((p) => p.active !== 0 && p.active !== false);
+    let visible;
+    if (state.category === 'Popular') {
+      visible = activeAll.slice(0, 6);
+    } else if (state.category === 'All') {
+      visible = activeAll;
+    } else if (state.category === 'Under999') {
+      visible = activeAll.filter((p) =>
+        state.currency === 'MYR'
           ? getClassicPrice(p, 'MYR') <= 99
-          : getClassicPrice(p, 'INR') <= 999;
-      }
-      return normalizeCategory(p.category) === state.category;
-    });
+          : getClassicPrice(p, 'INR') <= 999
+      );
+    } else {
+      visible = activeAll.filter((p) => normalizeCategory(p.category) === state.category);
+    }
+
+    const moreWrap = $('collectionMoreWrap');
+    const moreBtn = $('btnShowAllDesigns');
+    if (moreWrap && moreBtn) {
+      const showMore = state.category === 'Popular' && activeAll.length > 6;
+      moreWrap.hidden = !showMore;
+      moreBtn.textContent = `Show all ${activeAll.length} designs`;
+    }
+
+    const allTab = document.querySelector('#categoryTabs .cat-tab[data-cat="All"]');
+    if (allTab) allTab.textContent = `All (${activeAll.length})`;
 
     if (!visible.length) {
       grid.innerHTML = '<div class="empty-state">No frames in this section right now. Tap All to see every design.</div>';
@@ -1196,10 +1266,15 @@
 
       return `
         <article class="product-card" data-product-id="${escapeAttr(p.id)}">
-          <div class="product-media" data-open-id="${escapeAttr(p.id)}" role="button" tabindex="0" aria-label="Order ${escapeAttr(title)}">
+          <div class="product-media" data-open-id="${escapeAttr(p.id)}" role="button" tabindex="0" aria-label="View ${escapeAttr(title)}">
             <img src="${escapeAttr(baseImg)}" alt="${escapeAttr(title)}" width="1152" height="864" loading="lazy">
             ${nightOverlay}
             ${badgeHtml}
+            <button type="button" class="product-zoom-btn" data-zoom-id="${escapeAttr(p.id)}" aria-label="Zoom ${escapeAttr(title)} full screen" title="View big photo">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
           </div>
           <div class="product-meta">
             <div>
@@ -1211,7 +1286,7 @@
                 <span class="product-price">${formatMoney(basePrice)}</span>
                 ${ledExtra > 0 ? `<span class="product-led-note">+${formatMoney(ledExtra)} LED</span>` : ''}
               </div>
-              <button type="button" class="configure-pill" data-open-id="${escapeAttr(p.id)}">Order</button>
+              <button type="button" class="configure-pill" data-open-id="${escapeAttr(p.id)}">View</button>
             </div>
           </div>
         </article>
@@ -1227,6 +1302,14 @@
       card.addEventListener('click', (e) => {
         if (e.target.closest('button')) return;
         openHandler();
+      });
+    });
+
+    grid.querySelectorAll('button[data-zoom-id]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const prod = state.products.find((item) => String(item.id) === btn.dataset.zoomId);
+        if (prod) openLightbox(prod, false);
       });
     });
 
@@ -3059,6 +3142,8 @@
     $('drawerTitle').textContent = product.title || product.name || 'Order Frame';
     $('drawerSize').textContent = product.size || product.size_label || '';
     $('cfgInscription').value = '';
+    const extraToggle = $('cfgExtraToggle');
+    if (extraToggle) extraToggle.open = false;
     const fb = $('cfgFeedback');
     fb.hidden = true;
     fb.className = 'cfg-feedback';
@@ -3071,7 +3156,55 @@
     $('drawerBackdrop').setAttribute('aria-hidden', 'false');
     $('configDrawer').classList.add('is-open');
     $('configDrawer').setAttribute('aria-hidden', 'false');
+    const scroller = document.querySelector('#configDrawer .drawer-scroll');
+    if (scroller) scroller.scrollTop = 0;
     syncBodyScrollLock();
+  }
+
+  function openLightbox(product, night = false) {
+    if (!product) return;
+    state.lightbox.product = product;
+    state.lightbox.night = Boolean(night);
+    if ($('lightboxStage')) $('lightboxStage').classList.remove('is-zoomed');
+    syncLightboxUI();
+    const lb = $('photoLightbox');
+    if (lb) {
+      lb.classList.add('is-open');
+      lb.setAttribute('aria-hidden', 'false');
+    }
+    syncBodyScrollLock();
+  }
+
+  function closeLightbox() {
+    if ($('lightboxStage')) $('lightboxStage').classList.remove('is-zoomed');
+    const lb = $('photoLightbox');
+    if (lb) {
+      lb.classList.remove('is-open');
+      lb.setAttribute('aria-hidden', 'true');
+    }
+    syncBodyScrollLock();
+  }
+
+  function syncLightboxUI() {
+    const p = state.lightbox.product;
+    if (!p) return;
+    const pair = isPairProduct(p);
+    const img = $('lightboxImg');
+    const stage = $('lightboxStage');
+    if (img) {
+      img.src = pair ? (state.lightbox.night ? PAIR_NIGHT_IMG : PAIR_DAY_IMG) : (p.image || p.image_url || PAIR_NIGHT_IMG);
+      img.alt = p.title || p.name || '';
+    }
+    if (stage) {
+      stage.classList.toggle('is-evening', state.lightbox.night);
+      stage.classList.toggle('is-simulated', !pair);
+    }
+    if ($('lightboxTitle')) $('lightboxTitle').textContent = p.title || p.name || 'Wall Frame';
+    const price = state.lightbox.night ? getLedPrice(p) : getClassicPrice(p);
+    const sz = p.size || p.size_label || '';
+    if ($('lightboxMeta')) $('lightboxMeta').textContent = [sz, formatMoney(price)].filter(Boolean).join(' · ');
+    if ($('btnLightboxDay')) $('btnLightboxDay').classList.toggle('is-active', !state.lightbox.night);
+    if ($('btnLightboxNight')) $('btnLightboxNight').classList.toggle('is-active', state.lightbox.night);
   }
 
   function closeDrawer() {
@@ -3106,10 +3239,21 @@
     document.querySelectorAll('#finishOptions .finish-card').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.finish === state.drawer.finish);
     });
+    if ($('drawerFinishLabel')) {
+      $('drawerFinishLabel').textContent = state.drawer.finish;
+    }
 
     document.querySelectorAll('#powerOptions .power-row').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.power === state.drawer.power);
     });
+    if ($('drawerPowerHint')) {
+      const hints = {
+        nonled: 'Raised 3D gold Arabic lettering on wood & dark felt.',
+        plug_in: 'Soft warm yellow wall glow with slim plug-in adapter.',
+        cordless: 'USB-C rechargeable battery · zero wall wire needed.'
+      };
+      $('drawerPowerHint').textContent = hints[state.drawer.power] || hints.nonled;
+    }
   }
 
   function updateDrawerTotals() {
@@ -3243,6 +3387,7 @@
 
   function syncBodyScrollLock() {
     const anyOpen =
+      ($('photoLightbox') && $('photoLightbox').classList.contains('is-open')) ||
       ($('configDrawer') && $('configDrawer').classList.contains('is-open')) ||
       ($('bagDrawer') && $('bagDrawer').classList.contains('is-open')) ||
       ($('orderBookedModal') && $('orderBookedModal').classList.contains('is-open'));
@@ -3614,7 +3759,7 @@
     const delStatus = $('bagDeliveryStatus');
     if (delStatus) {
       delStatus.textContent = calc.freeDelivery ? 'FREE ✓' : 'Standard';
-      delStatus.style.color = calc.freeDelivery ? 'var(--pine)' : '';
+      delStatus.style.color = calc.freeDelivery ? 'var(--brass)' : '';
     }
 
     $('bagFinalTotal').textContent = formatMoney(calc.finalTotal);
@@ -3864,17 +4009,78 @@
       });
     });
 
-    document.querySelectorAll('#categoryTabs .cat-tab').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('#categoryTabs .cat-tab').forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        state.category = tab.dataset.cat;
-        renderProducts();
+    // Workspace mode tabs (zero-endless-scroll switcher)
+    document.querySelectorAll('#workspaceBar .ws-tab').forEach((tab) => {
+      tab.addEventListener('click', () => setWorkspaceView(tab.dataset.view, true));
+    });
+    document.querySelectorAll('[data-view-link]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        setWorkspaceView(link.dataset.viewLink, true);
       });
     });
+    document.querySelectorAll('[data-view-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => setWorkspaceView(btn.dataset.viewJump, true));
+    });
+    if ($('btnShowAllDesigns')) {
+      $('btnShowAllDesigns').addEventListener('click', () => setActiveCategory('All'));
+    }
+
+    document.querySelectorAll('#categoryTabs .cat-tab').forEach((tab) => {
+      tab.addEventListener('click', () => setActiveCategory(tab.dataset.cat));
+    });
+
+    // Full-screen photo lightbox bindings
+    if ($('btnDrawerZoom')) {
+      $('btnDrawerZoom').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.drawer.product) openLightbox(state.drawer.product, state.drawer.night);
+      });
+    }
+    if ($('drawerPreview')) {
+      $('drawerPreview').addEventListener('click', (e) => {
+        if (e.target.closest('.drawer-light-toggle') || e.target.closest('#btnDrawerZoom')) return;
+        if (state.drawer.product) openLightbox(state.drawer.product, state.drawer.night);
+      });
+      $('drawerPreview').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (state.drawer.product) openLightbox(state.drawer.product, state.drawer.night);
+        }
+      });
+    }
+    if ($('lightboxClose')) $('lightboxClose').addEventListener('click', closeLightbox);
+    if ($('lightboxStage')) {
+      $('lightboxStage').addEventListener('click', (e) => {
+        if (e.target === $('lightboxStage')) {
+          closeLightbox();
+        } else if (e.target === $('lightboxImg')) {
+          $('lightboxStage').classList.toggle('is-zoomed');
+        }
+      });
+    }
+    if ($('btnLightboxDay')) {
+      $('btnLightboxDay').addEventListener('click', () => {
+        state.lightbox.night = false;
+        syncLightboxUI();
+      });
+    }
+    if ($('btnLightboxNight')) {
+      $('btnLightboxNight').addEventListener('click', () => {
+        state.lightbox.night = true;
+        syncLightboxUI();
+      });
+    }
+    if ($('btnLightboxOrder')) {
+      $('btnLightboxOrder').addEventListener('click', () => {
+        const prod = state.lightbox.product;
+        const night = state.lightbox.night;
+        closeLightbox();
+        if (prod) {
+          openDrawer(prod, { power: night ? 'plug_in' : 'nonled', night });
+        }
+      });
+    }
 
     $('drawerBackdrop').addEventListener('click', closeDrawer);
     $('drawerClose').addEventListener('click', closeDrawer);
@@ -3886,8 +4092,7 @@
     $('bagClose').addEventListener('click', closeBagDrawer);
     $('btnBagBrowse').addEventListener('click', () => {
       closeBagDrawer();
-      const col = $('collection');
-      if (col) col.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setWorkspaceView('designs', true);
     });
     ['bagCustomer', 'bagArea', 'bagPhone'].forEach((id) => {
       const el = $(id);
@@ -3906,7 +4111,9 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      if ($('orderBookedModal').classList.contains('is-open')) {
+      if ($('photoLightbox') && $('photoLightbox').classList.contains('is-open')) {
+        closeLightbox();
+      } else if ($('orderBookedModal').classList.contains('is-open')) {
         closeOrderBookedModal();
       } else if ($('bagDrawer').classList.contains('is-open')) {
         closeBagDrawer();
@@ -3915,12 +4122,14 @@
       }
     });
 
-    $('btnDrawerDay').addEventListener('click', () => {
+    $('btnDrawerDay').addEventListener('click', (e) => {
+      e.stopPropagation();
       state.drawer.night = false;
       syncDrawerUI();
     });
 
-    $('btnDrawerNight').addEventListener('click', () => {
+    $('btnDrawerNight').addEventListener('click', (e) => {
+      e.stopPropagation();
       state.drawer.night = true;
       syncDrawerUI();
     });
@@ -3963,6 +4172,7 @@
     initBundleBuilder();
     initWallStudio();
     bindGlobalEvents();
+    setWorkspaceView('designs', false);
     renderBag();
 
     try {

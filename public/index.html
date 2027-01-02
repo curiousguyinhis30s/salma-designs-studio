@@ -72,11 +72,11 @@
       </a>
 
       <nav class="header-nav" aria-label="Primary">
-        <a href="#collection">Designs</a>
-        <a href="#nameplate-studio">Nameplates</a>
-        <a href="#bundle-builder">Combo Sets</a>
-        <a href="#wall-preview">Wall Preview</a>
-        <a href="#stories">Reviews</a>
+        <a href="#collection" data-view-link="designs" class="is-active">Designs</a>
+        <a href="#nameplate-studio" data-view-link="nameplate">Nameplates</a>
+        <a href="#wall-preview" data-view-link="wall">Wall Preview</a>
+        <a href="#bundle-builder" data-view-link="bundles">Combo Sets</a>
+        <a href="#craft" data-view-link="about">About &amp; FAQ</a>
       </nav>
 
       <div class="header-actions">
@@ -114,12 +114,12 @@
           <p class="hero-subline" id="heroSubline">Starts at ₹499 · Teak wood, dark felt &amp; warm LED.</p>
 
           <div class="hero-actions">
-            <a href="#collection" class="btn btn-espresso">See Designs</a>
-            <a href="#" id="heroWaBtn" class="btn btn-outline-pine" target="_blank" rel="noopener">
+            <a href="#collection" data-view-link="designs" class="btn btn-espresso">See Designs</a>
+            <a href="#" id="heroWaBtn" class="btn btn-outline-espresso" target="_blank" rel="noopener">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M20.5 11.8a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.2-4.3a8.5 8.5 0 1 1 15.8-4.4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
               </svg>
-              <span>WhatsApp Us</span>
+              <span>WhatsApp</span>
             </a>
           </div>
 
@@ -134,15 +134,15 @@
           <dl class="hero-specs" aria-label="Store highlights">
             <div class="spec-item">
               <dt id="heroSpecFrom">Direct Workshop</dt>
-              <dd>No middleman markup</dd>
+              <dd>Royapettah, Chennai</dd>
             </div>
             <div class="spec-item">
-              <dt>Warm LED Light</dt>
+              <dt>Warm LED</dt>
               <dd>Plug-in or cordless</dd>
             </div>
             <div class="spec-item">
-              <dt id="heroSpecDelivery">48 hr Chennai Delivery</dt>
-              <dd>Safe foam-packed box</dd>
+              <dt id="heroSpecDelivery">48 hr Delivery</dt>
+              <dd>50% UPI · Foam-packed</dd>
             </div>
           </dl>
         </div>
@@ -208,25 +208,36 @@
       </div>
     </section>
 
+    <!-- Compact Workspace Switcher (Eliminates Endless Scrolling) -->
+    <div class="workspace-nav-wrap" id="workspaceBar">
+      <div class="container">
+        <div class="workspace-nav" role="tablist" aria-label="Store sections">
+          <button type="button" class="ws-tab is-active" role="tab" aria-selected="true" data-view="designs">Designs</button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-view="nameplate">Nameplates</button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-view="wall">Wall</button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-view="bundles">Combos</button>
+          <button type="button" class="ws-tab" role="tab" aria-selected="false" data-view="about">About</button>
+        </div>
+      </div>
+    </div>
+
     <!-- 19-Design Volume Collection Grid -->
-    <section class="collection-section" id="collection">
+    <section class="collection-section" id="collection" data-view-panel="designs">
       <div class="container">
         <div class="collection-head">
           <div>
-            <p class="eyebrow">
-              <span class="eyebrow-rule" aria-hidden="true"></span>
-              <span>19 Ready Designs · Classic &amp; Warm LED</span>
-            </p>
-            <h2 class="section-title">Our Wall Frames</h2>
+            <h2 class="section-title">Wall Frames</h2>
+            <p class="collection-sub">Tap any frame for big photo, finish &amp; instant order.</p>
           </div>
 
           <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Filter designs">
-            <button type="button" class="cat-tab is-active" role="tab" aria-selected="true" data-cat="All">All</button>
+            <button type="button" class="cat-tab is-active" role="tab" aria-selected="true" data-cat="Popular">Popular</button>
+            <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="All">All (19)</button>
             <button type="button" class="cat-tab cat-tab-deal" id="tabUnder999" role="tab" aria-selected="false" data-cat="Under999">Under ₹999</button>
-            <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="Pairs">Allah &amp; Muhammad</button>
-            <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="Makkah &amp; Madinah">Makkah &amp; Madinah</button>
-            <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="Frames">Frames</button>
-            <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="Main Door">Main Door</button>
+            <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="Pairs">Pairs</button>
+            <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="Makkah &amp; Madinah">Makkah</button>
+            <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="Frames">Single</button>
+            <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="Main Door">Door</button>
             <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="Gifts">Gifts</button>
           </div>
         </div>
@@ -234,11 +245,36 @@
         <div class="product-grid" id="productGrid">
           <!-- Populated live from /api/bootstrap -->
         </div>
+
+        <div class="collection-more-wrap" id="collectionMoreWrap">
+          <button type="button" id="btnShowAllDesigns" class="btn btn-outline-espresso collection-more-btn">
+            Show all 19 designs
+          </button>
+        </div>
+
+        <div class="quick-tools-strip" aria-label="More workshop tools">
+          <button type="button" class="quick-tool-pill" data-view-jump="nameplate">
+            <span>Custom Door Nameplate</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+          <button type="button" class="quick-tool-pill" data-view-jump="wall">
+            <span>Try on Your Wall</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+          <button type="button" class="quick-tool-pill" data-view-jump="bundles">
+            <span>Room Combo Sets (Save 12%)</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+          <button type="button" class="quick-tool-pill" data-view-jump="about">
+            <span>Reviews, Quality &amp; FAQ</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- Dark Build Quality & Easy Hanging Interlude -->
-    <section class="craft-section" id="craft">
+    <section class="craft-section" id="craft" data-view-panel="about" hidden>
       <div class="container craft-grid">
         <figure class="craft-media">
           <div class="craft-switcher" role="tablist" aria-label="Inspect front look or back side and safe box">
@@ -342,7 +378,7 @@
     </section>
 
     <!-- SUPERCHARGED Custom Family Nameplate Studio -->
-    <section class="nameplate-section" id="nameplate-studio">
+    <section class="nameplate-section" id="nameplate-studio" data-view-panel="nameplate" hidden>
       <div class="container">
         <div class="section-head-split">
           <div>
@@ -625,7 +661,7 @@
     </section>
 
     <!-- Combo Sets — Save 12% -->
-    <section class="bundle-section" id="bundle-builder">
+    <section class="bundle-section" id="bundle-builder" data-view-panel="bundles" hidden>
       <div class="container">
         <div class="bundle-card">
           <div class="section-head-split bundle-head">
@@ -783,7 +819,7 @@
     </section>
 
     <!-- UPGRADED "See It On Your Wall" Real-Room Photo Preview 2.0 -->
-    <section class="wall-section" id="wall-preview">
+    <section class="wall-section" id="wall-preview" data-view-panel="wall" hidden>
       <div class="container">
         <div class="wall-head">
           <div>
@@ -1032,7 +1068,7 @@
     </section>
 
     <!-- REAL CHENNAI & KL CUSTOMER STORIES -->
-    <section class="stories-section" id="stories">
+    <section class="stories-section" id="stories" data-view-panel="about" hidden>
       <div class="container">
         <div class="section-head-split">
           <div>
@@ -1109,7 +1145,7 @@
       </div>
     </section>
     <!-- Compact 4-Item Chennai FAQ -->
-    <section class="faq-section" id="faq">
+    <section class="faq-section" id="faq" data-view-panel="about" hidden>
       <div class="container">
         <div class="faq-head">
           <p class="eyebrow">
@@ -1141,7 +1177,7 @@
     </section>
 
     <!-- Human Founder Section: Made by Salma in Chennai -->
-    <section class="workshop-section" id="workshop-story">
+    <section class="workshop-section" id="workshop-story" data-view-panel="about" hidden>
       <div class="container workshop-grid">
         <figure class="workshop-media">
           <div class="workshop-frame">
@@ -1202,14 +1238,14 @@
 
   <!-- Sticky Mobile Thumb Bar (< 768px) -->
   <div class="mobile-thumb-bar">
-    <a href="#collection" class="btn btn-outline-espresso">Designs</a>
+    <a href="#collection" data-view-link="designs" class="btn btn-outline-espresso">Designs</a>
     <button type="button" id="mobileBagBtn" class="btn btn-espresso mobile-bag-btn" aria-label="Open shopping bag">
       <span>Bag (<span id="mobileBagCount">0</span>)</span>
     </button>
     <a href="#" id="mobileWaBtn" class="btn btn-pine" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 
-  <!-- Slide-Over 100dvh Order Drawer -->
+  <!-- Slide-Over 100dvh Minimal Big-Photo Order Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
   <aside class="config-drawer" id="configDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="drawer-header">
@@ -1224,104 +1260,111 @@
       </button>
     </div>
 
-    <!-- Compact Always-Visible Preview + Daylight / Warm LED Toggle -->
-    <div class="drawer-preview-band" id="drawerPreviewBand">
-      <div class="drawer-thumb" id="drawerPreview">
-        <img src="/images/allah-muhammad-night.jpg" alt="" id="drawerPhoto">
-      </div>
-      <div class="drawer-preview-meta">
-        <div class="drawer-live-price">
-          <span class="drawer-price-val" id="drawerHeaderPrice">₹999</span>
-          <span class="drawer-price-sub" id="drawerHeaderAdvance">50% UPI to order ₹500</span>
-        </div>
-        <div class="drawer-light-toggle" role="group" aria-label="Preview lighting">
-          <button type="button" id="btnDrawerDay" class="is-active">Daylight</button>
-          <button type="button" id="btnDrawerNight">Warm LED</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Scrollable Order Options -->
+    <!-- Scrollable Big Photo + Minimal Options -->
     <div class="drawer-scroll">
+      <!-- Big Full-Width Zoomable Product Stage -->
+      <div class="drawer-hero-wrap" id="drawerPreviewBand">
+        <div class="drawer-thumb drawer-hero-stage" id="drawerPreview" role="button" tabindex="0" aria-label="Tap to zoom photo full screen">
+          <img src="/images/allah-muhammad-night.jpg" alt="" id="drawerPhoto">
+          <div class="drawer-stage-controls" id="drawerStageControls">
+            <div class="drawer-light-toggle" role="group" aria-label="Preview lighting">
+              <button type="button" id="btnDrawerDay" class="is-active">Daylight</button>
+              <button type="button" id="btnDrawerNight">Warm LED</button>
+            </div>
+            <button type="button" class="drawer-zoom-pill" id="btnDrawerZoom" aria-label="View full screen photo">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Zoom</span>
+            </button>
+          </div>
+        </div>
+        <div class="drawer-price-bar">
+          <span class="drawer-price-val" id="drawerHeaderPrice">₹999</span>
+          <span class="drawer-price-sub" id="drawerHeaderAdvance">50% UPI to order · ₹500</span>
+        </div>
+      </div>
+
+      <!-- Minimal Swatch-Dot Finish Picker -->
       <div class="cfg-section">
-        <span class="cfg-label">Color &amp; Wood Finish</span>
-        <div class="finish-grid" id="finishOptions" role="group" aria-label="Color and wood finish">
-          <button type="button" class="finish-card is-active" data-finish="Teak Wood &amp; Gold">
+        <div class="cfg-label-row">
+          <span class="cfg-label">Finish</span>
+          <strong class="cfg-selected-val" id="drawerFinishLabel">Teak Wood &amp; Gold</strong>
+        </div>
+        <div class="finish-grid finish-swatches" id="finishOptions" role="group" aria-label="Color and wood finish">
+          <button type="button" class="finish-card is-active" data-finish="Teak Wood &amp; Gold" title="Teak Wood &amp; Gold" aria-label="Teak Wood &amp; Gold">
             <span class="wood-chip" style="background: linear-gradient(135deg, #B57B46, #7E4E24);"></span>
-            <span class="finish-name">Teak Wood &amp; Gold</span>
+            <span class="finish-name">Teak</span>
           </button>
-          <button type="button" class="finish-card" data-finish="White &amp; Black">
+          <button type="button" class="finish-card" data-finish="White &amp; Black" title="White &amp; Black" aria-label="White &amp; Black">
             <span class="wood-chip" style="background: linear-gradient(135deg, #F5F3EE 50%, #161514 50%);"></span>
-            <span class="finish-name">White &amp; Black</span>
+            <span class="finish-name">White</span>
           </button>
-          <button type="button" class="finish-card" data-finish="Black &amp; White">
+          <button type="button" class="finish-card" data-finish="Black &amp; White" title="Black &amp; White" aria-label="Black &amp; White">
             <span class="wood-chip" style="background: linear-gradient(135deg, #161514 50%, #F5F3EE 50%);"></span>
-            <span class="finish-name">Black &amp; White</span>
+            <span class="finish-name">Black</span>
           </button>
-          <button type="button" class="finish-card" data-finish="Cream &amp; Wood">
+          <button type="button" class="finish-card" data-finish="Cream &amp; Wood" title="Cream &amp; Wood" aria-label="Cream &amp; Wood">
             <span class="wood-chip" style="background: linear-gradient(135deg, #EFEAE0, #C7A67B);"></span>
-            <span class="finish-name">Cream &amp; Wood</span>
+            <span class="finish-name">Cream</span>
           </button>
-          <button type="button" class="finish-card" data-finish="Dark Walnut">
+          <button type="button" class="finish-card" data-finish="Dark Walnut" title="Dark Walnut" aria-label="Dark Walnut">
             <span class="wood-chip" style="background: linear-gradient(135deg, #62422E, #321F15);"></span>
-            <span class="finish-name">Dark Walnut</span>
+            <span class="finish-name">Walnut</span>
           </button>
-          <button type="button" class="finish-card" data-finish="Matte Black">
+          <button type="button" class="finish-card" data-finish="Matte Black" title="Matte Black" aria-label="Matte Black">
             <span class="wood-chip" style="background: linear-gradient(135deg, #32302E, #151413);"></span>
-            <span class="finish-name">Matte Black</span>
+            <span class="finish-name">Matte</span>
           </button>
         </div>
       </div>
 
+      <!-- Minimal 3-Segment Lighting Bar -->
       <div class="cfg-section">
-        <span class="cfg-label">Lighting Choice</span>
-        <div class="power-list" id="powerOptions" role="group" aria-label="Lighting choice">
+        <span class="cfg-label">Lighting</span>
+        <div class="power-list power-segmented" id="powerOptions" role="group" aria-label="Lighting choice">
           <button type="button" class="power-row is-active" data-power="nonled">
-            <span class="power-main">
-              <strong>Without Light (Classic)</strong>
-              <small>Hand-finished wood frame with raised 3D Arabic lettering</small>
-            </span>
-            <span class="power-delta" data-power-delta="nonled">Base Price</span>
+            <strong class="power-title">Classic</strong>
+            <span class="power-delta" data-power-delta="nonled">₹999</span>
           </button>
           <button type="button" class="power-row" data-power="plug_in">
-            <span class="power-main">
-              <strong>With Warm LED Light</strong>
-              <small>Soft warm yellow wall glow + slim adapter</small>
-            </span>
+            <strong class="power-title">Warm LED</strong>
             <span class="power-delta" data-power-delta="plug_in">+₹300</span>
           </button>
           <button type="button" class="power-row" data-power="cordless">
-            <span class="power-main">
-              <strong>Cordless Battery LED</strong>
-              <small>USB-C rechargeable · no wall wire needed</small>
-            </span>
+            <strong class="power-title">Cordless</strong>
             <span class="power-delta" data-power-delta="cordless">+₹750</span>
           </button>
         </div>
+        <p class="power-hint" id="drawerPowerHint">Raised 3D gold Arabic lettering on wood &amp; dark felt.</p>
       </div>
 
-      <div class="cfg-section">
-        <label class="cfg-label" for="cfgInscription">Custom Name or Door Number (Optional)</label>
-        <input type="text" id="cfgInscription" class="field-input" placeholder="e.g. Baitul Rahman · Flat 4B">
-      </div>
+      <!-- Collapsible Optional Note (Clean Progressive Disclosure) -->
+      <details class="minimal-extra-toggle" id="cfgExtraToggle">
+        <summary>+ Add custom name or door number (optional)</summary>
+        <div class="minimal-extra-body">
+          <input type="text" id="cfgInscription" class="field-input" placeholder="e.g. Baitul Rahman · Flat 4B" aria-label="Custom name or door number">
+        </div>
+      </details>
 
+      <!-- Compact Order Details -->
       <div class="cfg-section cfg-form-grid">
         <div class="field-group">
           <label class="cfg-label" for="cfgCustomer">Your Name *</label>
           <input type="text" id="cfgCustomer" class="field-input" placeholder="e.g. Ayesha" autocomplete="name" required>
         </div>
         <div class="field-group">
-          <label class="cfg-label" for="cfgArea">City / Area</label>
-          <input type="text" id="cfgArea" class="field-input" placeholder="e.g. Anna Nagar, Chennai">
+          <label class="cfg-label" for="cfgPhone">WhatsApp *</label>
+          <input type="tel" id="cfgPhone" class="field-input" placeholder="+91 98400 00000" autocomplete="tel" required>
         </div>
       </div>
 
       <div class="cfg-section">
-        <label class="cfg-label" for="cfgPhone">WhatsApp Number *</label>
-        <input type="tel" id="cfgPhone" class="field-input" placeholder="+91 98400 00000" autocomplete="tel" required>
+        <label class="cfg-label" for="cfgArea">Area / City</label>
+        <input type="text" id="cfgArea" class="field-input" placeholder="e.g. Anna Nagar, Chennai">
       </div>
 
-      <div class="summary-card">
+      <div class="summary-card summary-card-minimal">
         <div class="summary-row">
           <span>Order Total</span>
           <strong id="cfgTotal">₹999</strong>
@@ -1337,11 +1380,11 @@
 
     <!-- Safe-Area Sticky Footer -->
     <div class="drawer-footer drawer-footer-stacked">
+      <button type="button" id="btnSaveRequest" class="btn btn-espresso btn-block">Book Order (50% UPI)</button>
       <div class="drawer-footer-pair">
         <button type="button" id="btnDrawerAddBag" class="btn btn-outline-espresso">+ Add to Bag</button>
-        <a href="#" id="btnOrderWa" class="btn btn-pine" target="_blank" rel="noopener">Order on WhatsApp</a>
+        <a href="#" id="btnOrderWa" class="btn btn-pine" target="_blank" rel="noopener">WhatsApp</a>
       </div>
-      <button type="button" id="btnSaveRequest" class="btn btn-espresso btn-block">Book Order (50% UPI)</button>
     </div>
   </aside>
 
@@ -1473,6 +1516,31 @@
         Send Order on WhatsApp
       </a>
       <button type="button" id="btnBookedClose" class="booked-continue-btn">Continue Browsing</button>
+    </div>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox (Tap any product image to inspect big & clear) -->
+  <div class="photo-lightbox" id="photoLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-top">
+      <div class="lightbox-caption-wrap">
+        <h3 class="lightbox-title" id="lightboxTitle">Wall Frame</h3>
+        <span class="lightbox-meta" id="lightboxMeta"></span>
+      </div>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close full-screen photo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <img src="/images/allah-muhammad-night.jpg" alt="" id="lightboxImg">
+    </div>
+    <div class="lightbox-bottom">
+      <div class="lightbox-light-toggle" role="group" aria-label="Full-screen lighting view">
+        <button type="button" id="btnLightboxDay" class="is-active">Daylight</button>
+        <button type="button" id="btnLightboxNight">Warm LED</button>
+      </div>
+      <button type="button" id="btnLightboxOrder" class="btn btn-light-solid">Order This Frame &rarr;</button>
     </div>
   </div>
 
